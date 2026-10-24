@@ -1,0 +1,29 @@
+{
+  "name": "Multivendor---Ecommerce-Market-Shop",
+  "version": "1.0.0",
+  "main": "index.js",
+  "repository": "https://github.com/huudung0607/Multivendor---Ecommerce-Market-Shop",
+  "author": "Huynh Huu Dung <huudung0607@gmail.com>",
+  "license": "MIT",
+  "scripts": {
+    "start" : "nodemon index.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.11.0",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^18.0.9",
+    "express": "^5.3.0",
+    "joi": "^18.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "lodash": "^4.18.1",
+    "moment": "^2.31.0",
+    "mongoose": "^9.11.4",
+    "mongoose-slug-updater": "^3.3.0",
+    "multer": "^2.5.0",
+    "multer-storage-cloudinary": "^4.0.0",
+    "nodemailer": "^10.2.1",
+    "nodemon": "^3.1.14",
+    "pug": "^3.0.4"
+  }
+}
