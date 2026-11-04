@@ -1,0 +1,489 @@
+extends ../layout/default.pug
+
+block main
+  //  Section 8 
+  .section-8
+    .container
+      .inner-wrap
+        nav.breadcrumb(aria-label='Đường dẫn')
+          a(href='index.html') Trang chủ
+          i.fa-solid.fa-chevron-right
+          a(href='products-list.html?cat=thoi-trang') Thời trang
+          i.fa-solid.fa-chevron-right
+          span(aria-current='page') Áo len cổ lọ dệt kim mềm
+  //  End Section 8 
+  //  Section 10 
+  .section-10
+    .container
+      .inner-wrap
+        .pd-main
+          .pd-gallery
+            .pd-big
+              .thumb(style='--h: 339')
+                i.fa-solid.fa-shirt
+            .pd-thumbs
+              button.is-active(type='button', aria-label='Ảnh 1')
+                .thumb(style='--h: 339')
+                  i.fa-solid.fa-shirt
+              button(type='button', aria-label='Ảnh 2')
+                .thumb(style='--h: 321')
+                  i.fa-solid.fa-shirt
+              button(type='button', aria-label='Ảnh 3')
+                .thumb(style='--h: 357')
+                  i.fa-solid.fa-shirt
+              button(type='button', aria-label='Ảnh 4')
+                .thumb(style='--h: 379')
+                  i.fa-solid.fa-shirt
+          form.pd-info(action='cart.html', method='post')
+            h1 Áo len cổ lọ dệt kim mềm
+            .pd-rate
+              span.pd-score 4.9
+              span.stars(aria-label='4.9 trên 5 sao')
+                i.fa-solid.fa-star
+                i.fa-solid.fa-star
+                i.fa-solid.fa-star
+                i.fa-solid.fa-star
+                i.fa-solid.fa-star
+              span.pd-dot
+              span 2,8k đã bán
+            .pd-price
+              b 329.000đ
+              s 459.000đ
+              span.badge-sale -28%
+            dl.pd-rows
+              div
+                dt Vận chuyển
+                dd
+                  i.fa-solid.fa-truck-fast
+                  |  Miễn phí cho đơn từ 299.000đ của gian hàng này, còn lại 22.000đ
+              div
+                dt Đổi trả
+                dd
+                  i.fa-solid.fa-rotate-left
+                  |  7 ngày nếu sản phẩm lỗi hoặc sai mô tả
+              div
+                dt Kích cỡ
+                dd.pd-variants
+                  label
+                    input(type='radio', name='variant', value='S', checked)
+                    span S
+                  label
+                    input(type='radio', name='variant', value='M')
+                    span M
+                  label
+                    input(type='radio', name='variant', value='L')
+                    span L
+                  label
+                    input(type='radio', name='variant', value='XL')
+                    span XL
+              div
+                dt Số lượng
+                dd
+                  .stepper
+                    button.decrease(type='button', data-step='-1', aria-label='Giảm') −
+                    input(type='number', name='qty', value='1', min='1', max='33', aria-label='Số lượng')
+                    button.increase(type='button', data-step='1', aria-label='Tăng') +
+                  span.pd-stock Còn 33 sản phẩm
+            .pd-actions
+              button.btn.btn-outline.btn-lg(type='button', data-add)
+                i.fa-solid.fa-cart-plus
+                |  Thêm vào giỏ
+              a.btn.btn-primary.btn-lg(href='checkout.html') Mua ngay
+              button.btn-icon.inner-wish(type='button', data-wish, aria-label='Yêu thích', aria-pressed='false')
+                i.fa-regular.fa-heart
+  //  End Section 10 
+  //  Section 11 
+  .section-11
+    .container
+      .inner-wrap
+        .pd-store-body
+          span.store-avatar.lg(style='--h: 340')
+            i.fa-solid.fa-shirt
+          .inner-info
+            a.inner-name(href='store.html') Nhà Len Đà Lạt
+            p
+              i.fa-solid.fa-location-dot
+              |  Đà Lạt
+            .inner-btns
+              button.btn.btn-outline.btn-sm(type='button', data-chat)
+                i.fa-regular.fa-comment-dots
+                |  Chat ngay
+              a.btn.btn-ghost.btn-sm(href='store.html')
+                i.fa-solid.fa-store
+                |  Xem gian hàng
+          ul.inner-stats
+            li
+              b 4.9
+              span Đánh giá
+            li
+              b 6
+              span Sản phẩm
+            li
+              b 97%
+              span Phản hồi chat
+            li
+              b Tháng 3/2023
+              span Tham gia
+  //  End Section 11 
+  //  Section 12 
+  .section-12
+    .container
+      .inner-wrap
+        .tabs(data-tabs)
+          button.is-active(type='button', data-tab='desc') Mô tả
+          button(type='button', data-tab='spec') Thông số
+          button(type='button', data-tab='rev') Đánh giá
+        .pd-panel(data-panel='desc')
+          h3 Mô tả sản phẩm
+          p Áo len cổ lọ dệt kim mềm do Nhà Len Đà Lạt cung cấp. Sản phẩm được kiểm tra trước khi đóng gói và giao từ Đà Lạt.
+          p.
+            
+            Nếu sản phẩm lỗi hoặc không đúng mô tả, bạn có thể gửi yêu cầu đổi trả trong 7 ngày kể từ khi nhận hàng. Gian hàng chịu phí vận chuyển chiều trả trong trường hợp này.
+            
+        .pd-panel(data-panel='spec', hidden)
+          h3 Thông số
+          table.spec-table
+            tbody
+              tr
+                th Danh mục
+                td Thời trang
+              tr
+                th Gian hàng
+                td Nhà Len Đà Lạt
+              tr
+                th Gửi từ
+                td Đà Lạt
+              tr
+                th Bảo hành
+                td Đổi trả trong 7 ngày
+              tr
+                th Tình trạng
+                td Mới 100%
+              tr
+                th Kho
+                td 33 sản phẩm
+        .pd-panel(data-panel='rev', hidden)
+          h3 Đánh giá từ người mua
+          .rev-wrap
+            .rev-sum
+              b 4.9
+              span.stars(aria-label='4.9 trên 5 sao')
+                i.fa-solid.fa-star
+                i.fa-solid.fa-star
+                i.fa-solid.fa-star
+                i.fa-solid.fa-star
+                i.fa-solid.fa-star
+              span 511 đánh giá
+            .rev-list
+              article.rev
+                .rev-head
+                  span.rev-ava M
+                  div
+                    b Minh Anh
+                    span.stars(aria-label='5 trên 5 sao')
+                      i.fa-solid.fa-star
+                      i.fa-solid.fa-star
+                      i.fa-solid.fa-star
+                      i.fa-solid.fa-star
+                      i.fa-solid.fa-star
+                  small 2 ngày trước
+                p Hàng đúng mô tả, đóng gói cẩn thận, giao nhanh hơn dự kiến.
+              article.rev
+                .rev-head
+                  span.rev-ava H
+                  div
+                    b Hoàng Nam
+                    span.stars(aria-label='5 trên 5 sao')
+                      i.fa-solid.fa-star
+                      i.fa-solid.fa-star
+                      i.fa-solid.fa-star
+                      i.fa-solid.fa-star
+                      i.fa-solid.fa-star
+                  small 5 ngày trước
+                p Chất lượng tốt so với tầm giá. Shop tư vấn nhiệt tình, mình sẽ ủng hộ tiếp.
+              article.rev
+                .rev-head
+                  span.rev-ava T
+                  div
+                    b Thu Trang
+                    span.stars(aria-label='4 trên 5 sao')
+                      i.fa-solid.fa-star
+                      i.fa-solid.fa-star
+                      i.fa-solid.fa-star
+                      i.fa-solid.fa-star
+                      i.fa-regular.fa-star
+                  small 8 ngày trước
+                p Dùng ổn, màu hơi khác ảnh một chút nhưng vẫn hài lòng.
+              article.rev
+                .rev-head
+                  span.rev-ava Q
+                  div
+                    b Quốc Bảo
+                    span.stars(aria-label='5 trên 5 sao')
+                      i.fa-solid.fa-star
+                      i.fa-solid.fa-star
+                      i.fa-solid.fa-star
+                      i.fa-solid.fa-star
+                      i.fa-solid.fa-star
+                  small 11 ngày trước
+                p Mua lần thứ hai rồi, lần nào cũng ưng.
+              article.rev
+                .rev-head
+                  span.rev-ava L
+                  div
+                    b Lan Phương
+                    span.stars(aria-label='4 trên 5 sao')
+                      i.fa-solid.fa-star
+                      i.fa-solid.fa-star
+                      i.fa-solid.fa-star
+                      i.fa-solid.fa-star
+                      i.fa-regular.fa-star
+                  small 14 ngày trước
+                p Giao chậm một ngày nhưng sản phẩm tốt, shop có nhắn xin lỗi trước.
+              article.rev
+                .rev-head
+                  span.rev-ava Đ
+                  div
+                    b Đức Huy
+                    span.stars(aria-label='3 trên 5 sao')
+                      i.fa-solid.fa-star
+                      i.fa-solid.fa-star
+                      i.fa-solid.fa-star
+                      i.fa-regular.fa-star
+                      i.fa-regular.fa-star
+                  small 17 ngày trước
+                p Tạm được. Mong shop kiểm tra kỹ hơn trước khi gửi.
+  //  End Section 12 
+  //  Section 13 
+  .section-13
+    .container
+      .inner-wrap
+        div
+          h2.sub-title Sản phẩm khác của gian hàng này
+          .grid-products
+            article.card-product
+              a.inner-thumb(href='product.html')
+                .thumb(style='--h: 350')
+                  i.fa-solid.fa-user-tie
+                span.badge-sale -22%
+              button.inner-wish(type='button', data-wish, aria-label='Yêu thích', aria-pressed='false')
+                i.fa-regular.fa-heart
+              .inner-body
+                a.inner-name(href='product.html') Áo khoác cardigan len dáng rộng
+                a.inner-store(href='store.html')
+                  i.fa-solid.fa-store
+                  | Nhà Len Đà Lạt
+                .inner-meta
+                  span.inner-rate
+                    i.fa-solid.fa-star
+                    | 4.8
+                  span Đã bán 1,2k
+                .inner-buy
+                  .inner-price
+                    b 459.000đ
+                    s 590.000đ
+                  button.inner-add(type='button', data-add, aria-label='Thêm Áo khoác cardigan len dáng rộng vào giỏ')
+                    i.fa-solid.fa-cart-plus
+            article.card-product
+              a.inner-thumb(href='product.html')
+                .thumb(style='--h: 337')
+                  i.fa-solid.fa-wind
+              button.inner-wish(type='button', data-wish, aria-label='Yêu thích', aria-pressed='false')
+                i.fa-regular.fa-heart
+              .inner-body
+                a.inner-name(href='product.html') Khăn len choàng cổ kẻ caro
+                a.inner-store(href='store.html')
+                  i.fa-solid.fa-store
+                  | Nhà Len Đà Lạt
+                .inner-meta
+                  span.inner-rate
+                    i.fa-solid.fa-star
+                    | 4.9
+                  span Đã bán 3,6k
+                .inner-buy
+                  .inner-price
+                    b 159.000đ
+                  button.inner-add(type='button', data-add, aria-label='Thêm Khăn len choàng cổ kẻ caro vào giỏ')
+                    i.fa-solid.fa-cart-plus
+            article.card-product
+              a.inner-thumb(href='product.html')
+                .thumb(style='--h: 348')
+                  i.fa-solid.fa-hat-cowboy
+                span.badge-sale -29%
+              button.inner-wish(type='button', data-wish, aria-label='Yêu thích', aria-pressed='false')
+                i.fa-regular.fa-heart
+              .inner-body
+                a.inner-name(href='product.html') Mũ len beanie giữ ấm
+                a.inner-store(href='store.html')
+                  i.fa-solid.fa-store
+                  | Nhà Len Đà Lạt
+                .inner-meta
+                  span.inner-rate
+                    i.fa-solid.fa-star
+                    | 4.8
+                  span Đã bán 5,1k
+                .inner-buy
+                  .inner-price
+                    b 99.000đ
+                    s 139.000đ
+                  button.inner-add(type='button', data-add, aria-label='Thêm Mũ len beanie giữ ấm vào giỏ')
+                    i.fa-solid.fa-cart-plus
+            article.card-product
+              a.inner-thumb(href='product.html')
+                .thumb(style='--h: 335')
+                  i.fa-solid.fa-person-dress
+              button.inner-wish(type='button', data-wish, aria-label='Yêu thích', aria-pressed='false')
+                i.fa-regular.fa-heart
+              .inner-body
+                a.inner-name(href='product.html') Váy len dáng dài tay phồng
+                a.inner-store(href='store.html')
+                  i.fa-solid.fa-store
+                  | Nhà Len Đà Lạt
+                .inner-meta
+                  span.inner-rate
+                    i.fa-solid.fa-star
+                    | 4.7
+                  span Đã bán 640
+                .inner-buy
+                  .inner-price
+                    b 520.000đ
+                  button.inner-add(type='button', data-add, aria-label='Thêm Váy len dáng dài tay phồng vào giỏ')
+                    i.fa-solid.fa-cart-plus
+            article.card-product
+              a.inner-thumb(href='product.html')
+                .thumb(style='--h: 346')
+                  i.fa-solid.fa-socks
+                span.badge-sale -30%
+              button.inner-wish(type='button', data-wish, aria-label='Yêu thích', aria-pressed='false')
+                i.fa-regular.fa-heart
+              .inner-body
+                a.inner-name(href='product.html') Set 3 đôi tất len cổ cao
+                a.inner-store(href='store.html')
+                  i.fa-solid.fa-store
+                  | Nhà Len Đà Lạt
+                .inner-meta
+                  span.inner-rate
+                    i.fa-solid.fa-star
+                    | 4.9
+                  span Đã bán 7,5k
+                .inner-buy
+                  .inner-price
+                    b 69.000đ
+                    s 99.000đ
+                  button.inner-add(type='button', data-add, aria-label='Thêm Set 3 đôi tất len cổ cao vào giỏ')
+                    i.fa-solid.fa-cart-plus
+        div
+          h2.sub-title Có thể bạn cũng thích
+          .grid-products
+            article.card-product
+              a.inner-thumb(href='product.html')
+                .thumb(style='--h: 290')
+                  i.fa-solid.fa-sun
+                span.badge-sale -21%
+              button.inner-wish(type='button', data-wish, aria-label='Yêu thích', aria-pressed='false')
+                i.fa-regular.fa-heart
+              .inner-body
+                a.inner-name(href='product.html') Kem chống nắng SPF50+ không bết
+                a.inner-store(href='store.html')
+                  i.fa-solid.fa-store
+                  | Mộc Mơ Beauty
+                .inner-meta
+                  span.inner-rate
+                    i.fa-solid.fa-star
+                    | 4.9
+                  span Đã bán 6,4k
+                .inner-buy
+                  .inner-price
+                    b 259.000đ
+                    s 329.000đ
+                  button.inner-add(type='button', data-add, aria-label='Thêm Kem chống nắng SPF50+ không bết vào giỏ')
+                    i.fa-solid.fa-cart-plus
+            article.card-product
+              a.inner-thumb(href='product.html')
+                .thumb(style='--h: 26')
+                  i.fa-solid.fa-mug-hot
+                span.badge-sale -23%
+              button.inner-wish(type='button', data-wish, aria-label='Yêu thích', aria-pressed='false')
+                i.fa-regular.fa-heart
+              .inner-body
+                a.inner-name(href='product.html') Bình giữ nhiệt inox 600ml
+                a.inner-store(href='store.html')
+                  i.fa-solid.fa-store
+                  | Góc Nhà Mộc
+                .inner-meta
+                  span.inner-rate
+                    i.fa-solid.fa-star
+                    | 4.8
+                  span Đã bán 4,9k
+                .inner-buy
+                  .inner-price
+                    b 229.000đ
+                    s 299.000đ
+                  button.inner-add(type='button', data-add, aria-label='Thêm Bình giữ nhiệt inox 600ml vào giỏ')
+                    i.fa-solid.fa-cart-plus
+            article.card-product
+              a.inner-thumb(href='product.html')
+                .thumb(style='--h: 174')
+                  i.fa-solid.fa-person-running
+              button.inner-wish(type='button', data-wish, aria-label='Yêu thích', aria-pressed='false')
+                i.fa-regular.fa-heart
+              .inner-body
+                a.inner-name(href='product.html') Dây nhảy tốc độ lõi thép
+                a.inner-store(href='store.html')
+                  i.fa-solid.fa-store
+                  | Vận Động Plus
+                .inner-meta
+                  span.inner-rate
+                    i.fa-solid.fa-star
+                    | 4.6
+                  span Đã bán 7,1k
+                .inner-buy
+                  .inner-price
+                    b 59.000đ
+                  button.inner-add(type='button', data-add, aria-label='Thêm Dây nhảy tốc độ lõi thép vào giỏ')
+                    i.fa-solid.fa-cart-plus
+            article.card-product
+              a.inner-thumb(href='product.html')
+                .thumb(style='--h: 262')
+                  i.fa-solid.fa-book
+              button.inner-wish(type='button', data-wish, aria-label='Yêu thích', aria-pressed='false')
+                i.fa-regular.fa-heart
+              .inner-body
+                a.inner-name(href='product.html') Sổ tay bìa da A5 kẻ chấm
+                a.inner-store(href='store.html')
+                  i.fa-solid.fa-store
+                  | Hiệu Sách Chín Mươi
+                .inner-meta
+                  span.inner-rate
+                    i.fa-solid.fa-star
+                    | 4.9
+                  span Đã bán 4,2k
+                .inner-buy
+                  .inner-price
+                    b 129.000đ
+                  button.inner-add(type='button', data-add, aria-label='Thêm Sổ tay bìa da A5 kẻ chấm vào giỏ')
+                    i.fa-solid.fa-cart-plus
+            article.card-product
+              a.inner-thumb(href='product.html')
+                .thumb(style='--h: 217')
+                  i.fa-solid.fa-tablet-screen-button
+                span.badge-sale -11%
+              button.inner-wish(type='button', data-wish, aria-label='Yêu thích', aria-pressed='false')
+                i.fa-regular.fa-heart
+              .inner-body
+                a.inner-name(href='product.html') Máy tính bảng Pad Lite 10.4 inch 64GB
+                a.inner-store(href='store.html')
+                  i.fa-solid.fa-store
+                  | TechNest
+                .inner-meta
+                  span.inner-rate
+                    i.fa-solid.fa-star
+                    | 4.7
+                  span Đã bán 520
+                .inner-buy
+                  .inner-price
+                    b 3.290.000đ
+                    s 3.690.000đ
+                  button.inner-add(type='button', data-add, aria-label='Thêm Máy tính bảng Pad Lite 10.4 inch 64GB vào giỏ')
+                    i.fa-solid.fa-cart-plus
+  //  End Section 13

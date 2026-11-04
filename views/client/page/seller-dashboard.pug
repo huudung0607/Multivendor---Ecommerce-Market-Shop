@@ -1,0 +1,200 @@
+extends ../layout/default.pug
+
+block main
+  //  Section 21 
+  .section-21
+    .container
+      .inner-wrap
+        aside.side-menu
+          .side-user
+            span.store-avatar.lg(style='--h: 150')
+              i.fa-solid.fa-store
+            div
+              b Tiệm Gốm Nhỏ
+              small Hà Nội
+          nav.inner-menu-dashboard(data-hash-nav, aria-label='Menu người bán')
+            a.inner-item(href='#overview', data-p='overview')
+              i.fa-solid.fa-chart-pie
+              |  Tổng quan
+            a.inner-item(href='#orders', data-p='orders')
+              i.fa-solid.fa-receipt
+              |  Đơn hàng
+            a.inner-item(href='#products', data-p='products')
+              i.fa-solid.fa-boxes-stacked
+              |  Sản phẩm
+          a.btn.btn-outline.btn-sm(href='index.html')
+            i.fa-solid.fa-arrow-left
+            |  Về trang mua sắm
+        .panel(data-panel-id='overview')
+          h2 Tổng quan
+          .stat-grid
+            .stat
+              span Doanh thu
+              b 1.072.000đ
+            .stat
+              span Đơn chờ xác nhận
+              b 2
+            .stat
+              span Sản phẩm đang bán
+              b 4
+            .stat
+              span Điểm đánh giá
+              b 4,9
+          .sd-box
+            h3 Doanh thu 7 ngày gần nhất (triệu đồng)
+            .bar-chart(role='img', aria-label='Biểu đồ cột doanh thu 7 ngày')
+              .chart Chart
+        .panel(data-panel-id='orders', hidden)
+          h2 Đơn hàng
+          .table-wrap
+            table.table
+              thead
+                tr
+                  th Mã đơn
+                  th Người mua
+                  th Thời gian
+                  th Tổng tiền
+                  th Trạng thái
+                  th
+              tbody
+                tr
+                  td(data-l='Mã đơn')
+                    b SP20260431
+                  td(data-l='Người mua') Nguyễn Thu Hà
+                  td(data-l='Thời gian') 10 phút trước
+                  td(data-l='Tổng tiền') 328.000đ
+                  td(data-l='Trạng thái')
+                    span.status.st-wait Chờ xác nhận
+                  td
+                    button.btn.btn-primary.btn-sm(type='button', data-order-next='shipping') Xác nhận và giao
+                tr
+                  td(data-l='Mã đơn')
+                    b SP20260429
+                  td(data-l='Người mua') Trần Quốc Việt
+                  td(data-l='Thời gian') 1 giờ trước
+                  td(data-l='Tổng tiền') 156.000đ
+                  td(data-l='Trạng thái')
+                    span.status.st-wait Chờ xác nhận
+                  td
+                    button.btn.btn-primary.btn-sm(type='button', data-order-next='shipping') Xác nhận và giao
+                tr
+                  td(data-l='Mã đơn')
+                    b SP20260422
+                  td(data-l='Người mua') Lê Mai Anh
+                  td(data-l='Thời gian') Hôm qua
+                  td(data-l='Tổng tiền') 489.000đ
+                  td(data-l='Trạng thái')
+                    span.status.st-ship Đang giao
+                  td
+                    button.btn.btn-outline.btn-sm(type='button', data-order-next='done') Đã giao xong
+                tr
+                  td(data-l='Mã đơn')
+                    b SP20260415
+                  td(data-l='Người mua') Phạm Đức Long
+                  td(data-l='Thời gian') 3 ngày trước
+                  td(data-l='Tổng tiền') 99.000đ
+                  td(data-l='Trạng thái')
+                    span.status.st-done Hoàn thành
+                  td
+        .panel(data-panel-id='products', hidden)
+          .sd-title
+            h2 Sản phẩm
+            button.btn.btn-primary(type='button', data-open-modal='add-product')
+              i.fa-solid.fa-plus
+              |  Đăng sản phẩm
+
+          .table-wrap
+            table.table
+              thead
+                tr
+                  th Sản phẩm
+                  th Danh mục
+                  th Giá bán
+                  th Kho
+                  th
+              tbody
+                tr
+                  td(data-l='Sản phẩm')
+                    .tbl-prod
+                      .inner-thumb
+                        .thumb(style='--h: 41')
+                          i.fa-solid.fa-lightbulb
+                      a(href='product.html') Đèn ngủ gỗ sồi ánh sáng ấm
+                  td(data-l='Danh mục') Nhà cửa
+                  td(data-l='Giá bán') 259.000đ
+                  td(data-l='Kho') 35
+                  td
+                    button.btn.btn-ghost.btn-sm(type='button', data-remove-row) Xóa
+                tr
+                  td(data-l='Sản phẩm')
+                    .tbl-prod
+                      .inner-thumb
+                        .thumb(style='--h: 28')
+                          i.fa-solid.fa-bed
+                      a(href='product.html') Bộ chăn ga cotton 4 món
+                  td(data-l='Danh mục') Nhà cửa
+                  td(data-l='Giá bán') 690.000đ
+                  td(data-l='Kho') 48
+                  td
+                    button.btn.btn-ghost.btn-sm(type='button', data-remove-row) Xóa
+                tr
+                  td(data-l='Sản phẩm')
+                    .tbl-prod
+                      .inner-thumb
+                        .thumb(style='--h: 39')
+                          i.fa-solid.fa-book-bookmark
+                      a(href='product.html') Kệ sách gỗ 5 tầng lắp ráp nhanh
+                  td(data-l='Danh mục') Nhà cửa
+                  td(data-l='Giá bán') 1.190.000đ
+                  td(data-l='Kho') 61
+                  td
+                    button.btn.btn-ghost.btn-sm(type='button', data-remove-row) Xóa
+                tr
+                  td(data-l='Sản phẩm')
+                    .tbl-prod
+                      .inner-thumb
+                        .thumb(style='--h: 26')
+                          i.fa-solid.fa-mug-hot
+                      a(href='product.html') Bình giữ nhiệt inox 600ml
+                  td(data-l='Danh mục') Nhà cửa
+                  td(data-l='Giá bán') 229.000đ
+                  td(data-l='Kho') 74
+                  td
+                    button.btn.btn-ghost.btn-sm(type='button', data-remove-row) Xóa
+  //  End Section 21 
+  //  Hộp thoại đăng sản phẩm 
+  .modal(data-modal='add-product', hidden)
+    .modal-box(role='dialog', aria-modal='true')
+      form(action='seller-dashboard.html', method='post', novalidate, data-product-form)
+        h3 Đăng sản phẩm mới
+        .form-grid
+          .field.full
+            label(for='n-name') Tên sản phẩm
+            input#n-name(name='name', data-rule='min3', data-msg='Tên sản phẩm cần ít nhất 3 ký tự')
+            small.err
+          .field
+            label(for='n-cat') Danh mục
+            select#n-cat(name='category')
+              option(value='thoi-trang') Thời trang
+              option(value='dien-tu') Điện tử
+              option(value='nha-cua') Nhà cửa
+              option(value='lam-dep') Làm đẹp
+              option(value='the-thao') Thể thao
+              option(value='me-be') Mẹ & bé
+              option(value='sach-vp') Sách & văn phòng
+              option(value='thuc-pham') Thực phẩm
+          .field
+            label(for='n-stock') Số lượng trong kho
+            input#n-stock(name='stock', type='number', min='1', value='50', data-rule='min1', data-msg='Kho cần ít nhất 1 sản phẩm')
+            small.err
+          .field
+            label(for='n-price') Giá bán (đ)
+            input#n-price(name='price', type='number', min='1000', data-rule='price', data-msg='Giá bán tối thiểu 1.000đ')
+            small.err
+          .field
+            label(for='n-old') Giá gốc (đ, không bắt buộc)
+            input#n-old(name='oldPrice', type='number', min='0', data-rule='oldprice', data-msg='Giá gốc phải lớn hơn giá bán')
+            small.err
+        .modal-act
+          button.btn.btn-ghost(type='button', data-close) Hủy
+          button.btn.btn-primary(type='submit') Đăng sản phẩm

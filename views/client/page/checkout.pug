@@ -1,0 +1,217 @@
+extends ../layout/default.pug
+
+block main
+  // Section 15
+  .section-15
+    .container
+      .inner-wrap
+        h1.page-title Thanh toán
+        .checkout-root
+          form#checkout-form.co-main(
+            novalidate="" 
+            method="post" 
+            action="checkout.html"
+            )
+            section.co-box
+              h3 Địa chỉ nhận hàng
+              .form-grid
+                .field
+                  label(for="c-name") Họ và tên
+                  input#c-name(
+                    data-rule="name" 
+                    autocomplete="name" 
+                    name="name"
+                    )
+                  small.err
+                .field
+                  label(for="c-phone") Số điện thoại
+                  input#c-phone(
+                    data-rule="phone" 
+                    autocomplete="tel" 
+                    inputmode="tel" 
+                    name="phone"
+                    )
+                  small.err
+                .field
+                  label(for="c-city") Tỉnh / Thành phố
+                  select#c-city(
+                    data-msg="Chọn tỉnh / thành phố" 
+                    data-rule="required" 
+                    name="city"
+                    )
+                    option(value="") Chọn tỉnh / thành phố
+                    option Hà Nội
+                    option TP. Hồ Chí Minh
+                    option Đà Nẵng
+                    option Hải Phòng
+                    option Cần Thơ
+                    option Đà Lạt
+                    option Khác
+                  small.err
+                .field
+                  label(for="c-ward") Quận / Huyện, Phường / Xã
+                  input#c-ward(
+                    data-msg="Nhập quận / huyện, phường / xã" 
+                    data-rule="required" 
+                    name="ward"
+                    )
+                  small.err
+                .field.full
+                  label(for="c-addr") Số nhà, tên đường
+                  input#c-addr(
+                    data-msg="Nhập số nhà và tên đường" 
+                    data-rule="required" 
+                    autocomplete="street-address" 
+                    name="address"
+                    )
+                  small.err
+            section.co-box
+              h3 Sản phẩm
+              .co-group
+                header
+                  span.store-avatar.sm(style="--h: 340")
+                    i.fa-solid.fa-shirt
+                  b Nhà Len Đà Lạt
+                .co-item
+                  .inner-thumb
+                    .thumb(style="--h: 339")
+                      i.fa-solid.fa-shirt
+                  .inner-info
+                    span Áo len cổ lọ dệt kim mềm
+                    small Phân loại: M
+                  span.inner-qty x1
+                  b 329.000đ
+                .co-item
+                  .inner-thumb
+                    .thumb(style="--h: 346")
+                      i.fa-solid.fa-socks
+                  .inner-info
+                    span Set 3 đôi tất len cổ cao
+                  span.inner-qty x2
+                  b 138.000đ
+                footer
+                  span Phí vận chuyển giao tiêu chuẩn, 2–4 ngày
+                  b Miễn phí
+              .co-group
+                header
+                  span.store-avatar.sm(style="--h: 215")
+                    i.fa-solid.fa-microchip
+                  b TechNest
+                .co-item
+                  .inner-thumb
+                    .thumb(style="--h: 208")
+                      i.fa-solid.fa-headphones
+                  .inner-info
+                    span Tai nghe Bluetooth chống ồn Aura X2
+                    small Phân loại: Đen
+                  span.inner-qty x1
+                  b 690.000đ
+                .co-item
+                  .inner-thumb
+                    .thumb(style="--h: 213")
+                      i.fa-solid.fa-plug
+                  .inner-info
+                    span Sạc nhanh GaN 65W hai cổng
+                  span.inner-qty x1
+                  b 329.000đ
+                footer
+                  span Phí vận chuyển giao tiêu chuẩn, 2–4 ngày
+                  b Miễn phí
+              .co-group
+                header
+                  span.store-avatar.sm(style="--h: 48")
+                    i.fa-solid.fa-baby-carriage
+                  b Bé Yêu Mart
+                .co-item
+                  .inner-thumb
+                    .thumb(style="--h: 39")
+                      i.fa-solid.fa-bottle-droplet
+                  .inner-info
+                    span Bình sữa PPSU cổ rộng 240ml
+                  span.inner-qty x1
+                  b 179.000đ
+                footer
+                  span Phí vận chuyển giao tiêu chuẩn, 2–4 ngày
+                  b 22.000đ
+            section.co-box
+              h3 Phương thức thanh toán
+              .pay-list
+                label.pay
+                  input(
+                    checked="" 
+                    value="cod" 
+                    name="pay" 
+                    type="radio"
+                    )
+                  i.fa-solid.fa-money-bill-wave
+                  span
+                    b Thanh toán khi nhận hàng
+                    small Trả tiền mặt cho shipper
+                label.pay
+                  input(
+                    value="bank" 
+                    name="pay" 
+                    type="radio"
+                    )
+                  i.fa-solid.fa-building-columns
+                  span
+                    b Chuyển khoản ngân hàng
+                    small Quét mã QR sau khi đặt hàng
+                label.pay
+                  input(
+                    value="wallet" 
+                    name="pay" 
+                    type="radio"
+                    )
+                  i.fa-solid.fa-wallet
+                  span
+                    b Ví điện tử
+                    small MoMo, ZaloPay, VNPay
+                label.pay
+                  input(
+                    value="card" 
+                    name="pay" 
+                    type="radio"
+                    )
+                  i.fa-solid.fa-credit-card
+                  span
+                    b Thẻ tín dụng / ghi nợ
+                    small Visa, Mastercard, JCB
+          aside.cart-side
+            h3 Tổng thanh toán
+            dl.sum
+              div
+                dt Tạm tính
+                dd 1.665.000đ
+              div
+                dt Phí vận chuyển
+                dd 22.000đ
+              .sum-total
+                dt Tổng cộng
+                dd 1.687.000đ
+            button.btn.btn-primary.btn-lg.btn-block(
+              form="checkout-form" 
+              type="submit"
+              ) Đặt hàng
+            p.sum-note Bấm “Đặt hàng” nghĩa là bạn đồng ý với điều khoản mua hàng của Sheepop.
+  // End Section 15
+  // Hộp thoại đặt hàng thành công
+  .modal(
+    hidden="" 
+    data-modal="order-done"
+    )
+    .modal-box(
+      aria-modal="true" 
+      role="dialog"
+      )
+      .done-box
+        span.done-ico
+          i.fa-solid.fa-check
+        h2 Đặt hàng thành công
+        p
+          | Mã đơn
+          b SP20260512
+          | . Chúng tôi đã gửi đơn đến 3 gian hàng, bạn sẽ nhận 3 kiện riêng.
+        .done-act
+          a.btn.btn-primary(href="account.html#orders") Xem đơn hàng
+          a.btn.btn-outline(href="index.html") Tiếp tục mua sắm

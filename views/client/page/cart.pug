@@ -1,0 +1,319 @@
+extends ../layout/default.pug
+
+block main
+  // Section 14
+  .section-14
+    .container
+      .inner-wrap
+        h1.page-title Giỏ hàng
+        .cart-root
+          .cart-main
+            .cart-head
+              label.check
+                input(
+                  checked="" 
+                  data-check-all="" 
+                  type="checkbox"
+                  )
+                span Chọn tất cả
+            section.cart-group(data-store="1")
+              header
+                label.check
+                  input(
+                    checked="" 
+                    data-check-store="" 
+                    type="checkbox"
+                    )
+                  span.store-avatar.sm(style="--h: 340")
+                    i.fa-solid.fa-shirt
+                a(href="store.html") Nhà Len Đà Lạt
+                span.ship-note
+                  i.fa-solid.fa-truck-fast
+                  span(data-ship-text="")
+              .cart-row(data-price="329000")
+                input(
+                  aria-label="Chọn Áo len cổ lọ dệt kim mềm" 
+                  checked="" 
+                  data-check-row="" 
+                  type="checkbox"
+                  )
+                a.inner-thumb(href="product.html")
+                  .thumb(style="--h: 339")
+                    i.fa-solid.fa-shirt
+                .inner-info
+                  a(href="product.html") Áo len cổ lọ dệt kim mềm
+                  small Phân loại: M
+                .inner-price
+                  b 329.000đ
+                  s 459.000đ
+                .stepper
+                  button(
+                    aria-label="Giảm" 
+                    data-step="-1" 
+                    type="button"
+                    ) −
+                  input(
+                    aria-label="Số lượng" 
+                    max="33" 
+                    min="1" 
+                    value="1" 
+                    type="number"
+                    )
+                  button(
+                    aria-label="Tăng" 
+                    data-step="1" 
+                    type="button"
+                    ) +
+                .inner-line-total 329.000đ
+                button.inner-del(
+                  aria-label="Xóa" 
+                  data-remove="" 
+                  type="button"
+                  )
+                  i.fa-regular.fa-trash-can
+              .cart-row(data-price="69000")
+                input(
+                  aria-label="Chọn Set 3 đôi tất len cổ cao" 
+                  checked="" 
+                  data-check-row="" 
+                  type="checkbox"
+                  )
+                a.inner-thumb(href="product.html")
+                  .thumb(style="--h: 346")
+                    i.fa-solid.fa-socks
+                .inner-info
+                  a(href="product.html") Set 3 đôi tất len cổ cao
+                .inner-price
+                  b 69.000đ
+                  s 99.000đ
+                .stepper
+                  button(
+                    aria-label="Giảm" 
+                    data-step="-1" 
+                    type="button"
+                    ) −
+                  input(
+                    aria-label="Số lượng" 
+                    max="98" 
+                    min="1" 
+                    value="2" 
+                    type="number"
+                    )
+                  button(
+                    aria-label="Tăng" 
+                    data-step="1" 
+                    type="button"
+                    ) +
+                .inner-line-total 138.000đ
+                button.inner-del(
+                  aria-label="Xóa" 
+                  data-remove="" 
+                  type="button"
+                  )
+                  i.fa-regular.fa-trash-can
+            section.cart-group(data-store="2")
+              header
+                label.check
+                  input(
+                    checked="" 
+                    data-check-store="" 
+                    type="checkbox"
+                    )
+                  span.store-avatar.sm(style="--h: 215")
+                    i.fa-solid.fa-microchip
+                a(href="store.html") TechNest
+                span.ship-note
+                  i.fa-solid.fa-truck-fast
+                  span(data-ship-text="")
+              .cart-row(data-price="690000")
+                input(
+                  aria-label="Chọn Tai nghe Bluetooth chống ồn Aura X2" 
+                  checked="" 
+                  data-check-row="" 
+                  type="checkbox"
+                  )
+                a.inner-thumb(href="product.html")
+                  .thumb(style="--h: 208")
+                    i.fa-solid.fa-headphones
+                .inner-info
+                  a(href="product.html") Tai nghe Bluetooth chống ồn Aura X2
+                  small Phân loại: Đen
+                .inner-price
+                  b 690.000đ
+                  s 990.000đ
+                .stepper
+                  button(
+                    aria-label="Giảm" 
+                    data-step="-1" 
+                    type="button"
+                    ) −
+                  input(
+                    aria-label="Số lượng" 
+                    max="111" 
+                    min="1" 
+                    value="1" 
+                    type="number"
+                    )
+                  button(
+                    aria-label="Tăng" 
+                    data-step="1" 
+                    type="button"
+                    ) +
+                .inner-line-total 690.000đ
+                button.inner-del(
+                  aria-label="Xóa" 
+                  data-remove="" 
+                  type="button"
+                  )
+                  i.fa-regular.fa-trash-can
+              .cart-row(data-price="329000")
+                input(
+                  aria-label="Chọn Sạc nhanh GaN 65W hai cổng" 
+                  checked="" 
+                  data-check-row="" 
+                  type="checkbox"
+                  )
+                a.inner-thumb(href="product.html")
+                  .thumb(style="--h: 213")
+                    i.fa-solid.fa-plug
+                .inner-info
+                  a(href="product.html") Sạc nhanh GaN 65W hai cổng
+                .inner-price
+                  b 329.000đ
+                  s 429.000đ
+                .stepper
+                  button(
+                    aria-label="Giảm" 
+                    data-step="-1" 
+                    type="button"
+                    ) −
+                  input(
+                    aria-label="Số lượng" 
+                    max="22" 
+                    min="1" 
+                    value="1" 
+                    type="number"
+                    )
+                  button(
+                    aria-label="Tăng" 
+                    data-step="1" 
+                    type="button"
+                    ) +
+                .inner-line-total 329.000đ
+                button.inner-del(
+                  aria-label="Xóa" 
+                  data-remove="" 
+                  type="button"
+                  )
+                  i.fa-regular.fa-trash-can
+            section.cart-group(data-store="6")
+              header
+                label.check
+                  input(
+                    checked="" 
+                    data-check-store="" 
+                    type="checkbox"
+                    )
+                  span.store-avatar.sm(style="--h: 48")
+                    i.fa-solid.fa-baby-carriage
+                a(href="store.html") Bé Yêu Mart
+                span.ship-note
+                  i.fa-solid.fa-truck-fast
+                  span(data-ship-text="")
+              .cart-row(data-price="179000")
+                input(
+                  aria-label="Chọn Bình sữa PPSU cổ rộng 240ml" 
+                  checked="" 
+                  data-check-row="" 
+                  type="checkbox"
+                  )
+                a.inner-thumb(href="product.html")
+                  .thumb(style="--h: 39")
+                    i.fa-solid.fa-bottle-droplet
+                .inner-info
+                  a(href="product.html") Bình sữa PPSU cổ rộng 240ml
+                .inner-price
+                  b 179.000đ
+                .stepper
+                  button(
+                    aria-label="Giảm" 
+                    data-step="-1" 
+                    type="button"
+                    ) −
+                  input(
+                    aria-label="Số lượng" 
+                    max="89" 
+                    min="1" 
+                    value="1" 
+                    type="number"
+                    )
+                  button(
+                    aria-label="Tăng" 
+                    data-step="1" 
+                    type="button"
+                    ) +
+                .inner-line-total 179.000đ
+                button.inner-del(
+                  aria-label="Xóa" 
+                  data-remove="" 
+                  type="button"
+                  )
+                  i.fa-regular.fa-trash-can
+          aside.cart-side
+            h3 Tóm tắt đơn hàng
+            form.voucher(data-voucher-form="")
+              label(for="v-code") Mã giảm giá
+              .voucher-row
+                input#v-code(
+                  placeholder="Ví dụ: SHEEP10" 
+                  name="voucher"
+                  )
+                button.btn.btn-outline.btn-sm(type="submit") Áp dụng
+              .voucher-hint
+                button(
+                  data-code="SHEEP10" 
+                  type="button"
+                  ) SHEEP10
+                button(
+                  data-code="WELCOME30" 
+                  type="button"
+                  ) WELCOME30
+                button(
+                  data-code="FREESHIP" 
+                  type="button"
+                  ) FREESHIP
+              p.voucher-msg(data-voucher-msg="")
+            dl.sum
+              div
+                dt
+                  | Tạm tính (
+                  span(data-sum="count") 6
+                  | sản phẩm)
+                dd(data-sum="sub") 1.665.000đ
+              div
+                dt
+                  | Phí vận chuyển (
+                  span(data-sum="stores") 3
+                  | gian hàng)
+                dd(data-sum="ship") 22.000đ
+              .is-green(
+                hidden="" 
+                data-sum-row="discount"
+                )
+                dt Giảm giá
+                dd(data-sum="discount")
+              .is-green(
+                hidden="" 
+                data-sum-row="shipdiscount"
+                )
+                dt Giảm phí vận chuyển
+                dd(data-sum="shipdiscount")
+              .sum-total
+                dt Tổng cộng
+                dd(data-sum="total") 1.687.000đ
+            a.btn.btn-primary.btn-lg.btn-block(href="checkout.html")
+              | Mua hàng (
+              span(data-picked-count="") 5
+              | )
+            p.sum-note Mỗi gian hàng sẽ giao thành một kiện riêng.
+  // End Section 14

@@ -1,0 +1,375 @@
+extends ../layout/default.pug
+
+block main
+  // Section 19
+  .section-19
+    .container
+      .inner-wrap
+        aside.side-menu
+          .side-user
+            span.store-avatar.lg(style="--h: 150") N
+            div
+              b Nguyễn Thu Hà
+              small thuha@email.com
+          nav(
+            aria-label="Menu tài khoản" 
+            data-hash-nav=""
+            )
+            a.inner-item(
+              data-p="profile" 
+              href="#profile"
+              )
+              i.fa-regular.fa-user
+              | Hồ sơ
+            a.inner-item(
+              data-p="orders" 
+              href="#orders"
+              )
+              i.fa-solid.fa-receipt
+              | Đơn hàng
+            a.inner-item(
+              data-p="wishlist" 
+              href="#wishlist"
+              )
+              i.fa-regular.fa-heart
+              | Yêu thích
+            a.inner-item(
+              data-p="vouchers" 
+              href="#vouchers"
+              )
+              i.fa-solid.fa-ticket
+              | Mã giảm giá
+          a.btn.btn-outline.btn-sm(href="login.html")
+            i.fa-solid.fa-right-from-bracket
+            | Đăng xuất
+        .panel(data-panel-id="profile")
+          h2 Hồ sơ của tôi
+          form.form-grid.acc-form(
+            novalidate="" 
+            method="post" 
+            action="account.html"
+            )
+            .field
+              label(for="p-name") Họ và tên
+              input#p-name(
+                data-rule="name" 
+                value="Nguyễn Thu Hà" 
+                name="name"
+                )
+              small.err
+            .field
+              label(for="p-mail") Email
+              input#p-mail(
+                disabled="" 
+                value="thuha@email.com"
+                )
+            .field
+              label(for="p-phone") Số điện thoại
+              input#p-phone(
+                data-rule="phone" 
+                value="0912345678" 
+                inputmode="tel" 
+                name="phone"
+                )
+              small.err
+            .field.full
+              button.btn.btn-primary(type="submit") Lưu thay đổi
+        .panel(
+          hidden="" 
+          data-panel-id="orders"
+          )
+          h2 Đơn hàng của tôi
+          .tabs(data-order-tabs="")
+            button.is-active(
+              data-status="all" 
+              type="button"
+              ) Tất cả
+            button(
+              data-status="pending" 
+              type="button"
+              ) Chờ xác nhận
+            button(
+              data-status="shipping" 
+              type="button"
+              ) Đang giao
+            button(
+              data-status="done" 
+              type="button"
+              ) Hoàn thành
+            button(
+              data-status="cancel" 
+              type="button"
+              ) Đã hủy
+          .order-list
+            article.order(data-status="shipping")
+              header
+                div
+                  b Mã đơn SP20260412
+                  small 29/10/2026
+                span.status.st-ship Đang giao
+              .order-group
+                a.order-store(href="store.html")
+                  i.fa-solid.fa-store
+                  | TechNest
+                .co-item
+                  .inner-thumb
+                    .thumb(style="--h: 208")
+                      i.fa-solid.fa-headphones
+                  .inner-info
+                    a(href="product.html") Tai nghe Bluetooth chống ồn Aura X2
+                    small Phân loại: Đen
+                  span.inner-qty x1
+                  b 690.000đ
+                .co-item
+                  .inner-thumb
+                    .thumb(style="--h: 213")
+                      i.fa-solid.fa-plug
+                  .inner-info
+                    a(href="product.html") Sạc nhanh GaN 65W hai cổng
+                  span.inner-qty x1
+                  b 329.000đ
+              footer
+                span
+                  | Tổng thanh toán:
+                  b 1.019.000đ
+                div
+                  a.btn.btn-primary.btn-sm(href="cart.html") Mua lại
+            article.order(data-status="pending")
+              header
+                div
+                  b Mã đơn SP20260431
+                  small 31/10/2026
+                span.status.st-wait Chờ xác nhận
+              .order-group
+                a.order-store(href="store.html")
+                  i.fa-solid.fa-store
+                  | Bé Yêu Mart
+                .co-item
+                  .inner-thumb
+                    .thumb(style="--h: 39")
+                      i.fa-solid.fa-bottle-droplet
+                  .inner-info
+                    a(href="product.html") Bình sữa PPSU cổ rộng 240ml
+                  span.inner-qty x1
+                  b 179.000đ
+              footer
+                span
+                  | Tổng thanh toán:
+                  b 201.000đ
+                div
+                  button.btn.btn-outline.btn-sm(
+                    data-cancel-order="" 
+                    type="button"
+                    ) Hủy đơn
+                  a.btn.btn-primary.btn-sm(href="cart.html") Mua lại
+            article.order(data-status="done")
+              header
+                div
+                  b Mã đơn SP20260398
+                  small 12/10/2026
+                span.status.st-done Hoàn thành
+              .order-group
+                a.order-store(href="store.html")
+                  i.fa-solid.fa-store
+                  | Nhà Len Đà Lạt
+                .co-item
+                  .inner-thumb
+                    .thumb(style="--h: 339")
+                      i.fa-solid.fa-shirt
+                  .inner-info
+                    a(href="product.html") Áo len cổ lọ dệt kim mềm
+                    small Phân loại: M
+                  span.inner-qty x1
+                  b 329.000đ
+                .co-item
+                  .inner-thumb
+                    .thumb(style="--h: 346")
+                      i.fa-solid.fa-socks
+                  .inner-info
+                    a(href="product.html") Set 3 đôi tất len cổ cao
+                  span.inner-qty x2
+                  b 138.000đ
+              footer
+                span
+                  | Tổng thanh toán:
+                  b 513.000đ
+                div
+                  a.btn.btn-primary.btn-sm(href="cart.html") Mua lại
+            article.order(data-status="cancel")
+              header
+                div
+                  b Mã đơn SP20260361
+                  small 02/10/2026
+                span.status.st-cancel Đã hủy
+              .order-group
+                a.order-store(href="store.html")
+                  i.fa-solid.fa-store
+                  | Mộc Mơ Beauty
+                .co-item
+                  .inner-thumb
+                    .thumb(style="--h: 290")
+                      i.fa-solid.fa-sun
+                  .inner-info
+                    a(href="product.html") Kem chống nắng SPF50+ không bết
+                  span.inner-qty x1
+                  b 259.000đ
+              footer
+                span
+                  | Tổng thanh toán:
+                  b 281.000đ
+                div
+                  a.btn.btn-primary.btn-sm(href="cart.html") Mua lại
+        .panel(
+          hidden="" 
+          data-panel-id="wishlist"
+          )
+          h2 Sản phẩm yêu thích
+          .grid-products.cols-4
+            article.card-product
+              a.inner-thumb(href="product.html")
+                .thumb(style="--h: 208")
+                  i.fa-solid.fa-headphones
+                span.badge-sale -30%
+              button.inner-wish.is-on(
+                aria-pressed="true" 
+                aria-label="Yêu thích" 
+                data-wish="" 
+                type="button"
+                )
+                i.fa-solid.fa-heart
+              .inner-body
+                a.inner-name(href="product.html") Tai nghe Bluetooth chống ồn Aura X2
+                a.inner-store(href="store.html")
+                  i.fa-solid.fa-store
+                  | TechNest
+                .inner-meta
+                  span.inner-rate
+                    i.fa-solid.fa-star
+                    | 4.8
+                  span Đã bán 4,3k
+                .inner-buy
+                  .inner-price
+                    b 690.000đ
+                    s 990.000đ
+                  button.inner-add(
+                    aria-label="Thêm Tai nghe Bluetooth chống ồn Aura X2 vào giỏ" 
+                    data-add="" 
+                    type="button"
+                    )
+                    i.fa-solid.fa-cart-plus
+            article.card-product
+              a.inner-thumb(href="product.html")
+                .thumb(style="--h: 290")
+                  i.fa-solid.fa-sun
+                span.badge-sale -21%
+              button.inner-wish.is-on(
+                aria-pressed="true" 
+                aria-label="Yêu thích" 
+                data-wish="" 
+                type="button"
+                )
+                i.fa-solid.fa-heart
+              .inner-body
+                a.inner-name(href="product.html") Kem chống nắng SPF50+ không bết
+                a.inner-store(href="store.html")
+                  i.fa-solid.fa-store
+                  | Mộc Mơ Beauty
+                .inner-meta
+                  span.inner-rate
+                    i.fa-solid.fa-star
+                    | 4.9
+                  span Đã bán 6,4k
+                .inner-buy
+                  .inner-price
+                    b 259.000đ
+                    s 329.000đ
+                  button.inner-add(
+                    aria-label="Thêm Kem chống nắng SPF50+ không bết vào giỏ" 
+                    data-add="" 
+                    type="button"
+                    )
+                    i.fa-solid.fa-cart-plus
+            article.card-product
+              a.inner-thumb(href="product.html")
+                .thumb(style="--h: 41")
+                  i.fa-solid.fa-baby
+                span.badge-sale -17%
+              button.inner-wish.is-on(
+                aria-pressed="true" 
+                aria-label="Yêu thích" 
+                data-wish="" 
+                type="button"
+                )
+                i.fa-solid.fa-heart
+              .inner-body
+                a.inner-name(href="product.html") Bỉm quần size M 60 miếng
+                a.inner-store(href="store.html")
+                  i.fa-solid.fa-store
+                  | Bé Yêu Mart
+                .inner-meta
+                  span.inner-rate
+                    i.fa-solid.fa-star
+                    | 4.9
+                  span Đã bán 9,9k
+                .inner-buy
+                  .inner-price
+                    b 299.000đ
+                    s 359.000đ
+                  button.inner-add(
+                    aria-label="Thêm Bỉm quần size M 60 miếng vào giỏ" 
+                    data-add="" 
+                    type="button"
+                    )
+                    i.fa-solid.fa-cart-plus
+            article.card-product
+              a.inner-thumb(href="product.html")
+                .thumb(style="--h: 262")
+                  i.fa-solid.fa-book
+              button.inner-wish.is-on(
+                aria-pressed="true" 
+                aria-label="Yêu thích" 
+                data-wish="" 
+                type="button"
+                )
+                i.fa-solid.fa-heart
+              .inner-body
+                a.inner-name(href="product.html") Sổ tay bìa da A5 kẻ chấm
+                a.inner-store(href="store.html")
+                  i.fa-solid.fa-store
+                  | Hiệu Sách Chín Mươi
+                .inner-meta
+                  span.inner-rate
+                    i.fa-solid.fa-star
+                    | 4.9
+                  span Đã bán 4,2k
+                .inner-buy
+                  .inner-price
+                    b 129.000đ
+                  button.inner-add(
+                    aria-label="Thêm Sổ tay bìa da A5 kẻ chấm vào giỏ" 
+                    data-add="" 
+                    type="button"
+                    )
+                    i.fa-solid.fa-cart-plus
+        .panel(
+          hidden="" 
+          data-panel-id="vouchers"
+          )
+          h2 Mã giảm giá
+          .voucher-list
+            .voucher-card
+              div
+                b SHEEP10
+                span Giảm 10%, tối đa 50.000đ cho đơn từ 200.000đ
+              a.btn.btn-outline.btn-sm(href="cart.html") Dùng ngay
+            .voucher-card
+              div
+                b WELCOME30
+                span Giảm 30.000đ cho đơn từ 300.000đ
+              a.btn.btn-outline.btn-sm(href="cart.html") Dùng ngay
+            .voucher-card
+              div
+                b FREESHIP
+                span Giảm tối đa 30.000đ phí vận chuyển
+              a.btn.btn-outline.btn-sm(href="cart.html") Dùng ngay
+  // End Section 19

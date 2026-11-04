@@ -1,0 +1,39 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(
+      content="width=device-width, initial-scale=1.0" 
+      name="viewport"
+      )
+    title #{pageTitle}
+    link(
+      href="/client/css/style.css" 
+      rel="stylesheet"
+      )
+    link(
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" 
+      rel="stylesheet"
+      )
+  body
+    
+    include ../partial/top-header.pug
+
+    include ../partial/header.pug
+
+
+    block main 
+
+    include ../partial/footer.pug
+
+
+    script(src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js")
+    script(src="https://unpkg.com/just-validate@latest/dist/just-validate.production.min.js")
+    script(src="/client/js/client.account.js")
+    script(src="/client/js/client.cart.js")
+    script(src="/client/js/client.index.js")
+    script(src="/client/js/client.login.js")
+    script(src="/client/js/client.product.js")
+    script(src="/client/js/client.seller.dashboard.js")
+    script(src="/client/js/client.seller.register.js")
+    script(src="/client/js/client.store.js")
