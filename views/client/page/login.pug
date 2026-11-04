@@ -16,17 +16,17 @@ block main
           .auth-tabs(data-tabs)
             button.is-active(type='button', data-tab='login') Đăng nhập
             button(type='button', data-tab='register') Đăng ký
-          form.auth-form(data-panel='login', action='login.html', method='post', novalidate)
+          form.auth-form(id="loginForm" data-panel='login', method='post', novalidate)
             h1 Chào mừng trở lại
             p Đăng nhập để xem giỏ hàng và đơn hàng của bạn.
             .field
               label(for='l-email') Email
-              input#l-email(name='email', type='email', autocomplete='email', data-rule='email')
+              input(id="l-email" name='email', type='email', autocomplete='email', data-rule='email')
               small.err
             .field
               label(for='l-pass') Mật khẩu
               .pass-wrap
-                input#l-pass(name='password', type='password', autocomplete='current-password', data-rule='password')
+                input(id="l-pass" name='password', type='password', autocomplete='current-password', data-rule='password')
                 button.toggle-pass(type='button', aria-label='Hiện mật khẩu')
                   i.fa-regular.fa-eye
               small.err
@@ -39,31 +39,31 @@ block main
               a.btn(href='#')
                 i.fa-brands.fa-facebook-f
                 |  Facebook
-          form.auth-form(data-panel='register', action='login.html', method='post', novalidate, hidden)
+          form.auth-form(id="registerForm" data-panel='register', method='post', novalidate, hidden)
             h1 Tạo tài khoản
             p Mất chưa đến một phút.
             .field
               label(for='r-name') Họ và tên
-              input#r-name(name='name', autocomplete='name', data-rule='name')
+              input(id="r-name" name='name', autocomplete='name', data-rule='name')
               small.err
             .field
               label(for='r-email') Email
-              input#r-email(name='email', type='email', autocomplete='email', data-rule='email')
+              input(id="r-email" name='email', type='email', autocomplete='email', data-rule='email')
               small.err
             .field
               label(for='r-pass') Mật khẩu
               .pass-wrap
-                input#r-pass(name='password', type='password', autocomplete='new-password', data-rule='password')
+                input(id="r-pass" name='password', type='password', autocomplete='new-password', data-rule='password')
                 button.toggle-pass(type='button', aria-label='Hiện mật khẩu')
                   i.fa-regular.fa-eye
               small.err
             .field
               label(for='r-confirm') Nhập lại mật khẩu
-              input#r-confirm(name='confirm', type='password', autocomplete='new-password', data-rule='confirm')
+              input(id="r-confirm" name='confirmPassword', type='password', autocomplete='new-password', data-rule='confirm')
               small.err
             .field
-              label.check
-                input(type='checkbox', name='agree', data-rule='checked', data-msg='Bạn cần đồng ý điều khoản để tiếp tục')
+              label(for='agree' class="check")
+                input(id='agree' type='checkbox', name='agree')
                 |  Tôi đồng ý với điều khoản sử dụng và chính sách bảo mật
               small.err
             button.btn.btn-primary.btn-lg.btn-block(type='submit') Đăng ký

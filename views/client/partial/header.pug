@@ -2,7 +2,7 @@
   .container
     .inner-wrap
       .inner-top
-        .inner-logo
+        a(class="inner-logo" href="/")
           img(src="/client/images/logo.svg")
           p Sheepop
         .inner-search
@@ -17,23 +17,23 @@
                 li Laptop
           input.inner-input(placeholder="Tìm sản phẩm, thương hiệu, gian hàng,...")
           button.inner-button Tìm
-        button.inner-account
+        a(href="/account" class="inner-account")
           i.fa-solid.fa-user
           | Tài khoản
-        .inner-cart
+        a(href="/cart" class="inner-cart")
           p
             i.fa-solid.fa-cart-shopping
             | Giỏ hàng
           p.inner-number 3
       .inner-line
       .inner-bottom
-        a(href="") Tất cả sản phẩm
-        a(href="") Thời trang
-        a(href="") Điện tử
-        a(href="") Nhà cửa
-        a(href="") Làm đẹp
-        a(href="") Thể thao
-        a(href="") Mẹ & bé
-        a(href="") Sách & văn phòng
-        a(href="") Thực phẩm
-        a(href="") Khuyến mãi
+        a(href="/products-list") Tất cả sản phẩm
+        a(href="/products-list") Thời trang
+        a(href="/products-list") Điện tử
+        a(href="/products-list") Nhà cửa
+        a(href="/products-list") Làm đẹp
+        a(href="/products-list") Thể thao
+        a(href="/products-list") Mẹ & bé
+        a(href="/products-list") Sách & văn phòng
+        a(href="/products-list") Thực phẩm
+        a(href="/products-list") Khuyến mãi

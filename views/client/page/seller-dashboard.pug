@@ -170,11 +170,11 @@ block main
         .form-grid
           .field.full
             label(for='n-name') Tên sản phẩm
-            input#n-name(name='name', data-rule='min3', data-msg='Tên sản phẩm cần ít nhất 3 ký tự')
+            input(id="n-name" name='name', data-rule='min3', data-msg='Tên sản phẩm cần ít nhất 3 ký tự')
             small.err
           .field
             label(for='n-cat') Danh mục
-            select#n-cat(name='category')
+            select(id="n-cat" name='category')
               option(value='thoi-trang') Thời trang
               option(value='dien-tu') Điện tử
               option(value='nha-cua') Nhà cửa
@@ -185,15 +185,15 @@ block main
               option(value='thuc-pham') Thực phẩm
           .field
             label(for='n-stock') Số lượng trong kho
-            input#n-stock(name='stock', type='number', min='1', value='50', data-rule='min1', data-msg='Kho cần ít nhất 1 sản phẩm')
+            input(id="n-stock" name='stock', type='number', min='1', value='50', data-rule='min1', data-msg='Kho cần ít nhất 1 sản phẩm')
             small.err
           .field
             label(for='n-price') Giá bán (đ)
-            input#n-price(name='price', type='number', min='1000', data-rule='price', data-msg='Giá bán tối thiểu 1.000đ')
+            input(id="n-price" name='price', type='number', min='1000', data-rule='price', data-msg='Giá bán tối thiểu 1.000đ')
             small.err
           .field
             label(for='n-old') Giá gốc (đ, không bắt buộc)
-            input#n-old(name='oldPrice', type='number', min='0', data-rule='oldprice', data-msg='Giá gốc phải lớn hơn giá bán')
+            input(id="n-old" name='oldPrice', type='number', min='0', data-rule='oldprice', data-msg='Giá gốc phải lớn hơn giá bán')
             small.err
         .modal-act
           button.btn.btn-ghost(type='button', data-close) Hủy

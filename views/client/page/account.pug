@@ -51,7 +51,8 @@ block main
             )
             .field
               label(for="p-name") Họ và tên
-              input#p-name(
+              input(
+                id="p-name"
                 data-rule="name" 
                 value="Nguyễn Thu Hà" 
                 name="name"
@@ -59,13 +60,15 @@ block main
               small.err
             .field
               label(for="p-mail") Email
-              input#p-mail(
+              input(
+                id="p-mail"
                 disabled="" 
                 value="thuha@email.com"
                 )
             .field
               label(for="p-phone") Số điện thoại
-              input#p-phone(
+              input(
+                id="p-phone"
                 data-rule="phone" 
                 value="0912345678" 
                 inputmode="tel" 

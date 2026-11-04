@@ -14,17 +14,17 @@ block main
               span Chủ gian hàng
             li
               span Xác nhận
-          form#reg-form(action='seller-register.html', method='post', novalidate)
+          form(id="reg-form" action='seller-register.html', method='post', novalidate)
             .reg-step
               p Thông tin này hiển thị trên trang gian hàng của bạn.
               .field
                 label(for='s-name') Tên gian hàng
-                input#s-name(name='shopName', placeholder='Ví dụ: Tiệm Gốm Nhỏ', data-rule='min3', data-msg='Tên gian hàng cần ít nhất 3 ký tự')
+                input(id="s-name" name='shopName', placeholder='Ví dụ: Tiệm Gốm Nhỏ', data-rule='min3', data-msg='Tên gian hàng cần ít nhất 3 ký tự')
                 small.err
               .form-grid
                 .field
                   label(for='s-cat') Ngành hàng chính
-                  select#s-cat(name='shopCategory', data-rule='required', data-msg='Chọn ngành hàng chính')
+                  select(id="s-cat" name='shopCategory', data-rule='required', data-msg='Chọn ngành hàng chính')
                     option(value) Chọn ngành hàng
                     option Thời trang
                     option Điện tử
@@ -37,7 +37,7 @@ block main
                   small.err
                 .field
                   label(for='s-city') Nơi gửi hàng
-                  select#s-city(name='shopCity', data-rule='required', data-msg='Chọn nơi gửi hàng')
+                  select(id="s-city" name='shopCity', data-rule='required', data-msg='Chọn nơi gửi hàng')
                     option(value) Chọn tỉnh / thành phố
                     option Hà Nội
                     option TP. Hồ Chí Minh
@@ -48,21 +48,21 @@ block main
                   small.err
               .field
                 label(for='s-desc') Giới thiệu ngắn (không bắt buộc)
-                textarea#s-desc(name='shopDesc', placeholder='Bạn bán gì và điều gì làm shop của bạn khác biệt?')
+                textarea(id="s-desc" name='shopDesc', placeholder='Bạn bán gì và điều gì làm shop của bạn khác biệt?')
             .reg-step(hidden)
               p Chúng tôi cần xác minh chủ gian hàng để bảo vệ người mua.
               .form-grid
                 .field
                   label(for='s-owner') Họ tên chủ gian hàng
-                  input#s-owner(name='owner', autocomplete='name', data-rule='name', data-msg='Nhập họ tên chủ gian hàng')
+                  input(id="s-owner" name='owner', autocomplete='name', data-rule='name', data-msg='Nhập họ tên chủ gian hàng')
                   small.err
                 .field
                   label(for='s-phone') Số điện thoại
-                  input#s-phone(name='phone', inputmode='tel', autocomplete='tel', data-rule='phone')
+                  input(id="s-phone" name='phone', inputmode='tel', autocomplete='tel', data-rule='phone')
                   small.err
                 .field.full
                   label(for='s-id') Số CCCD
-                  input#s-id(name='idNumber', inputmode='numeric', maxlength='12', data-rule='idno')
+                  input(id="s-id" name='idNumber', inputmode='numeric', maxlength='12', data-rule='idno')
                   small.err
             .reg-step(hidden)
               p Kiểm tra lại thông tin trước khi tạo gian hàng.

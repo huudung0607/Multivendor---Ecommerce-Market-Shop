@@ -7,7 +7,8 @@ block main
       .inner-wrap
         h1.page-title Thanh toán
         .checkout-root
-          form#checkout-form.co-main(
+          form.co-main(
+            id="checkout-form"
             novalidate="" 
             method="post" 
             action="checkout.html"
@@ -17,7 +18,8 @@ block main
               .form-grid
                 .field
                   label(for="c-name") Họ và tên
-                  input#c-name(
+                  input(
+                    id="c-name"
                     data-rule="name" 
                     autocomplete="name" 
                     name="name"
@@ -25,7 +27,8 @@ block main
                   small.err
                 .field
                   label(for="c-phone") Số điện thoại
-                  input#c-phone(
+                  input(
+                    id="c-phone"
                     data-rule="phone" 
                     autocomplete="tel" 
                     inputmode="tel" 
@@ -34,7 +37,8 @@ block main
                   small.err
                 .field
                   label(for="c-city") Tỉnh / Thành phố
-                  select#c-city(
+                  select(
+                    id="c-city"
                     data-msg="Chọn tỉnh / thành phố" 
                     data-rule="required" 
                     name="city"
@@ -50,7 +54,8 @@ block main
                   small.err
                 .field
                   label(for="c-ward") Quận / Huyện, Phường / Xã
-                  input#c-ward(
+                  input(
+                    id="c-ward"
                     data-msg="Nhập quận / huyện, phường / xã" 
                     data-rule="required" 
                     name="ward"
@@ -58,7 +63,8 @@ block main
                   small.err
                 .field.full
                   label(for="c-addr") Số nhà, tên đường
-                  input#c-addr(
+                  input(
+                    id="c-addr"
                     data-msg="Nhập số nhà và tên đường" 
                     data-rule="required" 
                     autocomplete="street-address" 

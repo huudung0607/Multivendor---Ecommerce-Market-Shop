@@ -14,7 +14,7 @@ block main
   .section-9
     .container
       .inner-wrap
-        form.inner-filter#filter-form(action='products-list.html', method='get', aria-label='Bộ lọc')
+        form.inner-filter(id="filter-form" action='products-list.html', method='get', aria-label='Bộ lọc')
           .filter-block
             h3 Danh mục
             ul
@@ -103,7 +103,7 @@ block main
               label.sort-box(for='sort')
                 | Sắp xếp
 
-                select#sort(name='sort', form='filter-form')
+                select(id="sort" name='sort', form='filter-form')
                   option(value='popular') Bán chạy nhất
                   option(value='newest') Mới nhất
                   option(value='price-asc') Giá thấp đến cao

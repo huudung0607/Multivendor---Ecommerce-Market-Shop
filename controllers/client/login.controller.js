@@ -1,5 +1,73 @@
+const User = require("../../models/client/user.model");
+
 module.exports.login = async(req, res) => {
   res.render("client/page/login.pug", {
     pageTitle: "Đăng nhập",
   })
+}
+
+module.exports.loginPOST = async(req, res) =>{
+  try{
+    const email = req.body.email;
+    const password = req.body.password;
+    const recordDetail = await User.findOne({
+      email: email,
+      deleted: false
+    }).select("+passwordHash");
+
+    if(!recordDetail || !(await recordDetail.comparePassword(password))){
+      res.json({
+        code: "error",
+        message: "Không tìm thấy người dùng"
+      });
+      return;
+    }
+    
+    res.json({
+      code: "success",
+      message: "Đăng nhập thành công",
+    })
+  }
+  catch(error){
+    console.log(error);
+    res.json({
+      code: "error",
+      message: "Dữ liệu không hợp lệ",
+    })
+  }
+}
+
+module.exports.registerPOST = async(req, res) =>{
+  try{
+    const recordDetail = await User.findOne({
+      email: req.body.email,
+      deleted: false,
+    });
+    if(recordDetail){
+      res.json({
+        code: "error",
+        message: "Tài khoản đã tồn tại",
+      });
+      return;
+    }
+
+    await User.create({
+      fullName: req.body.fullName,
+      email: req.body.email,
+      passwordHash: req.body.password,
+      role: "buyer",
+    }, req.body);
+
+    res.json({
+      code: "success",
+      message: "Tạo tài khoản thành công",
+    })
+  } catch(error){
+    console.log(error);
+    res.json({
+      code: "error",
+      message: "Dữ liệu không hợp lệ",
+    })
+  }
+  
 }
