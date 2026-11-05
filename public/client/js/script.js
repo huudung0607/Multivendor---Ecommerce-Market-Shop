@@ -546,3 +546,28 @@ if (registerForm) {
     });
 }
 // End Register Form
+
+// logOut
+const getLogOutButton = document.querySelector(".section-19 .side-menu button");
+console.log(getLogOutButton);
+if(getLogOutButton){
+  getLogOutButton.addEventListener("click", () => {
+    fetch("/account/logout", {
+      method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+        },
+    })
+      .then(res => res.json())
+      .then(data => {
+        if (data.code == "error") {
+          notyf.error(data.message);
+        }
+        if (data.code == "success") {
+          drawNotyf(data);
+          window.location.href = "/";
+        }
+      })
+  })
+}
+// End LogOut

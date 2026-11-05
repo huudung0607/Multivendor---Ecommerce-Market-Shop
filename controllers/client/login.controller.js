@@ -1,4 +1,5 @@
 const User = require("../../models/client/user.model");
+var jwt = require('jsonwebtoken');
 
 module.exports.login = async(req, res) => {
   res.render("client/page/login.pug", {
@@ -22,6 +23,22 @@ module.exports.loginPOST = async(req, res) =>{
       });
       return;
     }
+    
+    var token = jwt.sign(
+      {
+        id: recordDetail.id,
+      },
+      process.env.JWT_SECRET,
+      {
+        expiresIn: "2d",
+      }
+    )
+
+    res.cookie("token", token, {
+      maxAge: 2 * 24 * 60 * 60 * 1000,
+      httpOnly: true,
+      sameSite: "strict",
+    })
     
     res.json({
       code: "success",
@@ -69,5 +86,4 @@ module.exports.registerPOST = async(req, res) =>{
       message: "Dữ liệu không hợp lệ",
     })
   }
-  
 }

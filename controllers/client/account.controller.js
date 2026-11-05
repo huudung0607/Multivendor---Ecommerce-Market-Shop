@@ -3,3 +3,11 @@ module.exports.account = async(req, res) => {
     pageTitle: "Tài Khoản",
   })
 }
+
+module.exports.logOut = async(req, res) =>{
+  res.clearCookie("token");
+  res.json({
+    code: "success",
+    message: "Đăng xuất thành công",
+  })
+}
