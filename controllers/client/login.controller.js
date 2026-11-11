@@ -1,4 +1,4 @@
-const User = require("../../models/client/user.model");
+const User = require("../../models/user.model");
 var jwt = require('jsonwebtoken');
 
 module.exports.login = async(req, res) => {
@@ -63,7 +63,7 @@ module.exports.registerPOST = async(req, res) =>{
     if(recordDetail){
       res.json({
         code: "error",
-        message: "Tài khoản đã tồn tại",
+        message: "Email đã có tài khoản sử dụng",
       });
       return;
     }

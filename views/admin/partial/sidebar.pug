@@ -1,0 +1,52 @@
+aside.admin-side
+  a.inner-brand(href=`/${pathAdmin}/dashboard`)
+    i.fa-solid.fa-bag-shopping
+    div
+      | Sheepop
+      small Admin
+  nav.inner-menu
+    .inner-title Tổng quan
+    a.inner-item(href=`/${pathAdmin}/dashboard`)
+      i.fa-solid.fa-chart-pie
+      |  Dashboard
+    .inner-title Người dùng & Gian hàng
+    a.inner-item(href=`/${pathAdmin}/users`)
+      i.fa-solid.fa-users
+      |  Người dùng
+    a.inner-item(href=`/${pathAdmin}/stores`)
+      i.fa-solid.fa-store
+      |  Gian hàng
+    a.inner-item(href=`/${pathAdmin}/seller-applications`)
+      i.fa-solid.fa-file-signature
+      |  Duyệt người bán
+      span.inner-badge 5
+    .inner-title Hàng hóa & Đơn hàng
+    a.inner-item(href=`/${pathAdmin}/categories`)
+      i.fa-solid.fa-layer-group
+      |  Danh mục
+    a.inner-item(href=`/${pathAdmin}/products`)
+      i.fa-solid.fa-boxes-stacked
+      |  Sản phẩm
+    a.inner-item(href=`/${pathAdmin}/orders`)
+      i.fa-solid.fa-receipt
+      |  Đơn hàng
+    a.inner-item(href=`/${pathAdmin}/reviews`)
+      i.fa-solid.fa-star
+      |  Đánh giá
+    .inner-title Marketing & Tài chính
+    a.inner-item(href=`/${pathAdmin}/vouchers`)
+      i.fa-solid.fa-ticket
+      |  Voucher
+    a.inner-item(href=`/${pathAdmin}/banners`)
+      i.fa-solid.fa-image
+      |  Banner
+    a.inner-item(href=`/${pathAdmin}/payouts`)
+      i.fa-solid.fa-money-bill-transfer
+      |  Đối soát & rút tiền
+  .inner-foot
+    a(href='/')
+      i.fa-solid.fa-arrow-up-right-from-square
+      |  Xem trang mua sắm
+    a(href=`/${pathAdmin}/login`)
+      i.fa-solid.fa-right-from-bracket
+      |  Đăng xuất

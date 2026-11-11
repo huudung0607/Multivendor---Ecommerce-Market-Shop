@@ -1,0 +1,148 @@
+extends ../layout/default.pug
+
+block main
+  //  Tiêu đề trang
+  .page-head
+    div
+      .inner-crumb
+        a(href=`/${pathAdmin}/dashboard`) Admin
+        |  / Voucher
+      h1 Voucher
+      p Tạo và quản lý mã giảm giá toàn sàn
+    button.btn.btn-primary(type='button', data-open-modal='voucher-form')
+      i.fa-solid.fa-plus
+      |  Tạo voucher
+  //  End Tiêu đề trang
+  //  Danh sách voucher
+  .box
+    .toolbar
+      .search-box
+        i.fa-solid.fa-magnifying-glass
+        input(type='search', placeholder='Tìm mã voucher...', data-table-search='#voucherTable')
+      select.select
+        option Tất cả trạng thái
+        option Đang chạy
+        option Sắp diễn ra
+        option Hết hạn
+    .table-wrap
+      table.table#voucherTable
+        thead
+          tr
+            th Mã
+            th Ưu đãi
+            th Đơn tối thiểu
+            th Đã dùng
+            th Hiệu lực
+            th Bật
+            th
+        tbody
+          tr
+            td(data-l='Mã')
+              b SHEEP10
+            td(data-l='Ưu đãi') Giảm 10% (tối đa 50.000đ)
+            td(data-l='Đơn tối thiểu') 200.000đ
+            td(data-l='Đã dùng')
+              span.num 420/1000
+              .progress
+                i(style='width: 42%')
+            td(data-l='Hiệu lực') 01/11 – 30/11/2026
+            td(data-l='Bật')
+              label.switch
+                input(type='checkbox', checked)
+                span
+            td
+              .inner-act
+                button.btn-icon(type='button', title='Sửa', data-open-modal='voucher-form')
+                  i.fa-solid.fa-pen
+                button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-fill-name='SHEEP10')
+                  i.fa-solid.fa-trash
+          tr
+            td(data-l='Mã')
+              b FREESHIP
+            td(data-l='Ưu đãi') Miễn phí vận chuyển
+            td(data-l='Đơn tối thiểu') 150.000đ
+            td(data-l='Đã dùng')
+              span.num 980/1000
+              .progress
+                i(style='width: 98%')
+            td(data-l='Hiệu lực') 01/11 – 15/11/2026
+            td(data-l='Bật')
+              label.switch
+                input(type='checkbox', checked)
+                span
+            td
+              .inner-act
+                button.btn-icon(type='button', title='Sửa', data-open-modal='voucher-form')
+                  i.fa-solid.fa-pen
+                button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-fill-name='FREESHIP')
+                  i.fa-solid.fa-trash
+          tr
+            td(data-l='Mã')
+              b BLACKFRIDAY
+            td(data-l='Ưu đãi') Giảm 20% (tối đa 200.000đ)
+            td(data-l='Đơn tối thiểu') 500.000đ
+            td(data-l='Đã dùng')
+              span.num 0/2000
+              .progress
+                i(style='width: 0%')
+            td(data-l='Hiệu lực') 27/11 – 29/11/2026
+            td(data-l='Bật')
+              label.switch
+                input(type='checkbox')
+                span
+            td
+              .inner-act
+                button.btn-icon(type='button', title='Sửa', data-open-modal='voucher-form')
+                  i.fa-solid.fa-pen
+                button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-fill-name='BLACKFRIDAY')
+                  i.fa-solid.fa-trash
+    .pager
+      span Hiển thị 1–3 trên 3 voucher
+      ul
+        li
+          a(href='#')
+            i.fa-solid.fa-chevron-left
+        li
+          a.active(href='#') 1
+        li
+          a(href='#')
+            i.fa-solid.fa-chevron-right
+  //  End Danh sách voucher
+
+block modal
+  //  Thêm / sửa voucher
+  .modal(data-modal='voucher-form', hidden)
+    .modal-box(role='dialog', aria-modal='true')
+      form(action=`/${pathAdmin}/vouchers`, method='post', novalidate)
+        h3 Voucher
+        .form-grid
+          .field
+            label(for='v-code') Mã voucher
+            input.input(id='v-code', name='code', style='text-transform: uppercase')
+          .field
+            label(for='v-type') Loại giảm
+            select.select(id='v-type', name='type')
+              option(value='percent') Phần trăm (%)
+              option(value='fixed') Số tiền cố định
+              option(value='freeship') Miễn phí vận chuyển
+          .field
+            label(for='v-val') Giá trị giảm
+            input.input(id='v-val', name='value', type='number', min='0')
+          .field
+            label(for='v-max') Giảm tối đa (đ)
+            input.input(id='v-max', name='maxDiscount', type='number', min='0')
+          .field
+            label(for='v-min') Đơn tối thiểu (đ)
+            input.input(id='v-min', name='minOrder', type='number', min='0')
+          .field
+            label(for='v-limit') Tổng lượt dùng
+            input.input(id='v-limit', name='usageLimit', type='number', min='1')
+          .field
+            label(for='v-start') Bắt đầu
+            input.input(id='v-start', name='startAt', type='date')
+          .field
+            label(for='v-end') Kết thúc
+            input.input(id='v-end', name='endAt', type='date')
+        .modal-act
+          button.btn.btn-outline(type='button', data-close) Hủy
+          button.btn.btn-primary(type='submit') Lưu voucher

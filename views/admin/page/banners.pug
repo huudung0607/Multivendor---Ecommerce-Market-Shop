@@ -1,0 +1,95 @@
+extends ../layout/default.pug
+
+block main
+  //  Tiêu đề trang
+  .page-head
+    div
+      .inner-crumb
+        a(href=`/${pathAdmin}/dashboard`) Admin
+        |  / Banner
+      h1 Banner trang chủ
+      p Quản lý banner hiển thị trên trang chủ
+    button.btn.btn-primary(type='button', data-open-modal='banner-form')
+      i.fa-solid.fa-plus
+      |  Thêm banner
+  //  End Tiêu đề trang
+  //  Danh sách banner
+  .box
+    .banner-grid
+      .banner-card
+        .inner-img
+          i.fa-solid.fa-fire
+        .inner-info
+          .inner-text
+            b Siêu sale 11.11
+            br
+            small Liên kết: /products-list · Vị trí 1
+          label.switch
+            input(type='checkbox', checked)
+            span
+          .inner-act
+            button.btn-icon(type='button', title='Sửa', data-open-modal='banner-form')
+              i.fa-solid.fa-pen
+            button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-fill-name='Siêu sale 11.11')
+              i.fa-solid.fa-trash
+      .banner-card
+        .inner-img
+          i.fa-solid.fa-truck-fast
+        .inner-info
+          .inner-text
+            b Freeship toàn quốc
+            br
+            small Liên kết: /products-list · Vị trí 2
+          label.switch
+            input(type='checkbox', checked)
+            span
+          .inner-act
+            button.btn-icon(type='button', title='Sửa', data-open-modal='banner-form')
+              i.fa-solid.fa-pen
+            button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-fill-name='Freeship toàn quốc')
+              i.fa-solid.fa-trash
+      .banner-card
+        .inner-img
+          i.fa-solid.fa-hand-holding-heart
+        .inner-info
+          .inner-text
+            b Hàng thủ công độc đáo
+            br
+            small Liên kết: /store/tiem-gom-nho · Vị trí 3
+          label.switch
+            input(type='checkbox')
+            span
+          .inner-act
+            button.btn-icon(type='button', title='Sửa', data-open-modal='banner-form')
+              i.fa-solid.fa-pen
+            button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-fill-name='Hàng thủ công độc đáo')
+              i.fa-solid.fa-trash
+  //  End Danh sách banner
+
+block modal
+  //  Thêm / sửa banner
+  .modal(data-modal='banner-form', hidden)
+    .modal-box(role='dialog', aria-modal='true')
+      form(action=`/${pathAdmin}/banners`, method='post', enctype='multipart/form-data', novalidate)
+        h3 Banner
+        .form-grid
+          .field.full
+            label(for='b-title') Tiêu đề
+            input.input(id='b-title', name='title')
+          .field.full
+            label(for='b-img') Ảnh banner (khuyến nghị 1184×400)
+            input.input(id='b-img', name='image', type='file', accept='image/*')
+          .field.full
+            label(for='b-link') Đường dẫn khi bấm
+            input.input(id='b-link', name='link', placeholder='/products-list')
+          .field
+            label(for='b-pos') Vị trí
+            input.input(id='b-pos', name='position', type='number', min='1', value='1')
+          .field
+            label(for='b-active') Hiển thị
+            select.select(id='b-active', name='active')
+              option(value='true') Bật
+              option(value='false') Tắt
+        .modal-act
+          button.btn.btn-outline(type='button', data-close) Hủy
+          button.btn.btn-primary(type='submit') Lưu banner

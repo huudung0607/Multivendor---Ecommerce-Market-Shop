@@ -1,0 +1,13 @@
+//  Hộp thoại xác nhận xóa dùng chung
+.modal(data-modal='confirm-delete', hidden)
+  .modal-box.sm(role='dialog', aria-modal='true')
+    .inner-icon
+      i.fa-solid.fa-trash
+    h3 Xác nhận xóa
+    p.muted
+      | Bạn có chắc muốn xóa
+      b(data-fill='name') mục này
+      | ? Hành động này không thể hoàn tác.
+    .modal-act
+      button.btn.btn-outline(type='button', data-close) Hủy
+      button.btn.btn-danger(type='button', data-do-delete) Xóa

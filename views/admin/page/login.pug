@@ -1,0 +1,54 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(
+      content="width=device-width, initial-scale=1.0"
+      name="viewport"
+      )
+    title #{pageTitle}
+    link(
+      rel="icon"
+      type="image/png"
+      href="/client/images/logo-favicon.svg"
+    )
+    link(
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+      rel="stylesheet"
+      )
+    link(
+      href="/admin/css/style.css"
+      rel="stylesheet"
+      )
+  body
+    //  Đăng nhập admin
+    .login-wrap
+      .inner-art
+        h1 Trung tâm quản trị sàn thương mại điện tử
+        p Quản lý người dùng, gian hàng, sản phẩm và đơn hàng của toàn bộ hệ thống trong một nơi duy nhất.
+        ul
+          li
+            i.fa-solid.fa-circle-check
+            |  Duyệt người bán & kiểm duyệt sản phẩm
+          li
+            i.fa-solid.fa-circle-check
+            |  Theo dõi doanh thu, đơn hàng theo thời gian thực
+          li
+            i.fa-solid.fa-circle-check
+            |  Đối soát và chi trả cho gian hàng
+      .inner-form
+        form(action=`/${pathAdmin}/login`, method='post', novalidate)
+          h2 Đăng nhập Admin
+          p Vui lòng dùng tài khoản quản trị viên.
+          .field
+            label(for='email') Email
+            input.input(id='email', name='email', type='email', placeholder='admin@sheepop.vn')
+          .field
+            label(for='password') Mật khẩu
+            .inner-pw
+              input.input(id='password', name='password', type='password', placeholder='••••••••')
+              button(type='button', data-toggle-pw, aria-label='Hiện mật khẩu')
+                i.fa-solid.fa-eye
+          button.btn.btn-primary(type='submit') Đăng nhập
+    //  End Đăng nhập admin
+    script(src="/admin/js/script.js")

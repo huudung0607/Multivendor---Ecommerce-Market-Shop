@@ -1,0 +1,179 @@
+extends ../layout/default.pug
+
+block main
+  //  Tiêu đề trang
+  .page-head
+    div
+      .inner-crumb
+        a(href=`/${pathAdmin}/dashboard`) Admin
+        |  / Sản phẩm
+      h1 Sản phẩm
+      p Kiểm duyệt và quản lý sản phẩm của tất cả gian hàng
+  //  End Tiêu đề trang
+  //  Danh sách sản phẩm
+  .box
+    .tab-list
+      a.inner-item.active(href='#')
+        | Tất cả
+        span 5.410
+      a.inner-item(href='#')
+        | Chờ duyệt
+        span 14
+      a.inner-item(href='#')
+        | Đang bán
+        span 5.280
+      a.inner-item(href='#')
+        | Đã ẩn
+        span 98
+      a.inner-item(href='#')
+        | Vi phạm
+        span 18
+    .toolbar
+      .search-box
+        i.fa-solid.fa-magnifying-glass
+        input(type='search', placeholder='Tìm tên sản phẩm, SKU, gian hàng...', data-table-search='#prodTable')
+      select.select
+        option Tất cả danh mục
+        option Thời trang
+        option Điện tử
+        option Nhà cửa
+      select.select
+        option Tất cả gian hàng
+        option Tiệm Gốm Nhỏ
+        option Nhà Của Mộc
+    .bulk-bar(data-bulk)
+      b
+        span(data-bulk-count) 0
+        |  sản phẩm được chọn
+      button.btn.btn-sm.btn-soft-ok(type='button')
+        i.fa-solid.fa-check
+        |  Duyệt
+      button.btn.btn-sm.btn-soft-danger(type='button')
+        i.fa-solid.fa-eye-slash
+        |  Ẩn / gỡ
+    .table-wrap
+      table.table#prodTable
+        thead
+          tr
+            th
+              input(type='checkbox', data-check-all)
+            th Sản phẩm
+            th Gian hàng
+            th Danh mục
+            th Giá bán
+            th Kho
+            th Trạng thái
+            th
+        tbody
+          tr
+            td
+              input(type='checkbox', data-check-row)
+            td(data-l='Sản phẩm')
+              .tbl-user
+                span.inner-thumb
+                  i.fa-solid.fa-lightbulb
+                div
+                  b Đèn ngủ gỗ sồi ánh sáng ấm
+                  small SKU: DN-001
+            td(data-l='Gian hàng') Nhà Của Mộc
+            td(data-l='Danh mục') Nhà cửa
+            td(data-l='Giá bán') 259.000đ
+            td(data-l='Kho') 35
+            td(data-l='Trạng thái')
+              span.status.st-wait Chờ duyệt
+            td
+              .inner-act
+                button.btn-icon(type='button', title='Duyệt')
+                  i.fa-solid.fa-check
+                button.btn-icon(type='button', title='Ẩn sản phẩm')
+                  i.fa-solid.fa-eye-slash
+                button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-fill-name='Đèn ngủ gỗ sồi ánh sáng ấm')
+                  i.fa-solid.fa-trash
+          tr
+            td
+              input(type='checkbox', data-check-row)
+            td(data-l='Sản phẩm')
+              .tbl-user
+                span.inner-thumb
+                  i.fa-solid.fa-bed
+                div
+                  b Bộ chăn ga cotton 4 món
+                  small SKU: CG-204
+            td(data-l='Gian hàng') Nhà Của Mộc
+            td(data-l='Danh mục') Nhà cửa
+            td(data-l='Giá bán') 690.000đ
+            td(data-l='Kho') 48
+            td(data-l='Trạng thái')
+              span.status.st-done Đang bán
+            td
+              .inner-act
+                button.btn-icon(type='button', title='Duyệt')
+                  i.fa-solid.fa-check
+                button.btn-icon(type='button', title='Ẩn sản phẩm')
+                  i.fa-solid.fa-eye-slash
+                button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-fill-name='Bộ chăn ga cotton 4 món')
+                  i.fa-solid.fa-trash
+          tr
+            td
+              input(type='checkbox', data-check-row)
+            td(data-l='Sản phẩm')
+              .tbl-user
+                span.inner-thumb
+                  i.fa-solid.fa-headphones
+                div
+                  b Tai nghe Bluetooth chống ồn
+                  small SKU: TN-X9
+            td(data-l='Gian hàng') Điện Máy Khoa
+            td(data-l='Danh mục') Điện tử
+            td(data-l='Giá bán') 890.000đ
+            td(data-l='Kho') 0
+            td(data-l='Trạng thái')
+              span.status.st-cancel Hết hàng
+            td
+              .inner-act
+                button.btn-icon(type='button', title='Duyệt')
+                  i.fa-solid.fa-check
+                button.btn-icon(type='button', title='Ẩn sản phẩm')
+                  i.fa-solid.fa-eye-slash
+                button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-fill-name='Tai nghe Bluetooth chống ồn')
+                  i.fa-solid.fa-trash
+          tr
+            td
+              input(type='checkbox', data-check-row)
+            td(data-l='Sản phẩm')
+              .tbl-user
+                span.inner-thumb
+                  i.fa-solid.fa-clock
+                div
+                  b Đồng hồ nhái hàng hiệu
+                  small SKU: DH-FAKE
+            td(data-l='Gian hàng') Shop Giá Rẻ 99
+            td(data-l='Danh mục') Thời trang
+            td(data-l='Giá bán') 150.000đ
+            td(data-l='Kho') 20
+            td(data-l='Trạng thái')
+              span.status.st-lock Vi phạm
+            td
+              .inner-act
+                button.btn-icon(type='button', title='Duyệt')
+                  i.fa-solid.fa-check
+                button.btn-icon(type='button', title='Ẩn sản phẩm')
+                  i.fa-solid.fa-eye-slash
+                button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-fill-name='Đồng hồ nhái hàng hiệu')
+                  i.fa-solid.fa-trash
+    .pager
+      span Hiển thị 1–4 trên 5.410 sản phẩm
+      ul
+        li
+          a(href='#')
+            i.fa-solid.fa-chevron-left
+        li
+          a.active(href='#') 1
+        li
+          a(href='#') 2
+        li
+          a(href='#') 3
+        li
+          a(href='#')
+            i.fa-solid.fa-chevron-right
+  //  End Danh sách sản phẩm

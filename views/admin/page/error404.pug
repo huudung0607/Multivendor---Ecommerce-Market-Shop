@@ -1,0 +1,39 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(
+      content="width=device-width, initial-scale=1.0"
+      name="viewport"
+      )
+    title #{pageTitle}
+    link(
+      rel="icon"
+      type="image/png"
+      href="/client/images/logo-favicon.svg"
+    )
+    link(
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+      rel="stylesheet"
+      )
+    link(
+      href="/admin/css/style.css"
+      rel="stylesheet"
+      )
+  body
+    //  Lỗi 404
+    .error-wrap
+      .inner-box
+        .inner-icon
+          i.fa-solid.fa-compass
+        .inner-code 404
+        h1 Không tìm thấy trang
+        p Trang bạn đang tìm không tồn tại, đã bị di chuyển hoặc bạn không có quyền truy cập.
+        .inner-act
+          a.btn.btn-outline(href='javascript:history.back()')
+            i.fa-solid.fa-arrow-left
+            |  Quay lại
+          a.btn.btn-primary(href=`/${pathAdmin}/dashboard`)
+            i.fa-solid.fa-chart-pie
+            |  Về Dashboard
+    //  End Lỗi 404

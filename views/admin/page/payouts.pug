@@ -1,0 +1,137 @@
+extends ../layout/default.pug
+
+block main
+  //  Tiêu đề trang
+  .page-head
+    div
+      .inner-crumb
+        a(href=`/${pathAdmin}/dashboard`) Admin
+        |  / Đối soát & rút tiền
+      h1 Đối soát & rút tiền
+      p Xử lý yêu cầu rút tiền và chi trả cho gian hàng
+  //  End Tiêu đề trang
+  //  Thống kê
+  .stat-grid
+    .stat
+      span.inner-icon.orange
+        i.fa-solid.fa-hourglass-half
+      div
+        span Chờ xử lý
+        b 7
+    .stat
+      span.inner-icon.green
+        i.fa-solid.fa-sack-dollar
+      div
+        span Tổng chờ chi
+        b 48,6 triệu
+    .stat
+      span.inner-icon.blue
+        i.fa-solid.fa-circle-check
+      div
+        span Đã chi tháng này
+        b 612 triệu
+    .stat
+      span.inner-icon.purple
+        i.fa-solid.fa-percent
+      div
+        span Hoa hồng thu được
+        b 31,4 triệu
+  //  End Thống kê
+  //  Danh sách yêu cầu rút tiền
+  .box
+    .tab-list
+      a.inner-item.active(href='#')
+        | Chờ xử lý
+        span 7
+      a.inner-item(href='#')
+        | Đang xử lý
+        span 2
+      a.inner-item(href='#')
+        | Đã chi
+        span 340
+      a.inner-item(href='#')
+        | Thất bại
+        span 4
+    .toolbar
+      .search-box
+        i.fa-solid.fa-magnifying-glass
+        input(type='search', placeholder='Tìm gian hàng, mã yêu cầu...', data-table-search='#payoutTable')
+      input.input(type='date')
+    .table-wrap
+      table.table#payoutTable
+        thead
+          tr
+            th Mã
+            th Gian hàng
+            th Tài khoản nhận
+            th Số tiền
+            th Ngày yêu cầu
+            th Trạng thái
+            th
+        tbody
+          tr
+            td(data-l='Mã')
+              b PO-0102
+            td(data-l='Gian hàng') Tiệm Gốm Nhỏ
+            td(data-l='Tài khoản nhận') Vietcombank · ****4821
+            td(data-l='Số tiền') 12.500.000đ
+            td(data-l='Ngày yêu cầu') 10/11/2026
+            td(data-l='Trạng thái')
+              span.status.st-wait Chờ xử lý
+            td
+              .inner-act
+                button.btn.btn-sm.btn-soft-danger(type='button') Từ chối
+                button.btn.btn-sm.btn-primary(type='button') Duyệt chi
+          tr
+            td(data-l='Mã')
+              b PO-0101
+            td(data-l='Gian hàng') Nhà Của Mộc
+            td(data-l='Tài khoản nhận') Techcombank · ****7733
+            td(data-l='Số tiền') 9.800.000đ
+            td(data-l='Ngày yêu cầu') 09/11/2026
+            td(data-l='Trạng thái')
+              span.status.st-wait Chờ xử lý
+            td
+              .inner-act
+                button.btn.btn-sm.btn-soft-danger(type='button') Từ chối
+                button.btn.btn-sm.btn-primary(type='button') Duyệt chi
+          tr
+            td(data-l='Mã')
+              b PO-0099
+            td(data-l='Gian hàng') Sách Cũ Hà Nội
+            td(data-l='Tài khoản nhận') MB Bank · ****1120
+            td(data-l='Số tiền') 6.200.000đ
+            td(data-l='Ngày yêu cầu') 08/11/2026
+            td(data-l='Trạng thái')
+              span.status.st-ship Đang xử lý
+            td
+              .inner-act
+                button.btn.btn-sm.btn-outline(type='button') Chi tiết
+          tr
+            td(data-l='Mã')
+              b PO-0095
+            td(data-l='Gian hàng') Mỹ Phẩm Xanh
+            td(data-l='Tài khoản nhận') BIDV · ****9005
+            td(data-l='Số tiền') 4.300.000đ
+            td(data-l='Ngày yêu cầu') 05/11/2026
+            td(data-l='Trạng thái')
+              span.status.st-done Đã chi
+            td
+              .inner-act
+                button.btn.btn-sm.btn-outline(type='button') Chi tiết
+    .pager
+      span Hiển thị 1–4 trên 353 yêu cầu
+      ul
+        li
+          a(href='#')
+            i.fa-solid.fa-chevron-left
+        li
+          a.active(href='#') 1
+        li
+          a(href='#') 2
+        li
+          a(href='#') 3
+        li
+          a(href='#')
+            i.fa-solid.fa-chevron-right
+  //  End Danh sách yêu cầu rút tiền

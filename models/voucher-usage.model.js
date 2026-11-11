@@ -19,7 +19,7 @@ const schema = new mongoose.Schema(
     },
     discountAmount: { type: Number, default: 0 },
   },
-  { timestamps: { createdAt: true, updatedAt: false } },
+  { timestamps: true },
 );
 
 schema.index({ voucherId: 1, userId: 1 });

@@ -1,0 +1,216 @@
+extends ../layout/default.pug
+
+block main
+  //  Tiêu đề trang
+  .page-head
+    div
+      .inner-crumb
+        a(href=`/${pathAdmin}/dashboard`) Admin
+        |  / Người dùng
+      h1 Người dùng
+      p Quản lý tài khoản người mua, người bán và quản trị viên
+    button.btn.btn-primary(type='button', data-open-modal='user-form')
+      i.fa-solid.fa-plus
+      |  Thêm người dùng
+  //  End Tiêu đề trang
+  //  Danh sách người dùng
+  .box
+    .tab-list
+      a.inner-item.active(href='#')
+        | Tất cả
+        span 24.918
+      a.inner-item(href='#')
+        | Người mua
+        span 24.590
+      a.inner-item(href='#')
+        | Người bán
+        span 312
+      a.inner-item(href='#')
+        | Quản trị
+        span 16
+    .toolbar
+      .search-box
+        i.fa-solid.fa-magnifying-glass
+        input(type='search', placeholder='Tìm theo tên, email, số điện thoại...', data-table-search='#userTable')
+      select.select
+        option Tất cả trạng thái
+        option Hoạt động
+        option Bị khóa
+        option Chờ xác minh
+    .bulk-bar(data-bulk)
+      b
+        span(data-bulk-count) 0
+        |  người dùng được chọn
+      button.btn.btn-sm.btn-soft-danger(type='button')
+        i.fa-solid.fa-lock
+        |  Khóa tài khoản
+      button.btn.btn-sm.btn-soft-ok(type='button')
+        i.fa-solid.fa-lock-open
+        |  Mở khóa
+    .table-wrap
+      table.table#userTable
+        thead
+          tr
+            th
+              input(type='checkbox', data-check-all)
+            th Người dùng
+            th Điện thoại
+            th Vai trò
+            th Ngày tham gia
+            th Trạng thái
+            th
+        tbody
+          tr
+            td
+              input(type='checkbox', data-check-row)
+            td(data-l='Người dùng')
+              .tbl-user
+                span.avatar N
+                div
+                  b Nguyễn Thu Hà
+                  small thuha@gmail.com
+            td(data-l='Điện thoại') 0901234567
+            td(data-l='Vai trò')
+              span.status.st-role Người mua
+            td(data-l='Ngày tham gia') 12/01/2026
+            td(data-l='Trạng thái')
+              span.status.st-done Hoạt động
+            td
+              .inner-act
+                button.btn-icon(type='button', title='Xem', data-open-modal='user-detail', data-fill-name='Nguyễn Thu Hà', data-fill-email='thuha@gmail.com', data-fill-phone='0901234567', data-fill-role='Người mua', data-fill-date='12/01/2026')
+                  i.fa-solid.fa-eye
+                button.btn-icon(type='button', title='Khóa tài khoản')
+                  i.fa-solid.fa-lock
+                button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-fill-name='Nguyễn Thu Hà')
+                  i.fa-solid.fa-trash
+          tr
+            td
+              input(type='checkbox', data-check-row)
+            td(data-l='Người dùng')
+              .tbl-user
+                span.avatar T
+                div
+                  b Trần Quốc Việt
+                  small quocviet@gmail.com
+            td(data-l='Điện thoại') 0912345678
+            td(data-l='Vai trò')
+              span.status.st-role Người bán
+            td(data-l='Ngày tham gia') 03/02/2026
+            td(data-l='Trạng thái')
+              span.status.st-done Hoạt động
+            td
+              .inner-act
+                button.btn-icon(type='button', title='Xem', data-open-modal='user-detail', data-fill-name='Trần Quốc Việt', data-fill-email='quocviet@gmail.com', data-fill-phone='0912345678', data-fill-role='Người bán', data-fill-date='03/02/2026')
+                  i.fa-solid.fa-eye
+                button.btn-icon(type='button', title='Khóa tài khoản')
+                  i.fa-solid.fa-lock
+                button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-fill-name='Trần Quốc Việt')
+                  i.fa-solid.fa-trash
+          tr
+            td
+              input(type='checkbox', data-check-row)
+            td(data-l='Người dùng')
+              .tbl-user
+                span.avatar L
+                div
+                  b Lê Mai Anh
+                  small maianh@gmail.com
+            td(data-l='Điện thoại') 0933456789
+            td(data-l='Vai trò')
+              span.status.st-role Người mua
+            td(data-l='Ngày tham gia') 21/02/2026
+            td(data-l='Trạng thái')
+              span.status.st-wait Chờ xác minh
+            td
+              .inner-act
+                button.btn-icon(type='button', title='Xem', data-open-modal='user-detail', data-fill-name='Lê Mai Anh', data-fill-email='maianh@gmail.com', data-fill-phone='0933456789', data-fill-role='Người mua', data-fill-date='21/02/2026')
+                  i.fa-solid.fa-eye
+                button.btn-icon(type='button', title='Khóa tài khoản')
+                  i.fa-solid.fa-lock
+                button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-fill-name='Lê Mai Anh')
+                  i.fa-solid.fa-trash
+          tr
+            td
+              input(type='checkbox', data-check-row)
+            td(data-l='Người dùng')
+              .tbl-user
+                span.avatar P
+                div
+                  b Phạm Đức Long
+                  small duclong@gmail.com
+            td(data-l='Điện thoại') 0944567890
+            td(data-l='Vai trò')
+              span.status.st-role Người mua
+            td(data-l='Ngày tham gia') 08/03/2026
+            td(data-l='Trạng thái')
+              span.status.st-lock Bị khóa
+            td
+              .inner-act
+                button.btn-icon(type='button', title='Xem', data-open-modal='user-detail', data-fill-name='Phạm Đức Long', data-fill-email='duclong@gmail.com', data-fill-phone='0944567890', data-fill-role='Người mua', data-fill-date='08/03/2026')
+                  i.fa-solid.fa-eye
+                button.btn-icon(type='button', title='Mở khóa')
+                  i.fa-solid.fa-lock-open
+                button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-fill-name='Phạm Đức Long')
+                  i.fa-solid.fa-trash
+    .pager
+      span Hiển thị 1–4 trên 24.918 người dùng
+      ul
+        li
+          a(href='#')
+            i.fa-solid.fa-chevron-left
+        li
+          a.active(href='#') 1
+        li
+          a(href='#') 2
+        li
+          a(href='#') 3
+        li
+          a(href='#')
+            i.fa-solid.fa-chevron-right
+  //  End Danh sách người dùng
+
+block modal
+  //  Xem chi tiết người dùng
+  .modal(data-modal='user-detail', hidden)
+    .modal-box(role='dialog', aria-modal='true')
+      h3 Thông tin người dùng
+      dl.info-list
+        dt Họ tên
+        dd(data-fill='name')
+        dt Email
+        dd(data-fill='email')
+        dt Điện thoại
+        dd(data-fill='phone')
+        dt Vai trò
+        dd(data-fill='role')
+        dt Ngày tham gia
+        dd(data-fill='date')
+      .modal-act
+        button.btn.btn-outline(type='button', data-close) Đóng
+  //  Thêm người dùng
+  .modal(data-modal='user-form', hidden)
+    .modal-box(role='dialog', aria-modal='true')
+      form(action=`/${pathAdmin}/users`, method='post', novalidate)
+        h3 Thêm người dùng
+        .form-grid
+          .field.full
+            label(for='u-name') Họ và tên
+            input.input(id='u-name', name='fullName')
+          .field
+            label(for='u-email') Email
+            input.input(id='u-email', name='email', type='email')
+          .field
+            label(for='u-phone') Số điện thoại
+            input.input(id='u-phone', name='phone')
+          .field
+            label(for='u-role') Vai trò
+            select.select(id='u-role', name='role')
+              option(value='buyer') Người mua
+              option(value='seller') Người bán
+              option(value='admin') Quản trị viên
+          .field
+            label(for='u-pw') Mật khẩu
+            input.input(id='u-pw', name='password', type='password')
+        .modal-act
+          button.btn.btn-outline(type='button', data-close) Hủy
+          button.btn.btn-primary(type='submit') Tạo tài khoản

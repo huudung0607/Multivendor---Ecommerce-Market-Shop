@@ -549,7 +549,6 @@ if (registerForm) {
 
 // logOut
 const getLogOutButton = document.querySelector(".section-19 .side-menu button");
-console.log(getLogOutButton);
 if(getLogOutButton){
   getLogOutButton.addEventListener("click", () => {
     fetch("/account/logout", {

@@ -1,0 +1,19 @@
+extends ../layout/default.pug
+
+block main
+  //  Section 23
+  .section-23
+    .container
+      .inner-wrap
+        h1 Ối, không tìm thấy trang này!
+        p Trang bạn đang tìm không tồn tại, đã bị xóa hoặc đường dẫn bị gõ sai. Hãy quay lại mua sắm nhé.
+        .inner-btns
+          a.btn.btn-primary(href='/')
+            i.fa-solid.fa-house
+            |  Về trang chủ
+        .inner-links
+          span Hoặc xem nhanh:
+          a(href='/products-list') Tất cả sản phẩm
+          a(href='/cart') Giỏ hàng
+          a(href='/account') Tài khoản
+  //  End Section 23

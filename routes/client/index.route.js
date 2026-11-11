@@ -19,6 +19,7 @@ router.use("/login", loginRouter);
 router.use("/product", authMiddlewware.verifyToken, productRouter);
 router.use("/products-list", productsListRouter);
 router.use("/seller-dashboard", authMiddlewware.verifyToken, sellerDashboardRouter);
-router.use("/seller-register", sellerRegisterRouter);
+router.use("/seller-register", authMiddlewware.verifyToken, sellerRegisterRouter);
 router.use("/store", storeRouter);
+
 module.exports = router;

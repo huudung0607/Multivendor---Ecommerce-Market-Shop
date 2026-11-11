@@ -1,0 +1,174 @@
+extends ../layout/default.pug
+
+block main
+  //  Tiêu đề trang
+  .page-head
+    div
+      .inner-crumb
+        a(href=`/${pathAdmin}/dashboard`) Admin
+        |  / Dashboard
+      h1 Dashboard
+      p Tổng quan hoạt động toàn sàn Sheepop
+  //  End Tiêu đề trang
+  //  Thống kê
+  .stat-grid
+    .stat
+      span.inner-icon.green
+        i.fa-solid.fa-sack-dollar
+      div
+        span Tổng doanh thu (GMV)
+        b 1,25 tỷ
+        span.inner-trend
+          i.fa-solid.fa-arrow-trend-up
+          |  12,4% so với tháng trước
+    .stat
+      span.inner-icon.blue
+        i.fa-solid.fa-receipt
+      div
+        span Đơn hàng
+        b 8.426
+        span.inner-trend
+          i.fa-solid.fa-arrow-trend-up
+          |  8,1% so với tháng trước
+    .stat
+      span.inner-icon.orange
+        i.fa-solid.fa-store
+      div
+        span Gian hàng hoạt động
+        b 312
+        span.inner-trend
+          i.fa-solid.fa-arrow-trend-up
+          |  5 gian hàng chờ duyệt
+    .stat
+      span.inner-icon.purple
+        i.fa-solid.fa-users
+      div
+        span Người dùng
+        b 24.918
+        span.inner-trend.down
+          i.fa-solid.fa-arrow-trend-down
+          |  2,3% so với tháng trước
+  //  End Thống kê
+  //  Biểu đồ
+  .grid-main
+    .box
+      .inner-head
+        div
+          h3 Doanh thu & đơn hàng
+          small 12 tháng gần nhất
+      .inner-body
+        .chart-box
+          canvas#revenueChart
+  //  End Biểu đồ
+  //  Top gian hàng & việc cần xử lý
+  .grid-half
+    .box
+      .inner-head
+        h3 Top gian hàng
+        a.btn.btn-outline.btn-sm(href=`/${pathAdmin}/stores`) Xem tất cả
+      .inner-body
+        .rank-row
+          span.avatar 1
+          .inner-text
+            b Tiệm Gốm Nhỏ
+            .inner-bar
+              i(style='width: 92%')
+          span.num 128 triệu
+        .rank-row
+          span.avatar 2
+          .inner-text
+            b Nhà Của Mộc
+            .inner-bar
+              i(style='width: 78%')
+          span.num 104 triệu
+        .rank-row
+          span.avatar 3
+          .inner-text
+            b Sách Cũ Hà Nội
+            .inner-bar
+              i(style='width: 65%')
+          span.num 86 triệu
+        .rank-row
+          span.avatar 4
+          .inner-text
+            b Mỹ Phẩm Xanh
+            .inner-bar
+              i(style='width: 54%')
+          span.num 71 triệu
+    .box
+      .inner-head
+        h3 Việc cần xử lý
+      .inner-body
+        .rank-row
+          span.avatar
+            i.fa-solid.fa-file-signature
+          .inner-text
+            b Hồ sơ đăng ký người bán chờ duyệt
+          a.status.st-wait(href=`/${pathAdmin}/seller-applications`) 5
+        .rank-row
+          span.avatar
+            i.fa-solid.fa-box
+          .inner-text
+            b Sản phẩm chờ kiểm duyệt
+          a.status.st-wait(href=`/${pathAdmin}/products`) 14
+        .rank-row
+          span.avatar
+            i.fa-solid.fa-money-bill-transfer
+          .inner-text
+            b Yêu cầu rút tiền chờ xử lý
+          a.status.st-wait(href=`/${pathAdmin}/payouts`) 7
+        .rank-row
+          span.avatar
+            i.fa-solid.fa-flag
+          .inner-text
+            b Đánh giá bị báo cáo vi phạm
+          a.status.st-wait(href=`/${pathAdmin}/reviews`) 3
+  //  End Top gian hàng & việc cần xử lý
+  //  Đơn hàng mới nhất
+  .box
+    .inner-head
+      h3 Đơn hàng mới nhất
+      a.btn.btn-outline.btn-sm(href=`/${pathAdmin}/orders`) Xem tất cả
+    .table-wrap
+      table.table
+        thead
+          tr
+            th Mã đơn
+            th Người mua
+            th Gian hàng
+            th Tổng tiền
+            th Trạng thái
+        tbody
+          tr
+            td(data-l='Mã đơn')
+              b SP20260431
+            td(data-l='Người mua') Nguyễn Thu Hà
+            td(data-l='Gian hàng') Tiệm Gốm Nhỏ
+            td(data-l='Tổng tiền') 328.000đ
+            td(data-l='Trạng thái')
+              span.status.st-wait Chờ xác nhận
+          tr
+            td(data-l='Mã đơn')
+              b SP20260430
+            td(data-l='Người mua') Trần Quốc Việt
+            td(data-l='Gian hàng') Nhà Của Mộc
+            td(data-l='Tổng tiền') 1.190.000đ
+            td(data-l='Trạng thái')
+              span.status.st-ship Đang giao
+          tr
+            td(data-l='Mã đơn')
+              b SP20260429
+            td(data-l='Người mua') Lê Mai Anh
+            td(data-l='Gian hàng') Sách Cũ Hà Nội
+            td(data-l='Tổng tiền') 156.000đ
+            td(data-l='Trạng thái')
+              span.status.st-done Hoàn thành
+          tr
+            td(data-l='Mã đơn')
+              b SP20260428
+            td(data-l='Người mua') Phạm Đức Long
+            td(data-l='Gian hàng') Mỹ Phẩm Xanh
+            td(data-l='Tổng tiền') 489.000đ
+            td(data-l='Trạng thái')
+              span.status.st-cancel Đã hủy
+  //  End Đơn hàng mới nhất
