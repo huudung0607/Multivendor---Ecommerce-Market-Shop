@@ -16,6 +16,7 @@ html(lang="vi")
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
       rel="stylesheet"
       )
+    link(href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css" rel="stylesheet")
     link(
       href="/admin/css/style.css"
       rel="stylesheet"
@@ -38,5 +39,10 @@ html(lang="vi")
 
     block modal
 
+    script(src="https://unpkg.com/just-validate@latest/dist/just-validate.production.min.js")
+    script(src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js")
     script(src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js")
+    script(src="/admin/js/notify.js")
+    script.
+      const pathAdmin = "#{pathAdmin}";
     script(src="/admin/js/script.js")

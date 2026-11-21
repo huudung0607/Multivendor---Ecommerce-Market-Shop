@@ -18,9 +18,11 @@ users ──1:1── stores (seller)            users ──1:N── addresses
 users ──1:1── carts                      users ──1:N── wishlists
 users ──1:N── orders (người mua)         stores ──1:N── products
 stores ──1:N── sub_orders (đơn con)      categories ──1:N── products
-orders ──ages          orders ──1:N── payments
-orders ──1:N── notification1:N── sub_orders ──1:N── items  products ──1:N── reviews
-vouchers ──1:N── voucher_uss             stores ──1:N── payouts
+orders ──1:N── sub_orders                orders ──1:N── payments
+users ──1:N── notifications              sub_orders ──1:N── items (nhúng)
+products ──1:N── reviews                 vouchers ──1:N── voucher_usages
+stores ──1:N── payouts                   users ──N:M── stores (store_follows)
+sub_orders ──1:N── return_requests       users ──1:N── reports (báo cáo vi phạm)
 ```
 
 Luồng đơn hàng multivendor: một giỏ hàng có nhiều shop → khi thanh toán sinh **1 `orders`** (đơn tổng, thanh toán 1 lần) và **N `sub_orders`** (mỗi shop một đơn con, shop tự xác nhận và giao).
@@ -37,7 +39,6 @@ Luồng đơn hàng multivendor: một giỏ hàng có nhiều shop → khi than
 | 4 | categories | Danh mục sản phẩm (có cấp cha–con) |
 | 5 | products | Sản phẩm |
 | 6 | carts | Giỏ hàng |
-| 7 | wishlists | Sản phẩm yêu thích |
 | 8 | orders | Đơn tổng của người mua |
 | 9 | sub_orders | Đơn con theo từng gian hàng |
 | 10 | payments | Giao dịch thanh toán |
@@ -48,6 +49,9 @@ Luồng đơn hàng multivendor: một giỏ hàng có nhiều shop → khi than
 | 15 | notifications | Thông báo |
 | 16 | banners | Banner trang chủ (admin quản lý) |
 | 17 | seller_applications | Hồ sơ đăng ký làm người bán |
+| 18 | store_follows | Người dùng theo dõi gian hàng *(bổ sung)* |
+| 19 | return_requests | Yêu cầu đổi trả / hoàn tiền *(bổ sung)* |
+| 20 | reports | Báo cáo vi phạm sản phẩm / shop / đánh giá *(bổ sung)* |
 
 ---
 
@@ -64,7 +68,7 @@ Luồng đơn hàng multivendor: một giỏ hàng có nhiều shop → khi than
 | avatar | String | URL ảnh |
 | gender | String | `male` / `female` / `other` |
 | dateOfBirth | Date | |
-| role | String |`guest (mặc định)` | `buyer` / `seller` / `admin` |
+| role | String | `buyer` (mặc định) / `seller` / `admin` (khách chưa đăng nhập = guest, không lưu DB) |
 | storeId | ObjectId | ref `stores`, có khi role = seller |
 | status | String | `active` / `locked` / `pending` |
 | emailVerified | Boolean | mặc định false |
@@ -375,6 +379,57 @@ Hồ sơ đăng ký ở `seller-register.html` (3 bước), chờ admin duyệt.
 | rejectReason | String | |
 | createdAt, updatedAt | Date | |
 
+### 3.18 `store_follows` *(bổ sung)*
+Cần vì `stores.stats.followerCount` có nhưng chưa có nơi lưu ai theo dõi.
+
+| Thuộc tính | Kiểu | Ghi chú |
+|---|---|---|
+| userId | ObjectId | ref `users` |
+| storeId | ObjectId | ref `stores` |
+| createdAt | Date | |
+
+Index: `{ userId, storeId }` unique. Method: `toggle(userId, storeId)` (cập nhật `followerCount`), `listByUser(userId)`, `isFollowing(userId, storeId)`.
+
+### 3.19 `return_requests` *(bổ sung)*
+Cần vì `sub_orders` có `requestReturn()` / `resolveReturn()` và trạng thái `returned` nhưng chưa có nơi lưu hồ sơ đổi trả.
+
+| Thuộc tính | Kiểu | Ghi chú |
+|---|---|---|
+| subOrderId | ObjectId | ref `sub_orders` |
+| userId | ObjectId | người mua |
+| storeId | ObjectId | ref `stores` |
+| items | [{ productId, variantId, quantity }] | hàng muốn trả |
+| reason | String | `damaged` / `wrong_item` / `not_as_described` / `other` |
+| description | String | |
+| images | [String] | ảnh minh chứng |
+| type | String | `refund` / `exchange` |
+| refundAmount | Number | |
+| status | String | `pending` / `approved` / `rejected` / `completed` |
+| resolvedBy | ObjectId | seller hoặc admin xử lý |
+| resolvedNote | String | |
+| createdAt, updatedAt | Date | |
+
+### 3.20 `reports` *(bổ sung)*
+Để admin kiểm duyệt nội dung (sàn multivendor bắt buộc phải có cơ chế này).
+
+| Thuộc tính | Kiểu | Ghi chú |
+|---|---|---|
+| reporterId | ObjectId | ref `users` |
+| targetType | String | `product` / `store` / `review` / `user` |
+| targetId | ObjectId | id đối tượng bị báo cáo |
+| reason | String | `fake` / `prohibited` / `scam` / `offensive` / `other` |
+| description | String | |
+| status | String | `open` / `resolved` / `dismissed` |
+| handledBy | ObjectId | admin xử lý |
+| handledAt | Date | |
+| createdAt, updatedAt | Date | |
+
+### 3.21 Bổ sung vào collection có sẵn
+- `users`: thêm `refreshTokens: [{ tokenHash, expiresAt, device }]` (hoặc `tokenVersion: Number`) để đăng xuất / thu hồi JWT, vì dự án đã dùng JWT.
+- `orders`: thêm `cancelledAt`, `cancelReason`.
+- `counters` (tùy chọn): `{ _id: "order-2026", seq: 31 }` để `generateOrderCode()` tăng số atomic, tránh trùng mã khi đặt đồng thời.
+- Chat người mua – shop (`conversations`, `messages`): **không bắt buộc**, ghi vào mục "hướng phát triển" của báo cáo nếu không kịp làm.
+
 ---
 
 ## 4. Phương thức (methods) theo collection
@@ -588,6 +643,14 @@ Quy ước (theo Mongoose):
 | approve(adminId) | instance 🅐 | Duyệt, gọi `Store.createFromApplication`, gửi thông báo |
 | reject(adminId, reason) | instance 🅐 | Từ chối kèm lý do, cho phép nộp lại |
 | maskedIdNumber | virtual | Che số CCCD khi hiển thị (`********1234`) |
+
+### 4.18a `return_requests`, `reports`
+| Phương thức | Loại | Mô tả |
+|---|---|---|
+| return_requests.create(userId, subOrderId, data) | static 🅱 | Chỉ khi đơn `delivered`, trong 7 ngày |
+| return_requests.approve() / reject(note) | instance 🅢🅐 | Xử lý yêu cầu; duyệt thì hoàn kho + `payments.refund` |
+| reports.create(reporterId, data) | static | Gửi báo cáo, mỗi người 1 báo cáo / đối tượng |
+| reports.resolve(adminId, action) / dismiss() | instance 🅐 | Xử lý (ẩn sản phẩm, khóa shop...) hoặc bỏ qua |
 
 ### 4.18 Phương thức xuyên collection (service)
 Các thao tác chạm nhiều collection nên đặt ở lớp service và chạy trong **transaction**:

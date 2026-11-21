@@ -68,13 +68,16 @@ module.exports.registerPOST = async(req, res) =>{
       return;
     }
 
-    await User.create({
+    req.body.role = "buyer";
+    req.body.passwordHash = req.body.password;
+    const newRecord = new User({
       fullName: req.body.fullName,
       email: req.body.email,
       passwordHash: req.body.password,
       role: "buyer",
-    }, req.body);
-
+    });
+    await newRecord.save();
+    
     res.json({
       code: "success",
       message: "Tạo tài khoản thành công",

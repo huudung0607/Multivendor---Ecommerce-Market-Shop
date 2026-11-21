@@ -1,0 +1,64 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(
+      content="width=device-width, initial-scale=1.0"
+      name="viewport"
+      )
+    title #{pageTitle}
+    link(
+      rel="icon"
+      type="image/png"
+      href="/client/images/logo-favicon.svg"
+    )
+    link(
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+      rel="stylesheet"
+      )
+    link(href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css" rel="stylesheet")
+    link(
+      href="/admin/css/style.css"
+      rel="stylesheet"
+      )
+  body
+    .login-wrap
+      .inner-art
+        h1 Trung tâm quản trị sàn thương mại điện tử
+        p Quản lý người dùng, gian hàng, sản phẩm và đơn hàng của toàn bộ hệ thống trong một nơi duy nhất.
+        ul
+          li
+            i.fa-solid.fa-circle-check
+            |  Duyệt người bán & kiểm duyệt sản phẩm
+          li
+            i.fa-solid.fa-circle-check
+            |  Theo dõi doanh thu, đơn hàng theo thời gian thực
+          li
+            i.fa-solid.fa-circle-check
+            |  Đối soát và chi trả cho gian hàng
+      .inner-form
+        form(method='post', novalidate id="signupForm")
+          h2 Đăng Ký Admin
+          .field
+            label(for='fullName') Họ Tên
+            input.input(id='fullName', name='fullName')
+          .field
+            label(for='email') Email
+            input.input(id='email', name='email', type='email', placeholder='admin@sheepop.vn')
+          .field
+            label(for='password') Mật khẩu
+            .inner-pw
+              input.input(id='password', name='password', type='password', placeholder='••••••••')
+          .field
+            label(for='rpassword') Xác Nhận Mật khẩu
+            .inner-pw
+              input.input(id='rpassword', name='rpassword', type='password', placeholder='••••••••')
+          button.btn.btn-primary(type='submit') Đăng Ký
+          a(href=`/${pathAdmin}/login`) Bạn đã có tài khoản ? Đăng Nhập
+    //  End Đăng nhập admin
+    script(src="https://unpkg.com/just-validate@latest/dist/just-validate.production.min.js")
+    script.
+      const pathAdmin = "#{pathAdmin}";
+    script(src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js")
+    script(src="/admin/js/notify.js")
+    script(src="/admin/js/script.js")

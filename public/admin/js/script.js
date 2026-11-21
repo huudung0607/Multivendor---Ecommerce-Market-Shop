@@ -228,3 +228,144 @@ if (getCategoryChart && typeof Chart !== "undefined") {
   });
 }
 // End biểu đồ dashboard
+
+//login
+const loginForm = document.querySelector("#loginForm");
+if(loginForm){
+  const validator = new JustValidate("#loginForm");
+  validator
+    .addField('#email',[
+      {
+        rule: 'required',
+        errorMessage: 'Vui lòng nhập Email của bạn',
+      },
+      {
+        rule: 'email',
+        errorMessage: 'Định dạng Email không hợp lệ',
+      }
+    ])
+    .addField('#password',[
+      {
+        rule: 'required',
+        errorMessage: 'Vui lòng nhập mật khẩu của bạn',
+      }
+    ])
+    .onSuccess(function(event) {
+      const email = event.target.email.value;
+      const password = event.target.password.value;
+      const dataFinal = {
+        email: email,
+        password: password,
+      }
+      fetch(`/${pathAdmin}/login`, { 
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(dataFinal)
+      })
+        .then(res => res.json())
+        .then(data => {
+          if(data.code == "error"){
+            notyf.error(data.message);
+          }
+          if(data.code == "success"){
+            drawNotyf(data);
+            window.location.href = `/${pathAdmin}/dashboard`;
+          }
+        });
+    });
+}
+//end login
+
+// sign up
+const signupForm = document.querySelector("#signupForm");
+if(signupForm){
+  const validator = new JustValidate("#signupForm");
+  validator
+    .addField('#fullName', [
+      {
+        rule: 'required',
+        errorMessage: 'Vui lòng nhập tên của bạn',
+      }
+    ])
+    .addField('#email',[
+      {
+        rule: 'required',
+        errorMessage: 'Vui lòng nhập Email của bạn',
+      },
+      {
+        rule: 'email',
+        errorMessage: 'Định dạng Email không hợp lệ',
+      }
+    ])
+    .addField('#password',[
+      {
+        rule: 'required',
+        errorMessage: 'Vui lòng nhập mật khẩu của bạn',
+      },
+      {
+        rule: 'minLength',
+        value: 8,
+        errorMessage: 'Mật khẩu phải tối thiểu 8 ký tự',
+      },
+      {
+        rule: 'customRegexp',
+        value: /[A-Z]/g,
+        errorMessage: 'Tối thiểu một chữ cái hoa',
+      },
+      {
+        rule: 'customRegexp',
+        value: /[a-z]/g,
+        errorMessage: 'Tối thiểu một chữ cái thường',
+      },
+      {
+        rule: 'customRegexp',
+        value: /\d/,
+        errorMessage: 'Tối thiểu một chữ số',
+      },
+      {
+        rule: 'customRegexp',
+        value: /[a-zA-Z0-9\s]/,
+        errorMessage: 'Tối thiểu một kí tự đặc biệt',
+      },
+    ])
+    .addField('#rpassword', [
+      {
+        rule: 'required',
+        errorMessage: 'Vui lòng nhập xác nhận mật khẩu mới!'
+      },
+      {
+        validator: (value, context) => value == context["#password"].elem.value,
+        errorMessage: 'Mật khẩu xác nhận không khớp!'
+      },
+    ])
+    .onSuccess(function(event) {
+      const fullName = event.target.fullName.value;
+      const email = event.target.email.value;
+      const password = event.target.password.value;
+      const dataFinal = {
+        fullName: fullName,
+        email: email,
+        password: password,
+      }
+      fetch(`/${pathAdmin}/login/signup`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(dataFinal)
+      })
+        .then(res => res.json())
+        .then(data => {
+          if(data.code == "error"){
+            notyf.error(data.message);
+          }
+          if(data.code == "success"){
+            drawNotyf(data);
+            window.location.href = `/${pathAdmin}/login`;
+          }
+        });
+    });
+}
+// end sign up

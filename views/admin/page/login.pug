@@ -16,6 +16,7 @@ html(lang="vi")
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
       rel="stylesheet"
       )
+    link(href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css" rel="stylesheet")
     link(
       href="/admin/css/style.css"
       rel="stylesheet"
@@ -37,7 +38,7 @@ html(lang="vi")
             i.fa-solid.fa-circle-check
             |  Đối soát và chi trả cho gian hàng
       .inner-form
-        form(action=`/${pathAdmin}/login`, method='post', novalidate)
+        form(method='post', novalidate id="loginForm")
           h2 Đăng nhập Admin
           p Vui lòng dùng tài khoản quản trị viên.
           .field
@@ -47,8 +48,12 @@ html(lang="vi")
             label(for='password') Mật khẩu
             .inner-pw
               input.input(id='password', name='password', type='password', placeholder='••••••••')
-              button(type='button', data-toggle-pw, aria-label='Hiện mật khẩu')
-                i.fa-solid.fa-eye
           button.btn.btn-primary(type='submit') Đăng nhập
+          a(href=`/${pathAdmin}/login/signup`) Bạn chưa có tài khoản ? Đăng ký
     //  End Đăng nhập admin
+    script(src="https://unpkg.com/just-validate@latest/dist/just-validate.production.min.js")
+    script.
+      const pathAdmin = "#{pathAdmin}";
+    script(src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js")
+    script(src="/admin/js/notify.js")
     script(src="/admin/js/script.js")

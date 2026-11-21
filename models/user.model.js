@@ -19,7 +19,7 @@ const schema = new mongoose.Schema(
     role: {
       type: String,
       enum: ["guest", "buyer", "seller", "admin"],
-      default: "guest",
+      default: "buyer",
     },
     storeId: { type: mongoose.Schema.Types.ObjectId, ref: "Store" },
     status: {

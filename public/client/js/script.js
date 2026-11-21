@@ -381,31 +381,6 @@ if (loginForm) {
         rule: "required",
         errorMessage: "Vui lòng nhập mật khẩu của bạn",
       },
-      {
-        rule: "minLength",
-        value: 8,
-        errorMessage: "Mật khẩu phải tối thiểu 8 ký tự",
-      },
-      {
-        rule: "customRegexp",
-        value: /[A-Z]/g,
-        errorMessage: "Tối thiểu một chữ cái hoa",
-      },
-      {
-        rule: "customRegexp",
-        value: /[a-z]/g,
-        errorMessage: "Tối thiểu một chữ cái thường",
-      },
-      {
-        rule: "customRegexp",
-        value: /\d/,
-        errorMessage: "Tối thiểu một chữ số",
-      },
-      {
-        rule: "customRegexp",
-        value: /[a-zA-Z0-9\s]/,
-        errorMessage: "Tối thiểu một kí tự đặc biệt",
-      },
     ])
     .onSuccess((event) => {
       const email = event.target.email.value;
@@ -470,7 +445,7 @@ if (registerForm) {
     .addField("#r-pass", [
       {
         rule: "required",
-        errorMessage: "Vui lòng nhập mật khẩu của bạn",
+        errorMessage: "Vui lòng nhập mật khẩu",
       },
       {
         rule: "minLength",
@@ -478,13 +453,18 @@ if (registerForm) {
         errorMessage: "Mật khẩu phải tối thiểu 8 ký tự",
       },
       {
+        rule: "maxLength",
+        value: 64,
+        errorMessage: "Mật khẩu tối đa 64 ký tự",
+      },
+      {
         rule: "customRegexp",
-        value: /[A-Z]/g,
+        value: /[A-Z]/,
         errorMessage: "Tối thiểu một chữ cái hoa",
       },
       {
         rule: "customRegexp",
-        value: /[a-z]/g,
+        value: /[a-z]/,
         errorMessage: "Tối thiểu một chữ cái thường",
       },
       {
@@ -494,8 +474,8 @@ if (registerForm) {
       },
       {
         rule: "customRegexp",
-        value: /[a-zA-Z0-9\s]/,
-        errorMessage: "Tối thiểu một kí tự đặc biệt",
+        value: /[^A-Za-z0-9\s]/,
+        errorMessage: "Tối thiểu một ký tự đặc biệt",
       },
     ])
     .addField("#r-confirm", [
