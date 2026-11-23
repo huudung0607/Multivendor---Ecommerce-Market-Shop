@@ -53,6 +53,11 @@ html(lang="vi")
             label(for='rpassword') Xác Nhận Mật khẩu
             .inner-pw
               input.input(id='rpassword', name='rpassword', type='password', placeholder='••••••••')
+          .field
+            label(for='otp') Mã OTP
+            div(style='display:flex;gap:8px')
+              input.input(id='otp', name='otp', inputmode='numeric', maxlength='6')
+              button.btn(id='sendOtp', type='button') Gửi mã
           button.btn.btn-primary(type='submit') Đăng Ký
           a(href=`/${pathAdmin}/login`) Bạn đã có tài khoản ? Đăng Nhập
     //  End Đăng nhập admin

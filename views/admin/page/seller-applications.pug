@@ -11,21 +11,18 @@ block main
       p Xem xét hồ sơ đăng ký mở gian hàng trên sàn
   //  End Tiêu đề trang
   //  Danh sách hồ sơ
+  include ../partial/pager.pug
   .box
     .tab-list
-      a.inner-item.active(href='#')
+      a.inner-item(href=`/${pathAdmin}/seller-applications?status=pending`, class=(status == "pending" ? "active" : ""))
         | Chờ duyệt
-        span 5
-      a.inner-item(href='#')
+        span #{count.pending}
+      a.inner-item(href=`/${pathAdmin}/seller-applications?status=approved`, class=(status == "approved" ? "active" : ""))
         | Đã duyệt
-        span 312
-      a.inner-item(href='#')
+        span #{count.approved}
+      a.inner-item(href=`/${pathAdmin}/seller-applications?status=rejected`, class=(status == "rejected" ? "active" : ""))
         | Từ chối
-        span 18
-    .toolbar
-      .search-box
-        i.fa-solid.fa-magnifying-glass
-        input(type='search', placeholder='Tìm tên người đăng ký, gian hàng...', data-table-search='#appTable')
+        span #{count.rejected}
     .table-wrap
       table.table#appTable
         thead
@@ -37,70 +34,31 @@ block main
             th Ngày nộp
             th
         tbody
-          tr
-            td(data-l='Người đăng ký')
-              .tbl-user
-                span.avatar N
-                div
-                  b Ngô Thị Lan
-                  small lan.ngo@gmail.com
-            td(data-l='Gian hàng đề xuất')
-              b Mỹ Phẩm Xanh
-            td(data-l='Ngành hàng chính') Làm đẹp
-            td(data-l='Nơi gửi hàng') Cần Thơ
-            td(data-l='Ngày nộp') 10/11/2026
-            td
-              .inner-act
-                button.btn.btn-sm.btn-outline(type='button', data-open-modal='app-detail', data-fill-name='Ngô Thị Lan', data-fill-store='Mỹ Phẩm Xanh', data-fill-cat='Làm đẹp', data-fill-from='Cần Thơ', data-fill-date='10/11/2026') Xem hồ sơ
-                button.btn.btn-sm.btn-soft-danger(type='button', data-open-modal='app-reject', data-fill-name='Mỹ Phẩm Xanh') Từ chối
-                button.btn.btn-sm.btn-primary(type='button') Duyệt
-          tr
-            td(data-l='Người đăng ký')
-              .tbl-user
-                span.avatar B
-                div
-                  b Bùi Minh Khoa
-                  small khoabui@gmail.com
-            td(data-l='Gian hàng đề xuất')
-              b Điện Máy Khoa
-            td(data-l='Ngành hàng chính') Điện tử
-            td(data-l='Nơi gửi hàng') Hà Nội
-            td(data-l='Ngày nộp') 10/11/2026
-            td
-              .inner-act
-                button.btn.btn-sm.btn-outline(type='button', data-open-modal='app-detail', data-fill-name='Bùi Minh Khoa', data-fill-store='Điện Máy Khoa', data-fill-cat='Điện tử', data-fill-from='Hà Nội', data-fill-date='10/11/2026') Xem hồ sơ
-                button.btn.btn-sm.btn-soft-danger(type='button', data-open-modal='app-reject', data-fill-name='Điện Máy Khoa') Từ chối
-                button.btn.btn-sm.btn-primary(type='button') Duyệt
-          tr
-            td(data-l='Người đăng ký')
-              .tbl-user
-                span.avatar L
-                div
-                  b Lý Thu Trang
-                  small thutrang@gmail.com
-            td(data-l='Gian hàng đề xuất')
-              b Bé Yêu Store
-            td(data-l='Ngành hàng chính') Mẹ & bé
-            td(data-l='Nơi gửi hàng') TP. Hồ Chí Minh
-            td(data-l='Ngày nộp') 09/11/2026
-            td
-              .inner-act
-                button.btn.btn-sm.btn-outline(type='button', data-open-modal='app-detail', data-fill-name='Lý Thu Trang', data-fill-store='Bé Yêu Store', data-fill-cat='Mẹ & bé', data-fill-from='TP. Hồ Chí Minh', data-fill-date='09/11/2026') Xem hồ sơ
-                button.btn.btn-sm.btn-soft-danger(type='button', data-open-modal='app-reject', data-fill-name='Bé Yêu Store') Từ chối
-                button.btn.btn-sm.btn-primary(type='button') Duyệt
-    .pager
-      span Hiển thị 1–3 trên 5 hồ sơ
-      ul
-        li
-          a(href='#')
-            i.fa-solid.fa-chevron-left
-        li
-          a.active(href='#') 1
-        li
-          a(href='#') 2
-        li
-          a(href='#')
-            i.fa-solid.fa-chevron-right
+          each item in applicationList
+            tr
+              td(data-l='Người đăng ký')
+                .tbl-user
+                  span.avatar= item.ownerName.charAt(0).toUpperCase()
+                  div
+                    b #{item.ownerName}
+                    small #{item.userId ? item.userId.email : ""}
+              td(data-l='Gian hàng đề xuất')
+                b #{item.shopName}
+              td(data-l='Ngành hàng chính') #{item.shopCategory}
+              td(data-l='Nơi gửi hàng') #{item.shopCity}
+              td(data-l='Ngày nộp') #{moment(item.createdAt).format("DD/MM/YYYY")}
+              td
+                .inner-act
+                  button.btn.btn-sm.btn-outline(type='button', data-open-modal='app-detail', data-fill-name=item.ownerName, data-fill-store=item.shopName, data-fill-cat=item.shopCategory, data-fill-from=item.shopCity, data-fill-date=moment(item.createdAt).format("DD/MM/YYYY"), data-fill-phone=item.phone, data-fill-idnumber=item.idNumber, data-fill-img1=(item.idImages[0] || ""), data-fill-img2=(item.idImages[1] || ""), data-fill-id=item.id) Xem hồ sơ
+                  if item.status == "pending"
+                    button.btn.btn-sm.btn-soft-danger(type='button', data-open-modal='app-reject', data-fill-id=item.id, data-fill-name=item.shopName) Từ chối
+                    button.btn.btn-sm.btn-primary(type='button', data-api-url=`/${pathAdmin}/seller-applications/${item.id}/approve`, data-confirm='Duyệt hồ sơ và tạo gian hàng?') Duyệt
+                  if item.status == "rejected"
+                    small #{item.rejectReason}
+          if applicationList.length == 0
+            tr
+              td(colspan='6') Không có hồ sơ nào
+    +pager(pagination, "&status=" + status)
   //  End Danh sách hồ sơ
 
 block modal
@@ -119,18 +77,22 @@ block modal
         dd(data-fill='from')
         dt Ngày nộp
         dd(data-fill='date')
-        dt Giấy tờ
+        dt Điện thoại
+        dd(data-fill='phone')
+        dt Số CCCD
+        dd(data-fill='idnumber')
+        dt Ảnh CCCD
         dd
-          a.btn.btn-sm.btn-outline(href='#')
-            i.fa-solid.fa-file-pdf
-            |  Xem CCCD / GPKD
+          a.btn.btn-sm.btn-outline(data-fill-href='img1', target='_blank') Ảnh 1
+          |  
+          a.btn.btn-sm.btn-outline(data-fill-href='img2', target='_blank') Ảnh 2
       .modal-act
         button.btn.btn-outline(type='button', data-close) Đóng
-        button.btn.btn-primary(type='button') Duyệt hồ sơ
   //  Từ chối hồ sơ
   .modal(data-modal='app-reject', hidden)
     .modal-box(role='dialog', aria-modal='true')
-      form(action=`/${pathAdmin}/seller-applications/reject`, method='post', novalidate)
+      form(action=`/${pathAdmin}/seller-applications/:id/reject`, method='post', novalidate, data-api, data-method='PATCH')
+        input(type='hidden', name='id', data-fill='id')
         h3 Từ chối hồ sơ
         p.muted
           | Gian hàng:

@@ -1,214 +1,77 @@
 extends ../layout/default.pug
+include ../partial/product-card.pug
 
 block main
-  //  Section 8 
+  //  Section 8
   .section-8
     .container
       .inner-wrap
         nav.breadcrumb(aria-label='Đường dẫn')
-          a(href='index.html') Trang chủ
+          a(href='/') Trang chủ
           i.fa-solid.fa-chevron-right
-          span(aria-current='page') Nhà Len Đà Lạt
-  //  End Section 8 
-  //  Section 17 
+          span(aria-current='page') #{store.name}
+  //  End Section 8
+  //  Section 17
   .section-17
     .container
       .inner-wrap
         .store-hero
-          .store-cover(style='--h: 340')
-            i.fa-solid.fa-shirt
+          .store-cover
+            if store.banner
+              img(src=store.banner, alt=store.name, style='width:100%;height:100%;object-fit:cover')
           .store-bar
-            span.store-avatar.xl(style='--h: 340')
-              i.fa-solid.fa-shirt
+            span.store-avatar.xl
+              if store.logo
+                img(src=store.logo, alt=store.name)
+              else
+                i.fa-solid.fa-store
             .inner-title
-              h1 Nhà Len Đà Lạt
+              h1 #{store.name}
               p
                 i.fa-solid.fa-location-dot
-                |  Đà Lạt · Tham gia Tháng 3/2023
-            .inner-btns
-              button.btn.btn-primary(type='button', data-follow, data-follow-plus) + Theo dõi
-              button.btn.btn-outline(type='button', data-chat)
-                i.fa-regular.fa-comment-dots
-                |  Chat
+                |  #{store.shipFrom || ""} · Tham gia #{moment(store.createdAt).format("MM/YYYY")}
             ul.inner-stats
               li
-                b 4.9
+                b #{store.stats.ratingAvg ? store.stats.ratingAvg.toFixed(1) : "—"}
                 span Đánh giá
               li
-                b 6
+                b #{productTotal}
                 span Sản phẩm
               li
-                b 18.400
+                b #{store.stats.followerCount}
                 span Người theo dõi
-              li
-                b 97%
-                span Phản hồi chat
-  //  End Section 17 
-  //  Section 18 
+  //  End Section 17
+  //  Section 18
   .section-18
     .container
       .inner-wrap
-        div
-          .sec-head
-            h2 Mã giảm giá của gian hàng
-          .st-vouchers
-            .voucher-card
-              div
-                b Giảm 10%
-                span Tối đa 50k, đơn từ 200k
-              button.btn.btn-outline.btn-sm(type='button', data-save-voucher) Lưu mã
-            .voucher-card
-              div 
-                b Giảm 30k
-                span Đơn từ 300k
-              button.btn.btn-outline.btn-sm(type='button', data-save-voucher) Lưu mã
-            .voucher-card
-              div
-                b Giảm phí ship
-                span Tối đa 30k
-              button.btn.btn-outline.btn-sm(type='button', data-save-voucher) Lưu mã
+        if voucherList.length > 0
+          div
+            .sec-head
+              h2 Mã giảm giá của gian hàng
+            .st-vouchers
+              each voucher in voucherList
+                .voucher-card
+                  div
+                    b #{voucher.code}
+                    span #{voucher.title || ""}
         div
           .tabs
-            a.is-active(href='store.html?sort=all') Tất cả sản phẩm
-            a(href='store.html?sort=hot') Bán chạy
-            a(href='store.html?sort=new') Mới nhất
-            a(href='store.html?sort=price-asc') Giá thấp nhất
+            a(href=`/store/${store.slug}`, class=(sort == "all" ? "is-active" : "")) Tất cả sản phẩm
+            a(href=`/store/${store.slug}?sort=hot`, class=(sort == "hot" ? "is-active" : "")) Bán chạy
+            a(href=`/store/${store.slug}?sort=new`, class=(sort == "new" ? "is-active" : "")) Mới nhất
+            a(href=`/store/${store.slug}?sort=price-asc`, class=(sort == "price-asc" ? "is-active" : "")) Giá thấp nhất
           .grid-products(style='margin-top: 18px')
-            article.card-product
-              a.inner-thumb(href='product.html')
-                .thumb(style='--h: 339')
-                  i.fa-solid.fa-shirt
-                span.badge-sale -28%
-              
-                i.fa-regular.fa-heart
-              .inner-body
-                a.inner-name(href='product.html') Áo len cổ lọ dệt kim mềm
-                a.inner-store(href='store.html')
-                  i.fa-solid.fa-store
-                  | Nhà Len Đà Lạt
-                .inner-meta
-                  span.inner-rate
-                    i.fa-solid.fa-star
-                    | 4.9
-                  span Đã bán 2,8k
-                .inner-buy
-                  .inner-price
-                    b 329.000đ
-                    s 459.000đ
-                  button.inner-add(type='button', data-add, aria-label='Thêm Áo len cổ lọ dệt kim mềm vào giỏ')
-                    i.fa-solid.fa-cart-plus
-            article.card-product
-              a.inner-thumb(href='product.html')
-                .thumb(style='--h: 350')
-                  i.fa-solid.fa-user-tie
-                span.badge-sale -22%
-              
-                i.fa-regular.fa-heart
-              .inner-body
-                a.inner-name(href='product.html') Áo khoác cardigan len dáng rộng
-                a.inner-store(href='store.html')
-                  i.fa-solid.fa-store
-                  | Nhà Len Đà Lạt
-                .inner-meta
-                  span.inner-rate
-                    i.fa-solid.fa-star
-                    | 4.8
-                  span Đã bán 1,2k
-                .inner-buy
-                  .inner-price
-                    b 459.000đ
-                    s 590.000đ
-                  button.inner-add(type='button', data-add, aria-label='Thêm Áo khoác cardigan len dáng rộng vào giỏ')
-                    i.fa-solid.fa-cart-plus
-            article.card-product
-              a.inner-thumb(href='product.html')
-                .thumb(style='--h: 337')
-                  i.fa-solid.fa-wind
-              
-                i.fa-regular.fa-heart
-              .inner-body
-                a.inner-name(href='product.html') Khăn len choàng cổ kẻ caro
-                a.inner-store(href='store.html')
-                  i.fa-solid.fa-store
-                  | Nhà Len Đà Lạt
-                .inner-meta
-                  span.inner-rate
-                    i.fa-solid.fa-star
-                    | 4.9
-                  span Đã bán 3,6k
-                .inner-buy
-                  .inner-price
-                    b 159.000đ
-                  button.inner-add(type='button', data-add, aria-label='Thêm Khăn len choàng cổ kẻ caro vào giỏ')
-                    i.fa-solid.fa-cart-plus
-            article.card-product
-              a.inner-thumb(href='product.html')
-                .thumb(style='--h: 348')
-                  i.fa-solid.fa-hat-cowboy
-                span.badge-sale -29%
-              
-                i.fa-regular.fa-heart
-              .inner-body
-                a.inner-name(href='product.html') Mũ len beanie giữ ấm
-                a.inner-store(href='store.html')
-                  i.fa-solid.fa-store
-                  | Nhà Len Đà Lạt
-                .inner-meta
-                  span.inner-rate
-                    i.fa-solid.fa-star
-                    | 4.8
-                  span Đã bán 5,1k
-                .inner-buy
-                  .inner-price
-                    b 99.000đ
-                    s 139.000đ
-                  button.inner-add(type='button', data-add, aria-label='Thêm Mũ len beanie giữ ấm vào giỏ')
-                    i.fa-solid.fa-cart-plus
-            article.card-product
-              a.inner-thumb(href='product.html')
-                .thumb(style='--h: 335')
-                  i.fa-solid.fa-person-dress
-              
-                i.fa-regular.fa-heart
-              .inner-body
-                a.inner-name(href='product.html') Váy len dáng dài tay phồng
-                a.inner-store(href='store.html')
-                  i.fa-solid.fa-store
-                  | Nhà Len Đà Lạt
-                .inner-meta
-                  span.inner-rate
-                    i.fa-solid.fa-star
-                    | 4.7
-                  span Đã bán 640
-                .inner-buy
-                  .inner-price
-                    b 520.000đ
-                  button.inner-add(type='button', data-add, aria-label='Thêm Váy len dáng dài tay phồng vào giỏ')
-                    i.fa-solid.fa-cart-plus
-            article.card-product
-              a.inner-thumb(href='product.html')
-                .thumb(style='--h: 346')
-                  i.fa-solid.fa-socks
-                span.badge-sale -30%
-              
-                i.fa-regular.fa-heart
-              .inner-body
-                a.inner-name(href='product.html') Set 3 đôi tất len cổ cao
-                a.inner-store(href='store.html')
-                  i.fa-solid.fa-store
-                  | Nhà Len Đà Lạt
-                .inner-meta
-                  span.inner-rate
-                    i.fa-solid.fa-star
-                    | 4.9
-                  span Đã bán 7,5k
-                .inner-buy
-                  .inner-price
-                    b 69.000đ
-                    s 99.000đ
-                  button.inner-add(type='button', data-add, aria-label='Thêm Set 3 đôi tất len cổ cao vào giỏ')
-                    i.fa-solid.fa-cart-plus
-        .about-box
-          h3 Giới thiệu
-          p Đan tay và dệt máy len thiên nhiên từ Đà Lạt. Mỗi mẫu chỉ làm theo lô nhỏ để giữ chất lượng.
+            each item in productList
+              +productCard(item)
+          if productList.length == 0
+            p Gian hàng chưa có sản phẩm nào.
+          if pagination.totalPages > 1
+            .pager
+              - for (let i = 1; i <= pagination.totalPages; i++)
+                a(href=`/store/${store.slug}?sort=${sort}&page=${i}`, class=(i == pagination.page ? "is-active" : "")) #{i}
+        if store.description
+          .about-box
+            h3 Giới thiệu
+            p #{store.description}
   //  End Section 18

@@ -1,0 +1,16 @@
+//  Phan trang dung chung: +pager(pagination, query) voi query la chuoi dang "&role=buyer"
+mixin pager(pagination, query)
+  .pager
+    span Tổng #{pagination.total} bản ghi
+    ul
+      if pagination.page > 1
+        li
+          a(href=`?page=${pagination.page - 1}${query || ""}`)
+            i.fa-solid.fa-chevron-left
+      - for (let i = 1; i <= pagination.totalPages; i++)
+        li
+          a(href=`?page=${i}${query || ""}`, class=(i == pagination.page ? "active" : ""))= i
+      if pagination.page < pagination.totalPages
+        li
+          a(href=`?page=${pagination.page + 1}${query || ""}`)
+            i.fa-solid.fa-chevron-right

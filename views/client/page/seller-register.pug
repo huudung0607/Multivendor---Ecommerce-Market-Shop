@@ -14,7 +14,12 @@ block main
               span Chủ gian hàng
             li
               span Xác nhận
-          form(id="reg-form" action='seller-register.html', method='post', novalidate)
+          if application && application.status == "pending"
+            p Hồ sơ "#{application.shopName}" đã được gửi ngày #{moment(application.createdAt).format("DD/MM/YYYY")} và đang chờ admin duyệt.
+          else
+            if application && application.status == "rejected"
+              p(style='color: var(--sale)') Hồ sơ trước của bạn bị từ chối. Lý do: #{application.rejectReason || "Không có"}. Bạn có thể đăng ký lại bên dưới.
+          form(id="reg-form" action='/seller-register', method='post', novalidate, hidden=(application && application.status == "pending"))
             .reg-step
               p Thông tin này hiển thị trên trang gian hàng của bạn.
               .field
@@ -63,6 +68,10 @@ block main
                 .field.full
                   label(for='s-id') Số CCCD
                   input(id="s-id" name='idNumber', inputmode='numeric', maxlength='12', data-rule='idno')
+                  small.err
+                .field.full
+                  label(for='s-id-img') Ảnh CCCD (mặt trước, mặt sau)
+                  input(id="s-id-img" name='idImages', type='file', accept='image/*', multiple)
                   small.err
             .reg-step(hidden)
               p Kiểm tra lại thông tin trước khi tạo gian hàng.

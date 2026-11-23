@@ -21,6 +21,8 @@ const schema = new mongoose.Schema(
       enum: ["guest", "buyer", "seller", "admin"],
       default: "buyer",
     },
+    // Admin cao nhat: duoc duyet admin moi
+    isSuperAdmin: { type: Boolean, default: false },
     storeId: { type: mongoose.Schema.Types.ObjectId, ref: "Store" },
     status: {
       type: String,

@@ -15,124 +15,68 @@ block main
   //  End Tiêu đề trang
   //  Danh sách danh mục
   .box
-    .toolbar
-      .search-box
-        i.fa-solid.fa-magnifying-glass
-        input(type='search', placeholder='Tìm danh mục...')
     .cat-grid
-      .cat-card
-        .inner-top
-          span.inner-thumb
-            i.fa-solid.fa-shirt
-          .inner-text
-            b Thời trang
-            br
-            small 1.240 sản phẩm
-          label.switch(title='Bật / tắt hiển thị')
-            input(type='checkbox', checked)
-            span
-        .inner-sub
-          span Áo
-          span Quần
-          span Váy
-          span Giày dép
-        .inner-foot
-          small.muted 4 danh mục con
-          .inner-act
-            button.btn-icon(type='button', title='Sửa', data-open-modal='cat-form')
-              i.fa-solid.fa-pen
-            button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-fill-name='Thời trang')
-              i.fa-solid.fa-trash
-      .cat-card
-        .inner-top
-          span.inner-thumb
-            i.fa-solid.fa-mobile-screen
-          .inner-text
-            b Điện tử
-            br
-            small 860 sản phẩm
-          label.switch(title='Bật / tắt hiển thị')
-            input(type='checkbox', checked)
-            span
-        .inner-sub
-          span Điện thoại
-          span Laptop
-          span Tai nghe
-        .inner-foot
-          small.muted 3 danh mục con
-          .inner-act
-            button.btn-icon(type='button', title='Sửa', data-open-modal='cat-form')
-              i.fa-solid.fa-pen
-            button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-fill-name='Điện tử')
-              i.fa-solid.fa-trash
-      .cat-card
-        .inner-top
-          span.inner-thumb
-            i.fa-solid.fa-house
-          .inner-text
-            b Nhà cửa
-            br
-            small 970 sản phẩm
-          label.switch(title='Bật / tắt hiển thị')
-            input(type='checkbox', checked)
-            span
-        .inner-sub
-          span Nội thất
-          span Đồ bếp
-          span Trang trí
-        .inner-foot
-          small.muted 3 danh mục con
-          .inner-act
-            button.btn-icon(type='button', title='Sửa', data-open-modal='cat-form')
-              i.fa-solid.fa-pen
-            button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-fill-name='Nhà cửa')
-              i.fa-solid.fa-trash
-      .cat-card
-        .inner-top
-          span.inner-thumb
-            i.fa-solid.fa-bowl-food
-          .inner-text
-            b Thực phẩm
-            br
-            small 390 sản phẩm
-          label.switch(title='Bật / tắt hiển thị')
-            input(type='checkbox')
-            span
-        .inner-sub
-          span Đồ khô
-          span Đặc sản
-        .inner-foot
-          small.muted 2 danh mục con
-          .inner-act
-            button.btn-icon(type='button', title='Sửa', data-open-modal='cat-form')
-              i.fa-solid.fa-pen
-            button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-fill-name='Thực phẩm')
-              i.fa-solid.fa-trash
+      each cat in rootList
+        - const children = childMap[cat.id] || []
+        .cat-card
+          .inner-top
+            span.inner-thumb
+              if cat.image
+                img(src=cat.image, alt=cat.name, style='width:100%;height:100%;object-fit:cover;border-radius:inherit')
+              else
+                i.fa-solid(class=(cat.icon || "fa-tag"))
+            .inner-text
+              b #{cat.name}
+              br
+              small #{productCount[cat.id] || 0} sản phẩm
+            label.switch(title='Bật / tắt hiển thị')
+              input(type='checkbox', checked=cat.active, data-toggle-url=`/${pathAdmin}/categories/${cat.id}/active`)
+              span
+          .inner-sub
+            each child in children
+              span #{child.name}
+          .inner-foot
+            small.muted #{children.length} danh mục con
+            .inner-act
+              button.btn-icon(type='button', title='Sửa', data-open-modal='cat-form', data-fill-id=cat.id, data-fill-name=cat.name, data-fill-icon=(cat.icon || ""), data-fill-position=cat.position)
+                i.fa-solid.fa-pen
+              button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-url=`/${pathAdmin}/categories/${cat.id}`, data-fill-name=cat.name)
+                i.fa-solid.fa-trash
+          each child in children
+            .inner-foot
+              small #{child.name}
+              .inner-act
+                button.btn-icon(type='button', title='Sửa', data-open-modal='cat-form', data-fill-id=child.id, data-fill-name=child.name, data-fill-icon=(child.icon || ""), data-fill-position=child.position, data-fill-parentid=cat.id)
+                  i.fa-solid.fa-pen
+                button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-url=`/${pathAdmin}/categories/${child.id}`, data-fill-name=child.name)
+                  i.fa-solid.fa-trash
+      if rootList.length == 0
+        p Chưa có danh mục nào
   //  End Danh sách danh mục
 
 block modal
   //  Thêm / sửa danh mục
   .modal(data-modal='cat-form', hidden)
     .modal-box(role='dialog', aria-modal='true')
-      form(action=`/${pathAdmin}/categories`, method='post', enctype='multipart/form-data', novalidate)
+      form(action=`/${pathAdmin}/categories`, method='post', novalidate, data-api)
+        input(type='hidden', name='id', data-fill='id')
         h3 Danh mục
         .form-grid
           .field.full
             label(for='c-name') Tên danh mục
-            input.input(id='c-name', name='name')
+            input.input(id='c-name', name='name', data-fill='name')
           .field
             label(for='c-parent') Danh mục cha
-            select.select(id='c-parent', name='parentId')
+            select.select(id='c-parent', name='parentId', data-fill='parentid')
               option(value='') — Danh mục gốc —
-              option(value='thoi-trang') Thời trang
-              option(value='dien-tu') Điện tử
-              option(value='nha-cua') Nhà cửa
+              each cat in rootList
+                option(value=cat.id) #{cat.name}
           .field
             label(for='c-icon') Icon (Font Awesome)
-            input.input(id='c-icon', name='icon', placeholder='fa-shirt')
+            input.input(id='c-icon', name='icon', placeholder='fa-shirt', data-fill='icon')
           .field
             label(for='c-pos') Thứ tự hiển thị
-            input.input(id='c-pos', name='position', type='number', value='1', min='0')
+            input.input(id='c-pos', name='position', type='number', value='1', min='0', data-fill='position')
           .field
             label(for='c-img') Ảnh đại diện
             input.input(id='c-img', name='image', type='file', accept='image/*')

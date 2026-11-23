@@ -11,28 +11,25 @@ block main
       p Kiểm duyệt đánh giá của người mua
   //  End Tiêu đề trang
   //  Danh sách đánh giá
+  include ../partial/pager.pug
   .box
     .tab-list
-      a.inner-item.active(href='#')
+      a.inner-item(href=`/${pathAdmin}/reviews`, class=(!query.status ? "active" : ""))
         | Tất cả
-        span 12.480
-      a.inner-item(href='#')
-        | Bị báo cáo
-        span 3
-      a.inner-item(href='#')
+        span #{count.all}
+      a.inner-item(href=`/${pathAdmin}/reviews?status=hidden`, class=(query.status == "hidden" ? "active" : ""))
         | Đã ẩn
-        span 27
-    .toolbar
+        span #{count.hidden}
+    form.toolbar(method='get')
+      if query.status
+        input(type='hidden', name='status', value=query.status)
       .search-box
         i.fa-solid.fa-magnifying-glass
-        input(type='search', placeholder='Tìm nội dung, sản phẩm, người dùng...', data-table-search='#reviewTable')
-      select.select
-        option Mọi số sao
-        option 5 sao
-        option 4 sao
-        option 3 sao
-        option 2 sao
-        option 1 sao
+        input(type='search', name='keyword', value=query.keyword, placeholder='Tìm nội dung đánh giá...')
+      select.select(name='rating', onchange='this.form.submit()')
+        option(value='') Mọi số sao
+        each star in [5, 4, 3, 2, 1]
+          option(value=star, selected=(query.rating == star)) #{star} sao
     .table-wrap
       table.table#reviewTable
         thead
@@ -44,74 +41,33 @@ block main
             th Trạng thái
             th
         tbody
-          tr
-            td(data-l='Người đánh giá')
-              .tbl-user
-                span.avatar N
-                div
-                  b Nguyễn Thu Hà
-                  small Người mua đã xác thực
-            td(data-l='Sản phẩm') Bình giữ nhiệt inox 600ml
-            td(data-l='Đánh giá')
-              span.stars ★★★★★
-            td(data-l='Nội dung') Giữ nhiệt tốt, đóng gói cẩn thận.
-            td(data-l='Trạng thái')
-              span.status.st-done Hiển thị
-            td
-              .inner-act
-                button.btn-icon(type='button', title='Ẩn đánh giá')
-                  i.fa-solid.fa-eye-slash
-                button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-fill-name='đánh giá của Nguyễn Thu Hà')
-                  i.fa-solid.fa-trash
-          tr
-            td(data-l='Người đánh giá')
-              .tbl-user
-                span.avatar T
-                div
-                  b Trần Quốc Việt
-                  small Người mua đã xác thực
-            td(data-l='Sản phẩm') Bộ chăn ga cotton 4 món
-            td(data-l='Đánh giá')
-              span.stars ★★★★☆
-            td(data-l='Nội dung') Vải mềm, giao hơi chậm một chút.
-            td(data-l='Trạng thái')
-              span.status.st-done Hiển thị
-            td
-              .inner-act
-                button.btn-icon(type='button', title='Ẩn đánh giá')
-                  i.fa-solid.fa-eye-slash
-                button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-fill-name='đánh giá của Trần Quốc Việt')
-                  i.fa-solid.fa-trash
-          tr
-            td(data-l='Người đánh giá')
-              .tbl-user
-                span.avatar P
-                div
-                  b Phạm Đức Long
-                  small Người mua đã xác thực
-            td(data-l='Sản phẩm') Tai nghe Bluetooth chống ồn
-            td(data-l='Đánh giá')
-              span.stars ★☆☆☆☆
-            td(data-l='Nội dung') Nội dung chứa ngôn từ xúc phạm gian hàng...
-            td(data-l='Trạng thái')
-              span.status.st-lock Bị báo cáo
-            td
-              .inner-act
-                button.btn-icon(type='button', title='Ẩn đánh giá')
-                  i.fa-solid.fa-eye-slash
-                button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-fill-name='đánh giá của Phạm Đức Long')
-                  i.fa-solid.fa-trash
-    .pager
-      span Hiển thị 1–3 trên 12.480 đánh giá
-      ul
-        li
-          a(href='#')
-            i.fa-solid.fa-chevron-left
-        li
-          a.active(href='#') 1
-        li
-          a(href='#') 2
-        li
-          a(href='#')
-            i.fa-solid.fa-chevron-right
+          each item in reviewList
+            tr
+              td(data-l='Người đánh giá')
+                .tbl-user
+                  span.avatar= item.userId ? item.userId.fullName.charAt(0).toUpperCase() : "?"
+                  div
+                    b #{item.userId ? item.userId.fullName : "—"}
+                    small Người mua đã xác thực
+              td(data-l='Sản phẩm') #{item.productId ? item.productId.name : "—"}
+              td(data-l='Đánh giá')
+                span.stars #{"★".repeat(item.rating)}#{"☆".repeat(5 - item.rating)}
+              td(data-l='Nội dung') #{item.comment || "—"}
+              td(data-l='Trạng thái')
+                if item.status == "visible"
+                  span.status.st-done Hiển thị
+                else
+                  span.status.st-cancel Đã ẩn
+              td
+                .inner-act
+                  if item.status == "visible"
+                    button.btn-icon(type='button', title='Ẩn đánh giá', data-api-url=`/${pathAdmin}/reviews/${item.id}/status`, data-confirm='Ẩn đánh giá này?')
+                      i.fa-solid.fa-eye-slash
+                  else
+                    button.btn-icon(type='button', title='Hiện lại', data-api-url=`/${pathAdmin}/reviews/${item.id}/status`)
+                      i.fa-solid.fa-eye
+          if reviewList.length == 0
+            tr
+              td(colspan='6') Chưa có đánh giá nào
+    +pager(pagination, (query.status ? "&status=" + query.status : "") + (query.rating ? "&rating=" + query.rating : "") + (query.keyword ? "&keyword=" + encodeURIComponent(query.keyword) : ""))
   //  End Danh sách đánh giá

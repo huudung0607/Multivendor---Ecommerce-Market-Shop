@@ -30,6 +30,7 @@ block main
                 button.toggle-pass(type='button', aria-label='Hiện mật khẩu')
                   i.fa-regular.fa-eye
               small.err
+            a(href='/login/forgot-password') Quên mật khẩu?
             button.btn.btn-primary.btn-lg.btn-block(type='submit') Đăng nhập
             .auth-or hoặc tiếp tục với
             .social-row
@@ -60,6 +61,12 @@ block main
             .field
               label(for='r-confirm') Nhập lại mật khẩu
               input(id="r-confirm" name='confirmPassword', type='password', autocomplete='new-password', data-rule='confirm')
+              small.err
+            .field
+              label(for='r-otp') Mã OTP
+              div(style='display:flex;gap:8px')
+                input(id="r-otp" name='otp', inputmode='numeric', maxlength='6', autocomplete='one-time-code')
+                button.btn.btn-outline(id="r-send-otp" type='button') Gửi mã
               small.err
             .field
               label(for='agree' class="check")

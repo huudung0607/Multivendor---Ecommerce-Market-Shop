@@ -17,166 +17,106 @@ block main
         i.fa-solid.fa-store
       div
         span Đang hoạt động
-        b 312
-    .stat
-      span.inner-icon.orange
-        i.fa-solid.fa-hourglass-half
-      div
-        span Chờ duyệt
-        b 5
+        b #{count.active}
     .stat
       span.inner-icon.red
         i.fa-solid.fa-ban
       div
         span Bị tạm khóa
-        b 9
+        b #{count.suspended}
+    .stat
+      span.inner-icon.orange
+        i.fa-solid.fa-door-closed
+      div
+        span Đã đóng
+        b #{count.closed}
     .stat
       span.inner-icon.blue
         i.fa-solid.fa-percent
       div
         span Hoa hồng trung bình
-        b 5,2%
+        b #{count.avgCommission}%
   //  End Thống kê
   //  Danh sách gian hàng
+  include ../partial/pager.pug
+  - const statusName = { active: "Hoạt động", suspended: "Tạm khóa", closed: "Đã đóng", pending: "Chờ duyệt" }
+  - const statusClass = { active: "st-done", suspended: "st-lock", closed: "st-cancel", pending: "st-wait" }
   .box
     .tab-list
-      a.inner-item.active(href='#')
+      a.inner-item(href=`/${pathAdmin}/stores`, class=(!query.status ? "active" : ""))
         | Tất cả
-        span 326
-      a.inner-item(href='#')
+        span #{count.all}
+      a.inner-item(href=`/${pathAdmin}/stores?status=active`, class=(query.status == "active" ? "active" : ""))
         | Hoạt động
-        span 312
-      a.inner-item(href='#')
+        span #{count.active}
+      a.inner-item(href=`/${pathAdmin}/stores?status=suspended`, class=(query.status == "suspended" ? "active" : ""))
         | Tạm khóa
-        span 9
-      a.inner-item(href='#')
+        span #{count.suspended}
+      a.inner-item(href=`/${pathAdmin}/stores?status=closed`, class=(query.status == "closed" ? "active" : ""))
         | Đã đóng
-        span 5
-    .toolbar
+        span #{count.closed}
+    form.toolbar(method='get')
+      if query.status
+        input(type='hidden', name='status', value=query.status)
       .search-box
         i.fa-solid.fa-magnifying-glass
-        input(type='search', placeholder='Tìm tên gian hàng, chủ shop...', data-table-search='#storeTable')
-      select.select
-        option Tất cả ngành hàng
-        option Thời trang
-        option Điện tử
-        option Nhà cửa
-        option Làm đẹp
+        input(type='search', name='keyword', value=query.keyword, placeholder='Tìm tên gian hàng...')
     .table-wrap
       table.table#storeTable
         thead
           tr
             th Gian hàng
             th Chủ shop
-            th Sản phẩm
-            th Đánh giá
-            th Doanh thu
+            th Nơi gửi hàng
             th Hoa hồng
+            th Đơn hoàn thành
+            th Doanh thu
             th Trạng thái
             th
         tbody
-          tr
-            td(data-l='Gian hàng')
-              .tbl-user
-                span.inner-thumb
-                  i.fa-solid.fa-store
-                div
-                  b Tiệm Gốm Nhỏ
-                  small Hà Nội
-            td(data-l='Chủ shop') Trần Quốc Việt
-            td(data-l='Sản phẩm') 48
-            td(data-l='Đánh giá')
-              span.stars ★
-              |  4,9
-            td(data-l='Doanh thu') 128.400.000đ
-            td(data-l='Hoa hồng') 5%
-            td(data-l='Trạng thái')
-              span.status.st-done Hoạt động
-            td
-              .inner-act
-                button.btn-icon(type='button', title='Chỉnh hoa hồng', data-open-modal='commission', data-fill-name='Tiệm Gốm Nhỏ', data-fill-rate='5')
-                  i.fa-solid.fa-percent
-                button.btn-icon(type='button', title='Khóa gian hàng')
-                  i.fa-solid.fa-lock
-                button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-fill-name='Tiệm Gốm Nhỏ')
-                  i.fa-solid.fa-trash
-          tr
-            td(data-l='Gian hàng')
-              .tbl-user
-                span.inner-thumb
-                  i.fa-solid.fa-store
-                div
-                  b Nhà Của Mộc
-                  small TP. Hồ Chí Minh
-            td(data-l='Chủ shop') Đỗ Khánh Linh
-            td(data-l='Sản phẩm') 126
-            td(data-l='Đánh giá')
-              span.stars ★
-              |  4,8
-            td(data-l='Doanh thu') 104.200.000đ
-            td(data-l='Hoa hồng') 5%
-            td(data-l='Trạng thái')
-              span.status.st-done Hoạt động
-            td
-              .inner-act
-                button.btn-icon(type='button', title='Chỉnh hoa hồng', data-open-modal='commission', data-fill-name='Nhà Của Mộc', data-fill-rate='5')
-                  i.fa-solid.fa-percent
-                button.btn-icon(type='button', title='Khóa gian hàng')
-                  i.fa-solid.fa-lock
-                button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-fill-name='Nhà Của Mộc')
-                  i.fa-solid.fa-trash
-          tr
-            td(data-l='Gian hàng')
-              .tbl-user
-                span.inner-thumb
-                  i.fa-solid.fa-store
-                div
-                  b Shop Giá Rẻ 99
-                  small Đà Nẵng
-            td(data-l='Chủ shop') Bùi Văn Nam
-            td(data-l='Sản phẩm') 20
-            td(data-l='Đánh giá')
-              span.stars ★
-              |  3,1
-            td(data-l='Doanh thu') 5.400.000đ
-            td(data-l='Hoa hồng') 6%
-            td(data-l='Trạng thái')
-              span.status.st-lock Tạm khóa
-            td
-              .inner-act
-                button.btn-icon(type='button', title='Chỉnh hoa hồng', data-open-modal='commission', data-fill-name='Shop Giá Rẻ 99', data-fill-rate='6')
-                  i.fa-solid.fa-percent
-                button.btn-icon(type='button', title='Mở khóa gian hàng')
-                  i.fa-solid.fa-lock-open
-                button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-fill-name='Shop Giá Rẻ 99')
-                  i.fa-solid.fa-trash
-    .pager
-      span Hiển thị 1–3 trên 326 gian hàng
-      ul
-        li
-          a(href='#')
-            i.fa-solid.fa-chevron-left
-        li
-          a.active(href='#') 1
-        li
-          a(href='#') 2
-        li
-          a(href='#')
-            i.fa-solid.fa-chevron-right
+          each item in storeList
+            tr
+              td(data-l='Gian hàng')
+                .tbl-user
+                  span.avatar= item.name.charAt(0).toUpperCase()
+                  div
+                    b #{item.name}
+                    small Tham gia #{moment(item.createdAt).format("DD/MM/YYYY")}
+              td(data-l='Chủ shop') #{item.ownerId ? item.ownerId.fullName : "—"}
+              td(data-l='Nơi gửi hàng') #{item.shipFrom || "—"}
+              td(data-l='Hoa hồng') #{item.commissionRate}%
+              td(data-l='Đơn hoàn thành') #{item.stats.orderCount}
+              td(data-l='Doanh thu') #{formatPrice(item.stats.totalRevenue)}
+              td(data-l='Trạng thái')
+                span.status(class=statusClass[item.status]) #{statusName[item.status]}
+              td
+                .inner-act
+                  if item.status == "active"
+                    button.btn-icon(type='button', title='Tạm khóa', data-api-url=`/${pathAdmin}/stores/${item.id}/status/suspended`, data-confirm='Tạm khóa gian hàng này? Sản phẩm sẽ không hiển thị trên web.')
+                      i.fa-solid.fa-lock
+                  else if item.status == "suspended"
+                    button.btn-icon(type='button', title='Mở khóa', data-api-url=`/${pathAdmin}/stores/${item.id}/status/active`)
+                      i.fa-solid.fa-lock-open
+                  button.btn-icon(type='button', title='Đổi hoa hồng', data-open-modal='commission-form', data-fill-id=item.id, data-fill-name=item.name, data-fill-commissionrate=item.commissionRate)
+                    i.fa-solid.fa-percent
+          if storeList.length == 0
+            tr
+              td(colspan='8') Chưa có gian hàng nào
+    +pager(pagination, (query.status ? "&status=" + query.status : "") + (query.keyword ? "&keyword=" + encodeURIComponent(query.keyword) : ""))
   //  End Danh sách gian hàng
 
 block modal
-  //  Chỉnh hoa hồng
-  .modal(data-modal='commission', hidden)
-    .modal-box(role='dialog', aria-modal='true')
-      form(action=`/${pathAdmin}/stores/commission`, method='post', novalidate)
-        h3 Chỉnh hoa hồng
+  .modal(data-modal='commission-form', hidden)
+    .modal-box.sm(role='dialog', aria-modal='true')
+      form(action=`/${pathAdmin}/stores/:id/commission`, method='post', novalidate, data-api, data-method='PATCH')
+        input(type='hidden', name='id', data-fill='id')
+        h3 Đổi hoa hồng
         p.muted
           | Gian hàng:
           b(data-fill='name')
         .field(style='margin-top: 14px')
-          label(for='c-rate') Tỷ lệ hoa hồng (%)
-          input.input(id='c-rate', name='commissionRate', type='number', min='0', max='100', step='0.1', data-fill='rate')
+          label(for='cm-rate') Tỷ lệ hoa hồng (%)
+          input.input(id='cm-rate', name='commissionRate', type='number', min='0', max='50', step='0.5', data-fill='commissionrate')
         .modal-act
           button.btn.btn-outline(type='button', data-close) Hủy
           button.btn.btn-primary(type='submit') Lưu

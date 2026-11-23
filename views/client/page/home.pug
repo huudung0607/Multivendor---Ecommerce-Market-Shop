@@ -1,4 +1,5 @@
 extends ../layout/default.pug
+include ../partial/product-card.pug
 
 block main
   // Section 1
@@ -6,75 +7,45 @@ block main
     .container
       .inner-wrap
         .hero-slider(
-          aria-label="Banner nổi bật" 
+          aria-label="Banner nổi bật"
           aria-roledescription="carousel"
           )
           .swiper.swiperSection1
             .swiper-wrapper
-              .swiper-slide.inner-slide.s-green
-                h1 Một giỏ hàng cho hàng trăm gian hàng
-                p
-                  | Chọn đồ từ nhiều shop nhỏ, thanh toán một lần. Mỗi shop giao
-                  |   một kiện riêng.
-                a.btn(href="products-list.html") Khám phá sản phẩm
-                .inner-art(aria-hidden="true")
-                  span.puff.p1
-                    i.fa-solid.fa-shirt
-                  span.puff.p2
-                    i.fa-solid.fa-mug-hot
-                  span.puff.p3
-                    i.fa-solid.fa-headphones
-              .swiper-slide.inner-slide.s-wool
-                h1 Giá sốc đến hết hôm nay
-                p Hàng chục sản phẩm giảm đến 40%, kết thúc lúc nửa đêm.
-                a.btn(href="products-list.html?sale=1") Xem sản phẩm giảm giá
-                .inner-art(aria-hidden="true")
-                  span.puff.p1
-                    i.fa-solid.fa-tags
-                  span.puff.p2
-                    i.fa-solid.fa-bolt
-                  span.puff.p3
-                    i.fa-solid.fa-couch
-              .swiper-slide.inner-slide.s-ink
-                h1 Có hàng để bán? Mở gian hàng trong 5 phút
-                p
-                  | Không phí đăng ký. Quản lý đơn hàng và sản phẩm ngay trên
-                  |   kênh người bán.
-                a.btn(href="seller-register.html") Đăng ký bán hàng
-                .inner-art(aria-hidden="true")
-                  span.puff.p1
-                    i.fa-solid.fa-store
-                  span.puff.p2
-                    i.fa-solid.fa-box-open
-                  span.puff.p3
-                    i.fa-solid.fa-chart-line
+              each banner in bannerList
+                .swiper-slide.inner-slide
+                  a(href=(banner.link || "/products-list"))
+                    img(src=banner.image, alt=banner.title, style="width:100%;height:100%;object-fit:cover")
+              if bannerList.length == 0
+                .swiper-slide.inner-slide.s-green
+                  h1 Một giỏ hàng cho hàng trăm gian hàng
+                  p Chọn đồ từ nhiều shop nhỏ, thanh toán một lần. Mỗi shop giao một kiện riêng.
+                  a.btn(href="/products-list") Khám phá sản phẩm
+                .swiper-slide.inner-slide.s-ink
+                  h1 Có hàng để bán? Mở gian hàng trong 5 phút
+                  p Không phí đăng ký. Quản lý đơn hàng và sản phẩm ngay trên kênh người bán.
+                  a.btn(href="/seller-register") Đăng ký bán hàng
           .hero-ctrl
             button.hero-prev(
-              aria-label="Banner trước" 
+              aria-label="Banner trước"
               type="button"
               )
               i.fa-solid.fa-chevron-left
             button.hero-next(
-              aria-label="Banner sau" 
+              aria-label="Banner sau"
               type="button"
               )
               i.fa-solid.fa-chevron-right
             .hero-dots
         .hero-side
           .hero-tile
-            h3 Tặng bạn mới 30.000đ
-            p Áp dụng cho đơn đầu tiên từ 300.000đ.
-            button.code-chip(
-              aria-label="Chép mã WELCOME30" 
-              data-copy="WELCOME30" 
-              type="button"
-              )
-              | WELCOME30
-              i.fa-regular.fa-copy
+            h3 Giá sốc mỗi ngày
+            p Hàng trăm sản phẩm đang giảm giá từ các gian hàng.
+            a.btn.btn-outline.btn-sm(href="/products-list?sale=1&sort=discount") Xem ngay
           .hero-tile.t-light
-            h3 Gian hàng mới tuần này
-            p Những shop nhỏ vừa mở, đang có ưu đãi khai trương.
-            a.btn.btn-outline.btn-sm(href="/store") Xem Bé Yêu Mart
+            h3 Bạn có hàng để bán?
+            p Mở gian hàng miễn phí và bắt đầu nhận đơn.
+            a.btn.btn-outline.btn-sm(href="/seller-register") Mở gian hàng
   // End Section 1
   // Section 2
   .section-2(id="chinh-sach")
@@ -102,369 +73,64 @@ block main
             span Gọi 1900 1234 hoặc nhắn trong ứng dụng
   // End Section 2
   // Section 3
-  .section-3
-    .container
-      .inner-wrap
-        .sec-head
-          h2 Danh mục
-        .cat-grid
-          a.cat-item(
-            style="--h: 340" 
-            href="products-list.html?cat=thoi-trang"
-            )
-            span.inner-icon
-              i.fa-solid.fa-shirt
-            span Thời trang
-          a.cat-item(
-            style="--h: 215" 
-            href="products-list.html?cat=dien-tu"
-            )
-            span.inner-icon
-              i.fa-solid.fa-headphones
-            span Điện tử
-          a.cat-item(
-            style="--h: 32" 
-            href="products-list.html?cat=nha-cua"
-            )
-            span.inner-icon
-              i.fa-solid.fa-couch
-            span Nhà cửa
-          a.cat-item(
-            style="--h: 300" 
-            href="products-list.html?cat=lam-dep"
-            )
-            span.inner-icon
-              i.fa-solid.fa-wand-magic-sparkles
-            span Làm đẹp
-          a.cat-item(
-            style="--h: 168" 
-            href="products-list.html?cat=the-thao"
-            )
-            span.inner-icon
-              i.fa-solid.fa-dumbbell
-            span Thể thao
-          a.cat-item(
-            style="--h: 48" 
-            href="products-list.html?cat=me-be"
-            )
-            span.inner-icon
-              i.fa-solid.fa-baby
-            span Mẹ & bé
-          a.cat-item(
-            style="--h: 262" 
-            href="products-list.html?cat=sach-vp"
-            )
-            span.inner-icon
-              i.fa-solid.fa-book-open
-            span Sách & văn phòng
-          a.cat-item(
-            style="--h: 18" 
-            href="products-list.html?cat=thuc-pham"
-            )
-            span.inner-icon
-              i.fa-solid.fa-bread-slice
-            span Thực phẩm
+  if categoryList.length > 0
+    .section-3
+      .container
+        .inner-wrap
+          .sec-head
+            h2 Danh mục
+          .cat-grid
+            each cat in categoryList
+              a.cat-item(href=`/products-list?cat=${cat.slug}`)
+                span.inner-icon
+                  if cat.image
+                    img(src=cat.image, alt=cat.name, style="width:100%;height:100%;object-fit:cover;border-radius:inherit")
+                  else
+                    i.fa-solid(class=(cat.icon || "fa-tag"))
+                span #{cat.name}
   // End Section 3
   // Section 4
-  .section-4
-    .container
-      .inner-wrap
-        .sec-head
-          .inner-left
-            h2 Giá sốc hôm nay
-            .countdown(aria-label="Thời gian còn lại")
-              span.countdown-label Kết thúc sau
-              span(data-cd="h") 08
-              i :
-              span(data-cd="m") 00
-              i :
-              span(data-cd="s") 00
-          a(href="products-list.html?sale=1&sort=discount") Xem tất cả
-        .grid-products
-          article.card-product
-            a.inner-thumb(href="/product")
-              .thumb(style="--h: 346")
-                i.fa-solid.fa-socks
-              span.badge-sale -30%
-            .inner-body
-              a.inner-name(href="/product") Set 3 đôi tất len cổ cao
-              a.inner-store(href="/store")
-                i.fa-solid.fa-store
-                | Nhà Len Đà Lạt
-              .inner-meta
-                span.inner-rate
-                  i.fa-solid.fa-star
-                  | 4.9
-                span Đã bán 7,5k
-              .inner-progress
-                span(style="width: 50%")
-                em Đã bán 7,5k
-              .inner-buy
-                .inner-price
-                  b 69.000đ
-                  s 99.000đ
-                button.inner-add(
-                  aria-label="Thêm Set 3 đôi tất len cổ cao vào giỏ" 
-                  data-add="" 
-                  type="button"
-                  )
-                  i.fa-solid.fa-cart-plus
-          article.card-product
-            a.inner-thumb(href="/product")
-              .thumb(style="--h: 208")
-                i.fa-solid.fa-headphones
-              span.badge-sale -30%
-            .inner-body
-              a.inner-name(href="/product") Tai nghe Bluetooth chống ồn Aura X2
-              a.inner-store(href="/store")
-                i.fa-solid.fa-store
-                | TechNest
-              .inner-meta
-                span.inner-rate
-                  i.fa-solid.fa-star
-                  | 4.8
-                span Đã bán 4,3k
-              .inner-progress
-                span(style="width: 38%")
-                em Đã bán 4,3k
-              .inner-buy
-                .inner-price
-                  b 690.000đ
-                  s 990.000đ
-                button.inner-add(
-                  aria-label="Thêm Tai nghe Bluetooth chống ồn Aura X2 vào giỏ" 
-                  data-add="" 
-                  type="button"
-                  )
-                  i.fa-solid.fa-cart-plus
-          article.card-product
-            a.inner-thumb(href="/product")
-              .thumb(style="--h: 348")
-                i.fa-solid.fa-hat-cowboy
-              span.badge-sale -29%
-            .inner-body
-              a.inner-name(href="/product") Mũ len beanie giữ ấm
-              a.inner-store(href="/store")
-                i.fa-solid.fa-store
-                | Nhà Len Đà Lạt
-              .inner-meta
-                span.inner-rate
-                  i.fa-solid.fa-star
-                  | 4.8
-                span Đã bán 5,1k
-              .inner-progress
-                span(style="width: 66%")
-                em Đã bán 5,1k
-              .inner-buy
-                .inner-price
-                  b 99.000đ
-                  s 139.000đ
-                button.inner-add(
-                  aria-label="Thêm Mũ len beanie giữ ấm vào giỏ" 
-                  data-add="" 
-                  type="button"
-                  )
-                  i.fa-solid.fa-cart-plus
-          article.card-product
-            a.inner-thumb(href="/product")
-              .thumb(style="--h: 339")
-                i.fa-solid.fa-shirt
-              span.badge-sale -28%
-            .inner-body
-              a.inner-name(href="/product") Áo len cổ lọ dệt kim mềm
-              a.inner-store(href="/store")
-                i.fa-solid.fa-store
-                | Nhà Len Đà Lạt
-              .inner-meta
-                span.inner-rate
-                  i.fa-solid.fa-star
-                  | 4.9
-                span Đã bán 2,8k
-              .inner-progress
-                span(style="width: 30%")
-                em Đã bán 2,8k
-              .inner-buy
-                .inner-price
-                  b 329.000đ
-                  s 459.000đ
-                button.inner-add(
-                  aria-label="Thêm Áo len cổ lọ dệt kim mềm vào giỏ" 
-                  data-add="" 
-                  type="button"
-                  )
-                  i.fa-solid.fa-cart-plus
-          article.card-product
-            a.inner-thumb(href="/product")
-              .thumb(style="--h: 165")
-                i.fa-solid.fa-shoe-prints
-              span.badge-sale -28%
-            .inner-body
-              a.inner-name(href="/product") Giày chạy bộ Airflow siêu nhẹ
-              a.inner-store(href="/store")
-                i.fa-solid.fa-store
-                | Vận Động Plus
-              .inner-meta
-                span.inner-rate
-                  i.fa-solid.fa-star
-                  | 4.7
-                span Đã bán 1,6k
-              .inner-progress
-                span(style="width: 70%")
-                em Đã bán 1,6k
-              .inner-buy
-                .inner-price
-                  b 790.000đ
-                  s 1.090.000đ
-                button.inner-add(
-                  aria-label="Thêm Giày chạy bộ Airflow siêu nhẹ vào giỏ" 
-                  data-add="" 
-                  type="button"
-                  )
-                  i.fa-solid.fa-cart-plus
+  if saleList.length > 0
+    .section-4
+      .container
+        .inner-wrap
+          .sec-head
+            .inner-left
+              h2 Giá sốc hôm nay
+            a(href="/products-list?sale=1&sort=discount") Xem tất cả
+          .grid-products
+            each item in saleList
+              +productCard(item)
   // End Section 4
   // Section 5
-  .section-5
-    .container
-      .inner-wrap
-        .sec-head
-          h2 Gian hàng được theo dõi nhiều
-        .store-grid
-          article.store-card
-            .inner-head
-              span.store-avatar(style="--h: 215")
-                i.fa-solid.fa-microchip
-              div
-                a.inner-name(href="/store") TechNest
-                p
-                  i.fa-solid.fa-star
-                  | 4.8 · 52,1k theo dõi
-            .inner-minis
-              a(
-                aria-label="Tai nghe Bluetooth chống ồn Aura X2" 
-                href="/product"
-                )
-                .thumb(style="--h: 208")
-                  i.fa-solid.fa-headphones
-              a(
-                aria-label="Tai nghe có dây in-ear Nova" 
-                href="/product"
-                )
-                .thumb(style="--h: 219")
-                  i.fa-solid.fa-headphones-simple
-              a(
-                aria-label="Điện thoại Zenta A15 128GB" 
-                href="/product"
-                )
-                .thumb(style="--h: 206")
-                  i.fa-solid.fa-mobile-screen-button
-            .inner-actions
-              a.btn.btn-outline.btn-sm(href="/store") Xem gian hàng
-              button.btn.btn-ghost.btn-sm(
-                data-follow="" 
-                type="button"
-                ) Theo dõi
-          article.store-card
-            .inner-head
-              span.store-avatar(style="--h: 300")
-                i.fa-solid.fa-spa
-              div
-                a.inner-name(href="/store") Mộc Mơ Beauty
-                p
-                  i.fa-solid.fa-star
-                  | 4.9 · 41,3k theo dõi
-            .inner-minis
-              a(
-                aria-label="Sữa rửa mặt dịu nhẹ 150ml" 
-                href="/product"
-                )
-                .thumb(style="--h: 303")
-                  i.fa-solid.fa-pump-soap
-              a(
-                aria-label="Kem chống nắng SPF50+ không bết" 
-                href="/product"
-                )
-                .thumb(style="--h: 290")
-                  i.fa-solid.fa-sun
-              a(
-                aria-label="Serum vitamin C làm sáng da" 
-                href="/product"
-                )
-                .thumb(style="--h: 301")
-                  i.fa-solid.fa-droplet
-            .inner-actions
-              a.btn.btn-outline.btn-sm(href="/store") Xem gian hàng
-              button.btn.btn-ghost.btn-sm(
-                data-follow="" 
-                type="button"
-                ) Theo dõi
-          article.store-card
-            .inner-head
-              span.store-avatar(style="--h: 48")
-                i.fa-solid.fa-baby-carriage
-              div
-                a.inner-name(href="/store") Bé Yêu Mart
-                p
-                  i.fa-solid.fa-star
-                  | 4.9 · 36,2k theo dõi
-            .inner-minis
-              a(
-                aria-label="Bỉm quần size M 60 miếng" 
-                href="/product"
-                )
-                .thumb(style="--h: 41")
-                  i.fa-solid.fa-baby
-              a(
-                aria-label="Xe đẩy gấp gọn một tay" 
-                href="/product"
-                )
-                .thumb(style="--h: 52")
-                  i.fa-solid.fa-baby-carriage
-              a(
-                aria-label="Bình sữa PPSU cổ rộng 240ml" 
-                href="/product"
-                )
-                .thumb(style="--h: 39")
-                  i.fa-solid.fa-bottle-droplet
-            .inner-actions
-              a.btn.btn-outline.btn-sm(href="/store") Xem gian hàng
-              button.btn.btn-ghost.btn-sm(
-                data-follow="" 
-                type="button"
-                ) Theo dõi
-          article.store-card
-            .inner-head
-              span.store-avatar(style="--h: 32")
-                i.fa-solid.fa-couch
-              div
-                a.inner-name(href="/store") Góc Nhà Mộc
-                p
-                  i.fa-solid.fa-star
-                  | 4.8 · 23,7k theo dõi
-            .inner-minis
-              a(
-                aria-label="Đèn ngủ gỗ sồi ánh sáng ấm" 
-                href="/product"
-                )
-                .thumb(style="--h: 41")
-                  i.fa-solid.fa-lightbulb
-              a(
-                aria-label="Bộ chăn ga cotton 4 món" 
-                href="/product"
-                )
-                .thumb(style="--h: 28")
-                  i.fa-solid.fa-bed
-              a(
-                aria-label="Kệ sách gỗ 5 tầng lắp ráp nhanh" 
-                href="/product"
-                )
-                .thumb(style="--h: 39")
-                  i.fa-solid.fa-book-bookmark
-            .inner-actions
-              a.btn.btn-outline.btn-sm(href="/store") Xem gian hàng
-              button.btn.btn-ghost.btn-sm(
-                data-follow="" 
-                type="button"
-                ) Theo dõi
+  if storeList.length > 0
+    .section-5
+      .container
+        .inner-wrap
+          .sec-head
+            h2 Gian hàng nổi bật
+          .store-grid
+            each store in storeList
+              article.store-card
+                .inner-head
+                  span.store-avatar
+                    if store.logo
+                      img(src=store.logo, alt=store.name)
+                    else
+                      i.fa-solid.fa-store
+                  div
+                    a.inner-name(href=`/store/${store.slug}`) #{store.name}
+                    p
+                      i.fa-solid.fa-star
+                      | #{store.stats.ratingAvg ? store.stats.ratingAvg.toFixed(1) : "Mới"} · #{store.stats.followerCount} theo dõi
+                .inner-minis
+                  each item in (storeProducts[store.id] || [])
+                    a(aria-label=item.name, href=`/product/${item.slug}`)
+                      .thumb
+                        if item.images && item.images[0]
+                          img(src=item.images[0], alt=item.name)
+                .inner-actions
+                  a.btn.btn-outline.btn-sm(href=`/store/${store.slug}`) Xem gian hàng
   // End Section 5
   // Section 6
   .section-6
@@ -473,257 +139,15 @@ block main
         .sec-head
           h2 Gợi ý cho bạn
         .tabs.feed-tabs
-          a.is-active(href="index.html?tab=all") Tất cả
-          a(href="index.html?tab=hot") Bán chạy
-          a(href="index.html?tab=new") Mới lên kệ
-          a(href="index.html?tab=deal") Giảm sâu
+          a(href="/", class=(tab == "all" ? "is-active" : "")) Tất cả
+          a(href="/?tab=hot", class=(tab == "hot" ? "is-active" : "")) Bán chạy
+          a(href="/?tab=new", class=(tab == "new" ? "is-active" : "")) Mới lên kệ
+          a(href="/?tab=deal", class=(tab == "deal" ? "is-active" : "")) Giảm sâu
         .grid-products
-          article.card-product
-            a.inner-thumb(href="/product")
-              .thumb(style="--h: 339")
-                i.fa-solid.fa-shirt
-              span.badge-sale -28%
-            .inner-body
-              a.inner-name(href="/product") Áo len cổ lọ dệt kim mềm
-              a.inner-store(href="/store")
-                i.fa-solid.fa-store
-                | Nhà Len Đà Lạt
-              .inner-meta
-                span.inner-rate
-                  i.fa-solid.fa-star
-                  | 4.9
-                span Đã bán 2,8k
-              .inner-buy
-                .inner-price
-                  b 329.000đ
-                  s 459.000đ
-                button.inner-add(
-                  aria-label="Thêm Áo len cổ lọ dệt kim mềm vào giỏ" 
-                  data-add="" 
-                  type="button"
-                  )
-                  i.fa-solid.fa-cart-plus
-          article.card-product
-            a.inner-thumb(href="/product")
-              .thumb(style="--h: 350")
-                i.fa-solid.fa-user-tie
-              span.badge-sale -22%
-            .inner-body
-              a.inner-name(href="/product") Áo khoác cardigan len dáng rộng
-              a.inner-store(href="/store")
-                i.fa-solid.fa-store
-                | Nhà Len Đà Lạt
-              .inner-meta
-                span.inner-rate
-                  i.fa-solid.fa-star
-                  | 4.8
-                span Đã bán 1,2k
-              .inner-buy
-                .inner-price
-                  b 459.000đ
-                  s 590.000đ
-                button.inner-add(
-                  aria-label="Thêm Áo khoác cardigan len dáng rộng vào giỏ" 
-                  data-add="" 
-                  type="button"
-                  )
-                  i.fa-solid.fa-cart-plus
-          article.card-product
-            a.inner-thumb(href="/product")
-              .thumb(style="--h: 337")
-                i.fa-solid.fa-wind
-            .inner-body
-              a.inner-name(href="/product") Khăn len choàng cổ kẻ caro
-              a.inner-store(href="/store")
-                i.fa-solid.fa-store
-                | Nhà Len Đà Lạt
-              .inner-meta
-                span.inner-rate
-                  i.fa-solid.fa-star
-                  | 4.9
-                span Đã bán 3,6k
-              .inner-buy
-                .inner-price
-                  b 159.000đ
-                button.inner-add(
-                  aria-label="Thêm Khăn len choàng cổ kẻ caro vào giỏ" 
-                  data-add="" 
-                  type="button"
-                  )
-                  i.fa-solid.fa-cart-plus
-          article.card-product
-            a.inner-thumb(href="/product")
-              .thumb(style="--h: 348")
-                i.fa-solid.fa-hat-cowboy
-              span.badge-sale -29%
-            .inner-body
-              a.inner-name(href="/product") Mũ len beanie giữ ấm
-              a.inner-store(href="/store")
-                i.fa-solid.fa-store
-                | Nhà Len Đà Lạt
-              .inner-meta
-                span.inner-rate
-                  i.fa-solid.fa-star
-                  | 4.8
-                span Đã bán 5,1k
-              .inner-buy
-                .inner-price
-                  b 99.000đ
-                  s 139.000đ
-                button.inner-add(
-                  aria-label="Thêm Mũ len beanie giữ ấm vào giỏ" 
-                  data-add="" 
-                  type="button"
-                  )
-                  i.fa-solid.fa-cart-plus
-          article.card-product
-            a.inner-thumb(href="/product")
-              .thumb(style="--h: 335")
-                i.fa-solid.fa-person-dress
-            .inner-body
-              a.inner-name(href="/product") Váy len dáng dài tay phồng
-              a.inner-store(href="/store")
-                i.fa-solid.fa-store
-                | Nhà Len Đà Lạt
-              .inner-meta
-                span.inner-rate
-                  i.fa-solid.fa-star
-                  | 4.7
-                span Đã bán 640
-              .inner-buy
-                .inner-price
-                  b 520.000đ
-                button.inner-add(
-                  aria-label="Thêm Váy len dáng dài tay phồng vào giỏ" 
-                  data-add="" 
-                  type="button"
-                  )
-                  i.fa-solid.fa-cart-plus
-          article.card-product
-            a.inner-thumb(href="/product")
-              .thumb(style="--h: 346")
-                i.fa-solid.fa-socks
-              span.badge-sale -30%
-            .inner-body
-              a.inner-name(href="/product") Set 3 đôi tất len cổ cao
-              a.inner-store(href="/store")
-                i.fa-solid.fa-store
-                | Nhà Len Đà Lạt
-              .inner-meta
-                span.inner-rate
-                  i.fa-solid.fa-star
-                  | 4.9
-                span Đã bán 7,5k
-              .inner-buy
-                .inner-price
-                  b 69.000đ
-                  s 99.000đ
-                button.inner-add(
-                  aria-label="Thêm Set 3 đôi tất len cổ cao vào giỏ" 
-                  data-add="" 
-                  type="button"
-                  )
-                  i.fa-solid.fa-cart-plus
-          article.card-product
-            a.inner-thumb(href="/product")
-              .thumb(style="--h: 208")
-                i.fa-solid.fa-headphones
-              span.badge-sale -30%
-            .inner-body
-              a.inner-name(href="/product") Tai nghe Bluetooth chống ồn Aura X2
-              a.inner-store(href="/store")
-                i.fa-solid.fa-store
-                | TechNest
-              .inner-meta
-                span.inner-rate
-                  i.fa-solid.fa-star
-                  | 4.8
-                span Đã bán 4,3k
-              .inner-buy
-                .inner-price
-                  b 690.000đ
-                  s 990.000đ
-                button.inner-add(
-                  aria-label="Thêm Tai nghe Bluetooth chống ồn Aura X2 vào giỏ" 
-                  data-add="" 
-                  type="button"
-                  )
-                  i.fa-solid.fa-cart-plus
-          article.card-product
-            a.inner-thumb(href="/product")
-              .thumb(style="--h: 219")
-                i.fa-solid.fa-headphones-simple
-            .inner-body
-              a.inner-name(href="/product") Tai nghe có dây in-ear Nova
-              a.inner-store(href="/product")
-                i.fa-solid.fa-store
-                | TechNest
-              .inner-meta
-                span.inner-rate
-                  i.fa-solid.fa-star
-                  | 4.6
-                span Đã bán 9,1k
-              .inner-buy
-                .inner-price
-                  b 149.000đ
-                button.inner-add(
-                  aria-label="Thêm Tai nghe có dây in-ear Nova vào giỏ" 
-                  data-add="" 
-                  type="button"
-                  )
-                  i.fa-solid.fa-cart-plus
-          article.card-product
-            a.inner-thumb(href="/product")
-              .thumb(style="--h: 206")
-                i.fa-solid.fa-mobile-screen-button
-              span.badge-sale -11%
-            .inner-body
-              a.inner-name(href="/product") Điện thoại Zenta A15 128GB
-              a.inner-store(href="/store")
-                i.fa-solid.fa-store
-                | TechNest
-              .inner-meta
-                span.inner-rate
-                  i.fa-solid.fa-star
-                  | 4.7
-                span Đã bán 980
-              .inner-buy
-                .inner-price
-                  b 3.990.000đ
-                  s 4.490.000đ
-                button.inner-add(
-                  aria-label="Thêm Điện thoại Zenta A15 128GB vào giỏ" 
-                  data-add="" 
-                  type="button"
-                  )
-                  i.fa-solid.fa-cart-plus
-          article.card-product
-            a.inner-thumb(href="/product")
-              .thumb(style="--h: 217")
-                i.fa-solid.fa-tablet-screen-button
-              span.badge-sale -11%
-            .inner-body
-              a.inner-name(href="/product") Máy tính bảng Pad Lite 10.4 inch 64GB
-              a.inner-store(href="/store")
-                i.fa-solid.fa-store
-                | TechNest
-              .inner-meta
-                span.inner-rate
-                  i.fa-solid.fa-star
-                  | 4.7
-                span Đã bán 520
-              .inner-buy
-                .inner-price
-                  b 3.290.000đ
-                  s 3.690.000đ
-                button.inner-add(
-                  aria-label="Thêm Máy tính bảng Pad Lite 10.4 inch 64GB vào giỏ" 
-                  data-add="" 
-                  type="button"
-                  )
-                  i.fa-solid.fa-cart-plus
-        .feed-more
-          a.btn.btn-outline(href="products-list.html") Xem thêm sản phẩm
+          each item in feedList
+            +productCard(item)
+        if feedList.length == 0
+          p Chưa có sản phẩm nào. Hãy quay lại sau nhé!
   // End Section 6
   // Section 7
   .section-7
@@ -731,9 +155,7 @@ block main
       .inner-wrap
         div
           h2 Bán hàng cùng Sheepop
-          p
-            | Mở gian hàng miễn phí, đăng sản phẩm và nhận đơn từ hàng chục
-            |   nghìn người mua mỗi ngày.
+          p Mở gian hàng miễn phí, đăng sản phẩm và nhận đơn từ hàng chục nghìn người mua mỗi ngày.
           a.btn.btn-lg(href="/seller-register") Mở gian hàng ngay
         ul.seller-points
           li

@@ -1,0 +1,28 @@
+mixin productCard(item)
+  article.card-product
+    a.inner-thumb(href=`/product/${item.slug}`)
+      .thumb
+        if item.images && item.images[0]
+          img(src=item.images[0], alt=item.name, loading='lazy')
+        else
+          i.fa-solid.fa-box
+      if item.discountPercent > 0
+        span.badge-sale -#{item.discountPercent}%
+    .inner-body
+      a.inner-name(href=`/product/${item.slug}`) #{item.name}
+      if item.storeId && item.storeId.name
+        a.inner-store(href=`/store/${item.storeId.slug}`)
+          i.fa-solid.fa-store
+          | #{item.storeId.name}
+      .inner-meta
+        span.inner-rate
+          i.fa-solid.fa-star
+          | #{item.ratingAvg ? item.ratingAvg.toFixed(1) : "Mới"}
+        span Đã bán #{item.sold}
+      .inner-buy
+        .inner-price
+          b #{formatPrice(item.price)}
+          if item.oldPrice
+            s #{formatPrice(item.oldPrice)}
+        button.inner-add(type='button', data-add-cart=item.id, aria-label=`Thêm ${item.name} vào giỏ`, disabled=(item.stock < 1))
+          i.fa-solid.fa-cart-plus

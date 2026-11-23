@@ -14,33 +14,30 @@ block main
       |  Xuất Excel
   //  End Tiêu đề trang
   //  Danh sách đơn hàng
+  include ../partial/pager.pug
   .box
     .tab-list
-      a.inner-item.active(href='#')
+      a.inner-item(href=`/${pathAdmin}/orders`, class=(!query.status ? "active" : ""))
         | Tất cả
-        span 8.426
-      a.inner-item(href='#')
+        span #{count.all}
+      a.inner-item(href=`/${pathAdmin}/orders?status=pending`, class=(query.status == "pending" ? "active" : ""))
         | Chờ xác nhận
-        span 42
-      a.inner-item(href='#')
+        span #{count.pending}
+      a.inner-item(href=`/${pathAdmin}/orders?status=shipping`, class=(query.status == "shipping" ? "active" : ""))
         | Đang giao
-        span 128
-      a.inner-item(href='#')
+        span #{count.shipping}
+      a.inner-item(href=`/${pathAdmin}/orders?status=completed`, class=(query.status == "completed" ? "active" : ""))
         | Hoàn thành
-        span 8.102
-      a.inner-item(href='#')
+        span #{count.completed}
+      a.inner-item(href=`/${pathAdmin}/orders?status=cancelled`, class=(query.status == "cancelled" ? "active" : ""))
         | Đã hủy
-        span 154
-    .toolbar
+        span #{count.cancelled}
+    form.toolbar(method='get')
+      if query.status
+        input(type='hidden', name='status', value=query.status)
       .search-box
         i.fa-solid.fa-magnifying-glass
-        input(type='search', placeholder='Tìm mã đơn, người mua, gian hàng...', data-table-search='#orderTable')
-      input.input(type='date')
-      select.select
-        option Mọi phương thức thanh toán
-        option COD
-        option Chuyển khoản
-        option Ví điện tử
+        input(type='search', name='keyword', value=query.keyword, placeholder='Tìm mã đơn...')
     .table-wrap
       table.table#orderTable
         thead
@@ -54,77 +51,28 @@ block main
             th Trạng thái
             th
         tbody
-          tr
-            td(data-l='Mã đơn')
-              b SP20260431
-            td(data-l='Người mua') Nguyễn Thu Hà
-            td(data-l='Gian hàng') Tiệm Gốm Nhỏ
-            td(data-l='Thanh toán') COD
-            td(data-l='Tổng tiền') 328.000đ
-            td(data-l='Thời gian') 10 phút trước
-            td(data-l='Trạng thái')
-              span.status.st-wait Chờ xác nhận
-            td
-              .inner-act
-                button.btn-icon(type='button', title='Xem chi tiết', data-open-modal='order-detail', data-fill-id='SP20260431', data-fill-buyer='Nguyễn Thu Hà', data-fill-store='Tiệm Gốm Nhỏ', data-fill-pay='COD', data-fill-total='328.000đ', data-fill-time='10 phút trước')
-                  i.fa-solid.fa-eye
-          tr
-            td(data-l='Mã đơn')
-              b SP20260430
-            td(data-l='Người mua') Trần Quốc Việt
-            td(data-l='Gian hàng') Nhà Của Mộc
-            td(data-l='Thanh toán') Ví điện tử
-            td(data-l='Tổng tiền') 1.190.000đ
-            td(data-l='Thời gian') 1 giờ trước
-            td(data-l='Trạng thái')
-              span.status.st-ship Đang giao
-            td
-              .inner-act
-                button.btn-icon(type='button', title='Xem chi tiết', data-open-modal='order-detail', data-fill-id='SP20260430', data-fill-buyer='Trần Quốc Việt', data-fill-store='Nhà Của Mộc', data-fill-pay='Ví điện tử', data-fill-total='1.190.000đ', data-fill-time='1 giờ trước')
-                  i.fa-solid.fa-eye
-          tr
-            td(data-l='Mã đơn')
-              b SP20260429
-            td(data-l='Người mua') Lê Mai Anh
-            td(data-l='Gian hàng') Sách Cũ Hà Nội
-            td(data-l='Thanh toán') Chuyển khoản
-            td(data-l='Tổng tiền') 156.000đ
-            td(data-l='Thời gian') Hôm qua
-            td(data-l='Trạng thái')
-              span.status.st-done Hoàn thành
-            td
-              .inner-act
-                button.btn-icon(type='button', title='Xem chi tiết', data-open-modal='order-detail', data-fill-id='SP20260429', data-fill-buyer='Lê Mai Anh', data-fill-store='Sách Cũ Hà Nội', data-fill-pay='Chuyển khoản', data-fill-total='156.000đ', data-fill-time='Hôm qua')
-                  i.fa-solid.fa-eye
-          tr
-            td(data-l='Mã đơn')
-              b SP20260428
-            td(data-l='Người mua') Phạm Đức Long
-            td(data-l='Gian hàng') Mỹ Phẩm Xanh
-            td(data-l='Thanh toán') COD
-            td(data-l='Tổng tiền') 489.000đ
-            td(data-l='Thời gian') 2 ngày trước
-            td(data-l='Trạng thái')
-              span.status.st-cancel Đã hủy
-            td
-              .inner-act
-                button.btn-icon(type='button', title='Xem chi tiết', data-open-modal='order-detail', data-fill-id='SP20260428', data-fill-buyer='Phạm Đức Long', data-fill-store='Mỹ Phẩm Xanh', data-fill-pay='COD', data-fill-total='489.000đ', data-fill-time='2 ngày trước')
-                  i.fa-solid.fa-eye
-    .pager
-      span Hiển thị 1–4 trên 8.426 đơn hàng
-      ul
-        li
-          a(href='#')
-            i.fa-solid.fa-chevron-left
-        li
-          a.active(href='#') 1
-        li
-          a(href='#') 2
-        li
-          a(href='#') 3
-        li
-          a(href='#')
-            i.fa-solid.fa-chevron-right
+          each item in subOrderList
+            - const st = subOrderStatus[item.status]
+            - const pay = item.orderId ? paymentName[item.orderId.paymentMethod] + (item.orderId.paymentStatus == "paid" ? " (đã thanh toán)" : "") : "—"
+            - const total = item.subtotal + item.shippingFee - item.discount
+            tr
+              td(data-l='Mã đơn')
+                b #{item.subOrderCode}
+              td(data-l='Người mua') #{item.userId ? item.userId.fullName : "—"}
+              td(data-l='Gian hàng') #{item.storeId ? item.storeId.name : "—"}
+              td(data-l='Thanh toán') #{pay}
+              td(data-l='Tổng tiền') #{formatPrice(total)}
+              td(data-l='Thời gian') #{moment(item.createdAt).format("DD/MM/YYYY HH:mm")}
+              td(data-l='Trạng thái')
+                span.status(class=st.css) #{st.name}
+              td
+                .inner-act
+                  button.btn-icon(type='button', title='Xem chi tiết', data-open-modal='order-detail', data-fill-id=item.subOrderCode, data-fill-buyer=(item.userId ? item.userId.fullName : ""), data-fill-store=(item.storeId ? item.storeId.name : ""), data-fill-pay=pay, data-fill-total=formatPrice(total), data-fill-time=moment(item.createdAt).format("DD/MM/YYYY HH:mm"))
+                    i.fa-solid.fa-eye
+          if subOrderList.length == 0
+            tr
+              td(colspan='8') Chưa có đơn hàng nào
+    +pager(pagination, (query.status ? "&status=" + query.status : "") + (query.keyword ? "&keyword=" + encodeURIComponent(query.keyword) : ""))
   //  End Danh sách đơn hàng
 
 block modal

@@ -14,45 +14,39 @@ block main
       |  Thêm người dùng
   //  End Tiêu đề trang
   //  Danh sách người dùng
+  include ../partial/pager.pug
+  - const roleName = { buyer: "Người mua", seller: "Người bán", admin: "Quản trị", guest: "Khách" }
+  - const statusName = { active: "Hoạt động", locked: "Bị khóa", pending: "Chờ duyệt" }
+  - const statusClass = { active: "st-done", locked: "st-lock", pending: "st-wait" }
   .box
     .tab-list
-      a.inner-item.active(href='#')
+      a.inner-item(href=`/${pathAdmin}/users`, class=(!query.role ? "active" : ""))
         | Tất cả
-        span 24.918
-      a.inner-item(href='#')
+        span #{count.all}
+      a.inner-item(href=`/${pathAdmin}/users?role=buyer`, class=(query.role == "buyer" ? "active" : ""))
         | Người mua
-        span 24.590
-      a.inner-item(href='#')
+        span #{count.buyer}
+      a.inner-item(href=`/${pathAdmin}/users?role=seller`, class=(query.role == "seller" ? "active" : ""))
         | Người bán
-        span 312
-      a.inner-item(href='#')
+        span #{count.seller}
+      a.inner-item(href=`/${pathAdmin}/users?role=admin`, class=(query.role == "admin" ? "active" : ""))
         | Quản trị
-        span 16
-    .toolbar
+        span #{count.admin}
+    form.toolbar(method='get')
+      if query.role
+        input(type='hidden', name='role', value=query.role)
       .search-box
         i.fa-solid.fa-magnifying-glass
-        input(type='search', placeholder='Tìm theo tên, email, số điện thoại...', data-table-search='#userTable')
-      select.select
-        option Tất cả trạng thái
-        option Hoạt động
-        option Bị khóa
-        option Chờ xác minh
-    .bulk-bar(data-bulk)
-      b
-        span(data-bulk-count) 0
-        |  người dùng được chọn
-      button.btn.btn-sm.btn-soft-danger(type='button')
-        i.fa-solid.fa-lock
-        |  Khóa tài khoản
-      button.btn.btn-sm.btn-soft-ok(type='button')
-        i.fa-solid.fa-lock-open
-        |  Mở khóa
+        input(type='search', name='keyword', value=query.keyword, placeholder='Tìm theo tên, email, số điện thoại...')
+      select.select(name='status', onchange='this.form.submit()')
+        option(value='') Tất cả trạng thái
+        option(value='active', selected=(query.status == "active")) Hoạt động
+        option(value='locked', selected=(query.status == "locked")) Bị khóa
+        option(value='pending', selected=(query.status == "pending")) Chờ duyệt
     .table-wrap
       table.table#userTable
         thead
           tr
-            th
-              input(type='checkbox', data-check-all)
             th Người dùng
             th Điện thoại
             th Vai trò
@@ -60,113 +54,42 @@ block main
             th Trạng thái
             th
         tbody
-          tr
-            td
-              input(type='checkbox', data-check-row)
-            td(data-l='Người dùng')
-              .tbl-user
-                span.avatar N
-                div
-                  b Nguyễn Thu Hà
-                  small thuha@gmail.com
-            td(data-l='Điện thoại') 0901234567
-            td(data-l='Vai trò')
-              span.status.st-role Người mua
-            td(data-l='Ngày tham gia') 12/01/2026
-            td(data-l='Trạng thái')
-              span.status.st-done Hoạt động
-            td
-              .inner-act
-                button.btn-icon(type='button', title='Xem', data-open-modal='user-detail', data-fill-name='Nguyễn Thu Hà', data-fill-email='thuha@gmail.com', data-fill-phone='0901234567', data-fill-role='Người mua', data-fill-date='12/01/2026')
-                  i.fa-solid.fa-eye
-                button.btn-icon(type='button', title='Khóa tài khoản')
-                  i.fa-solid.fa-lock
-                button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-fill-name='Nguyễn Thu Hà')
-                  i.fa-solid.fa-trash
-          tr
-            td
-              input(type='checkbox', data-check-row)
-            td(data-l='Người dùng')
-              .tbl-user
-                span.avatar T
-                div
-                  b Trần Quốc Việt
-                  small quocviet@gmail.com
-            td(data-l='Điện thoại') 0912345678
-            td(data-l='Vai trò')
-              span.status.st-role Người bán
-            td(data-l='Ngày tham gia') 03/02/2026
-            td(data-l='Trạng thái')
-              span.status.st-done Hoạt động
-            td
-              .inner-act
-                button.btn-icon(type='button', title='Xem', data-open-modal='user-detail', data-fill-name='Trần Quốc Việt', data-fill-email='quocviet@gmail.com', data-fill-phone='0912345678', data-fill-role='Người bán', data-fill-date='03/02/2026')
-                  i.fa-solid.fa-eye
-                button.btn-icon(type='button', title='Khóa tài khoản')
-                  i.fa-solid.fa-lock
-                button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-fill-name='Trần Quốc Việt')
-                  i.fa-solid.fa-trash
-          tr
-            td
-              input(type='checkbox', data-check-row)
-            td(data-l='Người dùng')
-              .tbl-user
-                span.avatar L
-                div
-                  b Lê Mai Anh
-                  small maianh@gmail.com
-            td(data-l='Điện thoại') 0933456789
-            td(data-l='Vai trò')
-              span.status.st-role Người mua
-            td(data-l='Ngày tham gia') 21/02/2026
-            td(data-l='Trạng thái')
-              span.status.st-wait Chờ xác minh
-            td
-              .inner-act
-                button.btn-icon(type='button', title='Xem', data-open-modal='user-detail', data-fill-name='Lê Mai Anh', data-fill-email='maianh@gmail.com', data-fill-phone='0933456789', data-fill-role='Người mua', data-fill-date='21/02/2026')
-                  i.fa-solid.fa-eye
-                button.btn-icon(type='button', title='Khóa tài khoản')
-                  i.fa-solid.fa-lock
-                button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-fill-name='Lê Mai Anh')
-                  i.fa-solid.fa-trash
-          tr
-            td
-              input(type='checkbox', data-check-row)
-            td(data-l='Người dùng')
-              .tbl-user
-                span.avatar P
-                div
-                  b Phạm Đức Long
-                  small duclong@gmail.com
-            td(data-l='Điện thoại') 0944567890
-            td(data-l='Vai trò')
-              span.status.st-role Người mua
-            td(data-l='Ngày tham gia') 08/03/2026
-            td(data-l='Trạng thái')
-              span.status.st-lock Bị khóa
-            td
-              .inner-act
-                button.btn-icon(type='button', title='Xem', data-open-modal='user-detail', data-fill-name='Phạm Đức Long', data-fill-email='duclong@gmail.com', data-fill-phone='0944567890', data-fill-role='Người mua', data-fill-date='08/03/2026')
-                  i.fa-solid.fa-eye
-                button.btn-icon(type='button', title='Mở khóa')
-                  i.fa-solid.fa-lock-open
-                button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-fill-name='Phạm Đức Long')
-                  i.fa-solid.fa-trash
-    .pager
-      span Hiển thị 1–4 trên 24.918 người dùng
-      ul
-        li
-          a(href='#')
-            i.fa-solid.fa-chevron-left
-        li
-          a.active(href='#') 1
-        li
-          a(href='#') 2
-        li
-          a(href='#') 3
-        li
-          a(href='#')
-            i.fa-solid.fa-chevron-right
+          each item in userList
+            tr
+              td(data-l='Người dùng')
+                .tbl-user
+                  span.avatar= item.fullName.charAt(0).toUpperCase()
+                  div
+                    b #{item.fullName}
+                      if item.isSuperAdmin
+                        |  (Admin cao nhất)
+                    small #{item.email}
+              td(data-l='Điện thoại') #{item.phone || "—"}
+              td(data-l='Vai trò')
+                span.status.st-role #{roleName[item.role]}
+              td(data-l='Ngày tham gia') #{moment(item.createdAt).format("DD/MM/YYYY")}
+              td(data-l='Trạng thái')
+                span.status(class=statusClass[item.status]) #{statusName[item.status]}
+              td
+                .inner-act
+                  button.btn-icon(type='button', title='Xem', data-open-modal='user-detail', data-fill-name=item.fullName, data-fill-email=item.email, data-fill-phone=(item.phone || ""), data-fill-role=roleName[item.role], data-fill-date=moment(item.createdAt).format("DD/MM/YYYY"))
+                    i.fa-solid.fa-eye
+                  if !item.isSuperAdmin && item.id != account.id
+                    if item.status == "pending"
+                      button.btn-icon(type='button', title='Duyệt', data-api-url=`/${pathAdmin}/users/${item.id}/status/active`, data-confirm='Duyệt tài khoản này?')
+                        i.fa-solid.fa-check
+                    else if item.status == "active"
+                      button.btn-icon(type='button', title='Khóa tài khoản', data-api-url=`/${pathAdmin}/users/${item.id}/status/locked`, data-confirm='Khóa tài khoản này?')
+                        i.fa-solid.fa-lock
+                    else
+                      button.btn-icon(type='button', title='Mở khóa', data-api-url=`/${pathAdmin}/users/${item.id}/status/active`)
+                        i.fa-solid.fa-lock-open
+                    button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-url=`/${pathAdmin}/users/${item.id}`, data-method='DELETE', data-fill-name=item.fullName)
+                      i.fa-solid.fa-trash
+          if userList.length == 0
+            tr
+              td(colspan='6') Không có người dùng nào
+    +pager(pagination, (query.role ? "&role=" + query.role : "") + (query.status ? "&status=" + query.status : "") + (query.keyword ? "&keyword=" + encodeURIComponent(query.keyword) : ""))
   //  End Danh sách người dùng
 
 block modal
@@ -190,7 +113,7 @@ block modal
   //  Thêm người dùng
   .modal(data-modal='user-form', hidden)
     .modal-box(role='dialog', aria-modal='true')
-      form(action=`/${pathAdmin}/users`, method='post', novalidate)
+      form(action=`/${pathAdmin}/users`, method='post', novalidate, data-api)
         h3 Thêm người dùng
         .form-grid
           .field.full

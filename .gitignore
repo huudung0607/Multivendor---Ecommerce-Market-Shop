@@ -1,2 +1,8 @@
 node_modules
 .env
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+.claude
+.playwright
+tests
+scripts

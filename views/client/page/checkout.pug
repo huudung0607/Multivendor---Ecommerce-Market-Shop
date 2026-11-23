@@ -6,218 +6,119 @@ block main
     .container
       .inner-wrap
         h1.page-title Thanh toán
+        if hasError
+          p(style="color: var(--sale)") Có sản phẩm không còn đủ hàng. Vui lòng quay lại giỏ hàng để kiểm tra.
+          a.btn.btn-outline(href="/cart") Về giỏ hàng
         .checkout-root
-          form.co-main(
-            id="checkout-form"
-            novalidate="" 
-            method="post" 
-            action="checkout.html"
-            )
+          form.co-main(id="checkout-form" novalidate="" method="post")
+            input(type="hidden" name="items" value=itemIds)
+            input(type="hidden" name="voucher" value=voucherCode)
             section.co-box
               h3 Địa chỉ nhận hàng
               .form-grid
                 .field
                   label(for="c-name") Họ và tên
-                  input(
-                    id="c-name"
-                    data-rule="name" 
-                    autocomplete="name" 
-                    name="name"
-                    )
+                  input(id="c-name" autocomplete="name" name="name" value=(address ? address.receiverName : account.fullName))
                   small.err
                 .field
                   label(for="c-phone") Số điện thoại
-                  input(
-                    id="c-phone"
-                    data-rule="phone" 
-                    autocomplete="tel" 
-                    inputmode="tel" 
-                    name="phone"
-                    )
+                  input(id="c-phone" autocomplete="tel" inputmode="tel" name="phone" value=(address ? address.receiverPhone : (account.phone || "")))
                   small.err
                 .field
                   label(for="c-city") Tỉnh / Thành phố
-                  select(
-                    id="c-city"
-                    data-msg="Chọn tỉnh / thành phố" 
-                    data-rule="required" 
-                    name="city"
-                    )
+                  select(id="c-city" name="city")
                     option(value="") Chọn tỉnh / thành phố
-                    option Hà Nội
-                    option TP. Hồ Chí Minh
-                    option Đà Nẵng
-                    option Hải Phòng
-                    option Cần Thơ
-                    option Đà Lạt
-                    option Khác
+                    each cityName in ["Hà Nội", "TP. Hồ Chí Minh", "Đà Nẵng", "Hải Phòng", "Cần Thơ", "Đà Lạt", "Khác"]
+                      option(value=cityName, selected=(address && address.province == cityName)) #{cityName}
                   small.err
                 .field
                   label(for="c-ward") Quận / Huyện, Phường / Xã
-                  input(
-                    id="c-ward"
-                    data-msg="Nhập quận / huyện, phường / xã" 
-                    data-rule="required" 
-                    name="ward"
-                    )
+                  input(id="c-ward" name="ward" value=(address ? address.ward : ""))
                   small.err
                 .field.full
                   label(for="c-addr") Số nhà, tên đường
-                  input(
-                    id="c-addr"
-                    data-msg="Nhập số nhà và tên đường" 
-                    data-rule="required" 
-                    autocomplete="street-address" 
-                    name="address"
-                    )
+                  input(id="c-addr" autocomplete="street-address" name="address" value=(address ? address.street : ""))
                   small.err
+                .field.full
+                  label(for="c-note") Ghi chú cho người bán (không bắt buộc)
+                  input(id="c-note" name="note")
             section.co-box
               h3 Sản phẩm
-              .co-group
-                header
-                  span.store-avatar.sm(style="--h: 340")
-                    i.fa-solid.fa-shirt
-                  b Nhà Len Đà Lạt
-                .co-item
-                  .inner-thumb
-                    .thumb(style="--h: 339")
-                      i.fa-solid.fa-shirt
-                  .inner-info
-                    span Áo len cổ lọ dệt kim mềm
-                    small Phân loại: M
-                  span.inner-qty x1
-                  b 329.000đ
-                .co-item
-                  .inner-thumb
-                    .thumb(style="--h: 346")
-                      i.fa-solid.fa-socks
-                  .inner-info
-                    span Set 3 đôi tất len cổ cao
-                  span.inner-qty x2
-                  b 138.000đ
-                footer
-                  span Phí vận chuyển giao tiêu chuẩn, 2–4 ngày
-                  b Miễn phí
-              .co-group
-                header
-                  span.store-avatar.sm(style="--h: 215")
-                    i.fa-solid.fa-microchip
-                  b TechNest
-                .co-item
-                  .inner-thumb
-                    .thumb(style="--h: 208")
-                      i.fa-solid.fa-headphones
-                  .inner-info
-                    span Tai nghe Bluetooth chống ồn Aura X2
-                    small Phân loại: Đen
-                  span.inner-qty x1
-                  b 690.000đ
-                .co-item
-                  .inner-thumb
-                    .thumb(style="--h: 213")
-                      i.fa-solid.fa-plug
-                  .inner-info
-                    span Sạc nhanh GaN 65W hai cổng
-                  span.inner-qty x1
-                  b 329.000đ
-                footer
-                  span Phí vận chuyển giao tiêu chuẩn, 2–4 ngày
-                  b Miễn phí
-              .co-group
-                header
-                  span.store-avatar.sm(style="--h: 48")
-                    i.fa-solid.fa-baby-carriage
-                  b Bé Yêu Mart
-                .co-item
-                  .inner-thumb
-                    .thumb(style="--h: 39")
-                      i.fa-solid.fa-bottle-droplet
-                  .inner-info
-                    span Bình sữa PPSU cổ rộng 240ml
-                  span.inner-qty x1
-                  b 179.000đ
-                footer
-                  span Phí vận chuyển giao tiêu chuẩn, 2–4 ngày
-                  b 22.000đ
+              each group in groups
+                .co-group
+                  header
+                    span.store-avatar.sm
+                      if group.store && group.store.logo
+                        img(src=group.store.logo, alt=group.store.name)
+                      else
+                        i.fa-solid.fa-store
+                    b #{group.store ? group.store.name : ""}
+                  each item in group.items
+                    .co-item
+                      .inner-thumb
+                        .thumb
+                          if item.product && item.product.images[0]
+                            img(src=item.product.images[0], alt=item.product.name)
+                      .inner-info
+                        span #{item.product ? item.product.name : ""}
+                        if item.variant
+                          small Phân loại: #{item.variant.name}
+                        if item.error
+                          small(style="color: var(--sale)") #{item.error}
+                      span.inner-qty x#{item.quantity}
+                      b #{formatPrice(item.lineTotal)}
+                  footer
+                    span Phí vận chuyển giao tiêu chuẩn, 2–4 ngày
+                    b #{group.shippingFee == 0 ? "Miễn phí" : formatPrice(group.shippingFee)}
             section.co-box
               h3 Phương thức thanh toán
               .pay-list
                 label.pay
-                  input(
-                    checked="" 
-                    value="cod" 
-                    name="pay" 
-                    type="radio"
-                    )
+                  input(checked="" value="cod" name="payment" type="radio")
                   i.fa-solid.fa-money-bill-wave
                   span
                     b Thanh toán khi nhận hàng
                     small Trả tiền mặt cho shipper
                 label.pay
-                  input(
-                    value="bank" 
-                    name="pay" 
-                    type="radio"
-                    )
-                  i.fa-solid.fa-building-columns
-                  span
-                    b Chuyển khoản ngân hàng
-                    small Quét mã QR sau khi đặt hàng
-                label.pay
-                  input(
-                    value="wallet" 
-                    name="pay" 
-                    type="radio"
-                    )
+                  input(value="zalopay" name="payment" type="radio")
                   i.fa-solid.fa-wallet
                   span
-                    b Ví điện tử
-                    small MoMo, ZaloPay, VNPay
-                label.pay
-                  input(
-                    value="card" 
-                    name="pay" 
-                    type="radio"
-                    )
-                  i.fa-solid.fa-credit-card
-                  span
-                    b Thẻ tín dụng / ghi nợ
-                    small Visa, Mastercard, JCB
+                    b Ví ZaloPay
+                    small Thanh toán qua ZaloPay (môi trường thử nghiệm)
           aside.cart-side
             h3 Tổng thanh toán
             dl.sum
               div
                 dt Tạm tính
-                dd 1.665.000đ
+                dd #{formatPrice(subtotal)}
               div
                 dt Phí vận chuyển
-                dd 22.000đ
+                dd #{formatPrice(shippingFee)}
+              if discount > 0
+                .is-green
+                  dt Giảm giá (#{voucherCode})
+                  dd -#{formatPrice(discount)}
+              if shipDiscount > 0
+                .is-green
+                  dt Giảm phí vận chuyển (#{voucherCode})
+                  dd -#{formatPrice(shipDiscount)}
               .sum-total
                 dt Tổng cộng
-                dd 1.687.000đ
-            button.btn.btn-primary.btn-lg.btn-block(
-              form="checkout-form" 
-              type="submit"
-              ) Đặt hàng
+                dd #{formatPrice(Math.max(0, subtotal + shippingFee - discount - shipDiscount))}
+            button.btn.btn-primary.btn-lg.btn-block(form="checkout-form" type="submit" disabled=hasError) Đặt hàng
             p.sum-note Bấm “Đặt hàng” nghĩa là bạn đồng ý với điều khoản mua hàng của Sheepop.
   // End Section 15
   // Hộp thoại đặt hàng thành công
-  .modal(
-    hidden="" 
-    data-modal="order-done"
-    )
-    .modal-box(
-      aria-modal="true" 
-      role="dialog"
-      )
+  .modal(hidden="" data-modal="order-done")
+    .modal-box(aria-modal="true" role="dialog")
       .done-box
         span.done-ico
           i.fa-solid.fa-check
         h2 Đặt hàng thành công
         p
           | Mã đơn
-          b SP20260512
-          | . Chúng tôi đã gửi đơn đến 3 gian hàng, bạn sẽ nhận 3 kiện riêng.
+          b(data-order-code)
+          | . Mỗi gian hàng sẽ giao một kiện riêng.
         .done-act
-          a.btn.btn-primary(href="account.html#orders") Xem đơn hàng
-          a.btn.btn-outline(href="index.html") Tiếp tục mua sắm
+          a.btn.btn-primary(href="/account#orders") Xem đơn hàng
+          a.btn.btn-outline(href="/") Tiếp tục mua sắm

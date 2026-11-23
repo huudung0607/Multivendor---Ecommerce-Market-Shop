@@ -16,78 +16,51 @@ block main
   //  Danh sách banner
   .box
     .banner-grid
-      .banner-card
-        .inner-img
-          i.fa-solid.fa-fire
-        .inner-info
-          .inner-text
-            b Siêu sale 11.11
-            br
-            small Liên kết: /products-list · Vị trí 1
-          label.switch
-            input(type='checkbox', checked)
-            span
-          .inner-act
-            button.btn-icon(type='button', title='Sửa', data-open-modal='banner-form')
-              i.fa-solid.fa-pen
-            button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-fill-name='Siêu sale 11.11')
-              i.fa-solid.fa-trash
-      .banner-card
-        .inner-img
-          i.fa-solid.fa-truck-fast
-        .inner-info
-          .inner-text
-            b Freeship toàn quốc
-            br
-            small Liên kết: /products-list · Vị trí 2
-          label.switch
-            input(type='checkbox', checked)
-            span
-          .inner-act
-            button.btn-icon(type='button', title='Sửa', data-open-modal='banner-form')
-              i.fa-solid.fa-pen
-            button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-fill-name='Freeship toàn quốc')
-              i.fa-solid.fa-trash
-      .banner-card
-        .inner-img
-          i.fa-solid.fa-hand-holding-heart
-        .inner-info
-          .inner-text
-            b Hàng thủ công độc đáo
-            br
-            small Liên kết: /store/tiem-gom-nho · Vị trí 3
-          label.switch
-            input(type='checkbox')
-            span
-          .inner-act
-            button.btn-icon(type='button', title='Sửa', data-open-modal='banner-form')
-              i.fa-solid.fa-pen
-            button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-fill-name='Hàng thủ công độc đáo')
-              i.fa-solid.fa-trash
+      each item in bannerList
+        .banner-card
+          .inner-img
+            if item.image
+              img(src=item.image, alt=item.title, style='width:100%;height:100%;object-fit:cover')
+          .inner-info
+            .inner-text
+              b #{item.title}
+              br
+              small Liên kết: #{item.link || "—"} · Thứ tự #{item.order}
+            label.switch
+              input(type='checkbox', checked=item.active, data-toggle-url=`/${pathAdmin}/banners/${item.id}/active`)
+              span
+            .inner-act
+              button.btn-icon(type='button', title='Sửa', data-open-modal='banner-form', data-fill-id=item.id, data-fill-title=item.title, data-fill-link=(item.link || ""), data-fill-order=item.order, data-fill-active=String(item.active))
+                i.fa-solid.fa-pen
+              button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-url=`/${pathAdmin}/banners/${item.id}`, data-fill-name=item.title)
+                i.fa-solid.fa-trash
+      if bannerList.length == 0
+        p Chưa có banner nào
   //  End Danh sách banner
 
 block modal
   //  Thêm / sửa banner
   .modal(data-modal='banner-form', hidden)
     .modal-box(role='dialog', aria-modal='true')
-      form(action=`/${pathAdmin}/banners`, method='post', enctype='multipart/form-data', novalidate)
+      form(action=`/${pathAdmin}/banners`, method='post', novalidate, data-api)
+        input(type='hidden', name='id', data-fill='id')
         h3 Banner
         .form-grid
           .field.full
             label(for='b-title') Tiêu đề
-            input.input(id='b-title', name='title')
+            input.input(id='b-title', name='title', data-fill='title')
           .field.full
             label(for='b-img') Ảnh banner (khuyến nghị 1184×400)
             input.input(id='b-img', name='image', type='file', accept='image/*')
           .field.full
             label(for='b-link') Đường dẫn khi bấm
-            input.input(id='b-link', name='link', placeholder='/products-list')
+            input.input(id='b-link', name='link', placeholder='/products-list', data-fill='link')
           .field
-            label(for='b-pos') Vị trí
-            input.input(id='b-pos', name='position', type='number', min='1', value='1')
+            label(for='b-pos') Thứ tự
+            input.input(id='b-pos', name='order', type='number', min='0', value='1', data-fill='order')
           .field
             label(for='b-active') Hiển thị
-            select.select(id='b-active', name='active')
+            select.select(id='b-active', name='active', data-fill='active')
               option(value='true') Bật
               option(value='false') Tắt
         .modal-act

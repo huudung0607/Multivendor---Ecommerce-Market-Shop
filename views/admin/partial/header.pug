@@ -8,5 +8,5 @@ header.admin-header
     .inner-user
       span.avatar A
       div
-        b Quản trị viên
-        small admin@sheepop.vn
+        b #{account ? account.fullName : "Quản trị viên"}
+        small #{account ? account.email : ""}

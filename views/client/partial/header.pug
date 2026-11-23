@@ -5,35 +5,25 @@
         a(class="inner-logo" href="/")
           img(src="/client/images/logo.svg")
           p Sheepop
-        .inner-search
-          ul
-            li.inner-title
-              | Tất cả
-              i.fa-solid.fa-caret-down
-              ul
-                li Tai nghe
-                li Điện thoại
-                li Máy tính bảng
-                li Laptop
-          input.inner-input(placeholder="Tìm sản phẩm, thương hiệu, gian hàng,...")
-          button.inner-button Tìm
-        a(href="/account" class="inner-account")
-          i.fa-solid.fa-user
-          | Tài khoản
+        form.inner-search(action="/products-list" method="get")
+          input.inner-input(name="keyword" value=(typeof query != "undefined" && query ? query.keyword : "") placeholder="Tìm sản phẩm, thương hiệu, gian hàng,...")
+          button.inner-button(type="submit") Tìm
+        if account
+          a(href="/account" class="inner-account")
+            i.fa-solid.fa-user
+            | #{account.fullName}
+        else
+          a(href="/login" class="inner-account")
+            i.fa-solid.fa-user
+            | Đăng nhập
         a(href="/cart" class="inner-cart")
           p
             i.fa-solid.fa-cart-shopping
             | Giỏ hàng
-          p.inner-number 3
+          p.inner-number #{cartCount || 0}
       .inner-line
       .inner-bottom
         a(href="/products-list") Tất cả sản phẩm
-        a(href="/products-list") Thời trang
-        a(href="/products-list") Điện tử
-        a(href="/products-list") Nhà cửa
-        a(href="/products-list") Làm đẹp
-        a(href="/products-list") Thể thao
-        a(href="/products-list") Mẹ & bé
-        a(href="/products-list") Sách & văn phòng
-        a(href="/products-list") Thực phẩm
-        a(href="/products-list") Khuyến mãi
+        each cat in headerCategories
+          a(href=`/products-list?cat=${cat.slug}`) #{cat.name}
+        a(href="/products-list?sale=1") Khuyến mãi

@@ -11,52 +11,40 @@ block main
       p Kiểm duyệt và quản lý sản phẩm của tất cả gian hàng
   //  End Tiêu đề trang
   //  Danh sách sản phẩm
+  include ../partial/pager.pug
+  - const statusName = { draft: "Nháp", pending: "Chờ duyệt", active: "Đang bán", hidden: "Đã ẩn", banned: "Vi phạm" }
+  - const statusClass = { draft: "st-wait", pending: "st-wait", active: "st-done", hidden: "st-cancel", banned: "st-lock" }
   .box
     .tab-list
-      a.inner-item.active(href='#')
+      a.inner-item(href=`/${pathAdmin}/products`, class=(!query.status ? "active" : ""))
         | Tất cả
-        span 5.410
-      a.inner-item(href='#')
+        span #{count.all}
+      a.inner-item(href=`/${pathAdmin}/products?status=pending`, class=(query.status == "pending" ? "active" : ""))
         | Chờ duyệt
-        span 14
-      a.inner-item(href='#')
+        span #{count.pending}
+      a.inner-item(href=`/${pathAdmin}/products?status=active`, class=(query.status == "active" ? "active" : ""))
         | Đang bán
-        span 5.280
-      a.inner-item(href='#')
+        span #{count.active}
+      a.inner-item(href=`/${pathAdmin}/products?status=hidden`, class=(query.status == "hidden" ? "active" : ""))
         | Đã ẩn
-        span 98
-      a.inner-item(href='#')
+        span #{count.hidden}
+      a.inner-item(href=`/${pathAdmin}/products?status=banned`, class=(query.status == "banned" ? "active" : ""))
         | Vi phạm
-        span 18
-    .toolbar
+        span #{count.banned}
+    form.toolbar(method='get')
+      if query.status
+        input(type='hidden', name='status', value=query.status)
       .search-box
         i.fa-solid.fa-magnifying-glass
-        input(type='search', placeholder='Tìm tên sản phẩm, SKU, gian hàng...', data-table-search='#prodTable')
-      select.select
-        option Tất cả danh mục
-        option Thời trang
-        option Điện tử
-        option Nhà cửa
-      select.select
-        option Tất cả gian hàng
-        option Tiệm Gốm Nhỏ
-        option Nhà Của Mộc
-    .bulk-bar(data-bulk)
-      b
-        span(data-bulk-count) 0
-        |  sản phẩm được chọn
-      button.btn.btn-sm.btn-soft-ok(type='button')
-        i.fa-solid.fa-check
-        |  Duyệt
-      button.btn.btn-sm.btn-soft-danger(type='button')
-        i.fa-solid.fa-eye-slash
-        |  Ẩn / gỡ
+        input(type='search', name='keyword', value=query.keyword, placeholder='Tìm tên sản phẩm...')
+      select.select(name='categoryId', onchange='this.form.submit()')
+        option(value='') Tất cả danh mục
+        each cat in categoryList
+          option(value=cat.id, selected=(query.categoryId == cat.id)) #{cat.name}
     .table-wrap
       table.table#prodTable
         thead
           tr
-            th
-              input(type='checkbox', data-check-all)
             th Sản phẩm
             th Gian hàng
             th Danh mục
@@ -65,115 +53,37 @@ block main
             th Trạng thái
             th
         tbody
-          tr
-            td
-              input(type='checkbox', data-check-row)
-            td(data-l='Sản phẩm')
-              .tbl-user
-                span.inner-thumb
-                  i.fa-solid.fa-lightbulb
-                div
-                  b Đèn ngủ gỗ sồi ánh sáng ấm
-                  small SKU: DN-001
-            td(data-l='Gian hàng') Nhà Của Mộc
-            td(data-l='Danh mục') Nhà cửa
-            td(data-l='Giá bán') 259.000đ
-            td(data-l='Kho') 35
-            td(data-l='Trạng thái')
-              span.status.st-wait Chờ duyệt
-            td
-              .inner-act
-                button.btn-icon(type='button', title='Duyệt')
-                  i.fa-solid.fa-check
-                button.btn-icon(type='button', title='Ẩn sản phẩm')
-                  i.fa-solid.fa-eye-slash
-                button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-fill-name='Đèn ngủ gỗ sồi ánh sáng ấm')
-                  i.fa-solid.fa-trash
-          tr
-            td
-              input(type='checkbox', data-check-row)
-            td(data-l='Sản phẩm')
-              .tbl-user
-                span.inner-thumb
-                  i.fa-solid.fa-bed
-                div
-                  b Bộ chăn ga cotton 4 món
-                  small SKU: CG-204
-            td(data-l='Gian hàng') Nhà Của Mộc
-            td(data-l='Danh mục') Nhà cửa
-            td(data-l='Giá bán') 690.000đ
-            td(data-l='Kho') 48
-            td(data-l='Trạng thái')
-              span.status.st-done Đang bán
-            td
-              .inner-act
-                button.btn-icon(type='button', title='Duyệt')
-                  i.fa-solid.fa-check
-                button.btn-icon(type='button', title='Ẩn sản phẩm')
-                  i.fa-solid.fa-eye-slash
-                button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-fill-name='Bộ chăn ga cotton 4 món')
-                  i.fa-solid.fa-trash
-          tr
-            td
-              input(type='checkbox', data-check-row)
-            td(data-l='Sản phẩm')
-              .tbl-user
-                span.inner-thumb
-                  i.fa-solid.fa-headphones
-                div
-                  b Tai nghe Bluetooth chống ồn
-                  small SKU: TN-X9
-            td(data-l='Gian hàng') Điện Máy Khoa
-            td(data-l='Danh mục') Điện tử
-            td(data-l='Giá bán') 890.000đ
-            td(data-l='Kho') 0
-            td(data-l='Trạng thái')
-              span.status.st-cancel Hết hàng
-            td
-              .inner-act
-                button.btn-icon(type='button', title='Duyệt')
-                  i.fa-solid.fa-check
-                button.btn-icon(type='button', title='Ẩn sản phẩm')
-                  i.fa-solid.fa-eye-slash
-                button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-fill-name='Tai nghe Bluetooth chống ồn')
-                  i.fa-solid.fa-trash
-          tr
-            td
-              input(type='checkbox', data-check-row)
-            td(data-l='Sản phẩm')
-              .tbl-user
-                span.inner-thumb
-                  i.fa-solid.fa-clock
-                div
-                  b Đồng hồ nhái hàng hiệu
-                  small SKU: DH-FAKE
-            td(data-l='Gian hàng') Shop Giá Rẻ 99
-            td(data-l='Danh mục') Thời trang
-            td(data-l='Giá bán') 150.000đ
-            td(data-l='Kho') 20
-            td(data-l='Trạng thái')
-              span.status.st-lock Vi phạm
-            td
-              .inner-act
-                button.btn-icon(type='button', title='Duyệt')
-                  i.fa-solid.fa-check
-                button.btn-icon(type='button', title='Ẩn sản phẩm')
-                  i.fa-solid.fa-eye-slash
-                button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-fill-name='Đồng hồ nhái hàng hiệu')
-                  i.fa-solid.fa-trash
-    .pager
-      span Hiển thị 1–4 trên 5.410 sản phẩm
-      ul
-        li
-          a(href='#')
-            i.fa-solid.fa-chevron-left
-        li
-          a.active(href='#') 1
-        li
-          a(href='#') 2
-        li
-          a(href='#') 3
-        li
-          a(href='#')
-            i.fa-solid.fa-chevron-right
+          each item in productList
+            tr
+              td(data-l='Sản phẩm')
+                .tbl-user
+                  span.inner-thumb
+                    if item.images && item.images[0]
+                      img(src=item.images[0], alt=item.name, style='width:100%;height:100%;object-fit:cover;border-radius:inherit')
+                  div
+                    b #{item.name}
+                    small SKU: #{item.sku || "—"}
+              td(data-l='Gian hàng') #{item.storeId ? item.storeId.name : "—"}
+              td(data-l='Danh mục') #{item.categoryId ? item.categoryId.name : "—"}
+              td(data-l='Giá bán') #{formatPrice(item.price)}
+              td(data-l='Kho') #{item.stock}
+              td(data-l='Trạng thái')
+                span.status(class=statusClass[item.status]) #{statusName[item.status]}
+              td
+                .inner-act
+                  if item.status != "active"
+                    button.btn-icon(type='button', title='Duyệt', data-api-url=`/${pathAdmin}/products/${item.id}/status/active`)
+                      i.fa-solid.fa-check
+                  if item.status == "active"
+                    button.btn-icon(type='button', title='Ẩn sản phẩm', data-api-url=`/${pathAdmin}/products/${item.id}/status/hidden`, data-confirm='Ẩn sản phẩm này?')
+                      i.fa-solid.fa-eye-slash
+                  if item.status != "banned"
+                    button.btn-icon(type='button', title='Đánh dấu vi phạm', data-api-url=`/${pathAdmin}/products/${item.id}/status/banned`, data-confirm='Đánh dấu sản phẩm này vi phạm?')
+                      i.fa-solid.fa-ban
+                  button.btn-icon.del(type='button', title='Xóa', data-open-modal='confirm-delete', data-confirm-delete, data-url=`/${pathAdmin}/products/${item.id}`, data-fill-name=item.name)
+                    i.fa-solid.fa-trash
+          if productList.length == 0
+            tr
+              td(colspan='7') Không có sản phẩm nào
+    +pager(pagination, (query.status ? "&status=" + query.status : "") + (query.categoryId ? "&categoryId=" + query.categoryId : "") + (query.keyword ? "&keyword=" + encodeURIComponent(query.keyword) : ""))
   //  End Danh sách sản phẩm

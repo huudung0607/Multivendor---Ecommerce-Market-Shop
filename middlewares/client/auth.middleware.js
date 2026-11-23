@@ -38,3 +38,12 @@ module.exports.verifyToken = async(req, res, next) => {
     })
   }
 }
+
+// Chi cho nguoi ban (da duoc admin duyet) vao
+module.exports.requireSeller = (req, res, next) => {
+  if(req.account.role != "seller" || !req.account.storeId){
+    res.redirect("/seller-register");
+    return;
+  }
+  next();
+}

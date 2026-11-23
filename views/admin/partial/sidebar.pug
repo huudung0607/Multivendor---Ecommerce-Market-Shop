@@ -19,7 +19,7 @@ aside.admin-side
     a.inner-item(href=`/${pathAdmin}/seller-applications`)
       i.fa-solid.fa-file-signature
       |  Duyệt người bán
-      span.inner-badge 5
+      span.inner-badge #{(sellerApplications || []).length}
     .inner-title Hàng hóa & Đơn hàng
     a.inner-item(href=`/${pathAdmin}/categories`)
       i.fa-solid.fa-layer-group
@@ -47,6 +47,6 @@ aside.admin-side
     a(href='/')
       i.fa-solid.fa-arrow-up-right-from-square
       |  Xem trang mua sắm
-    a(href=`/${pathAdmin}/login`)
+    a(href=`/${pathAdmin}/login/logout`)
       i.fa-solid.fa-right-from-bracket
       |  Đăng xuất

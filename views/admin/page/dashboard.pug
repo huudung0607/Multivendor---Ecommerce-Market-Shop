@@ -17,37 +17,28 @@ block main
         i.fa-solid.fa-sack-dollar
       div
         span Tổng doanh thu (GMV)
-        b 1,25 tỷ
-        span.inner-trend
-          i.fa-solid.fa-arrow-trend-up
-          |  12,4% so với tháng trước
+        b #{formatPrice(stat.gmv)}
     .stat
       span.inner-icon.blue
         i.fa-solid.fa-receipt
       div
         span Đơn hàng
-        b 8.426
-        span.inner-trend
-          i.fa-solid.fa-arrow-trend-up
-          |  8,1% so với tháng trước
+        b #{stat.orderCount}
     .stat
       span.inner-icon.orange
         i.fa-solid.fa-store
       div
         span Gian hàng hoạt động
-        b 312
+        b #{stat.activeStore}
         span.inner-trend
-          i.fa-solid.fa-arrow-trend-up
-          |  5 gian hàng chờ duyệt
+          i.fa-solid.fa-clock
+          |  #{stat.pendingApp} hồ sơ chờ duyệt
     .stat
       span.inner-icon.purple
         i.fa-solid.fa-users
       div
         span Người dùng
-        b 24.918
-        span.inner-trend.down
-          i.fa-solid.fa-arrow-trend-down
-          |  2,3% so với tháng trước
+        b #{stat.userCount}
   //  End Thống kê
   //  Biểu đồ
   .grid-main
@@ -59,42 +50,31 @@ block main
       .inner-body
         .chart-box
           canvas#revenueChart
+    .box
+      .inner-head
+        div
+          h3 Doanh thu theo danh mục
+      .inner-body
+        .chart-box
+          canvas#categoryChart
   //  End Biểu đồ
   //  Top gian hàng & việc cần xử lý
   .grid-half
     .box
       .inner-head
         h3 Top gian hàng
-        a.btn.btn-outline.btn-sm(href=`/${pathAdmin}/stores`) Xem tất cả
       .inner-body
-        .rank-row
-          span.avatar 1
-          .inner-text
-            b Tiệm Gốm Nhỏ
-            .inner-bar
-              i(style='width: 92%')
-          span.num 128 triệu
-        .rank-row
-          span.avatar 2
-          .inner-text
-            b Nhà Của Mộc
-            .inner-bar
-              i(style='width: 78%')
-          span.num 104 triệu
-        .rank-row
-          span.avatar 3
-          .inner-text
-            b Sách Cũ Hà Nội
-            .inner-bar
-              i(style='width: 65%')
-          span.num 86 triệu
-        .rank-row
-          span.avatar 4
-          .inner-text
-            b Mỹ Phẩm Xanh
-            .inner-bar
-              i(style='width: 54%')
-          span.num 71 triệu
+        - const maxRevenue = topStore.length > 0 ? topStore[0].revenue : 1
+        each store, index in topStore
+          .rank-row
+            span.avatar #{index + 1}
+            .inner-text
+              b #{store.name}
+              .inner-bar
+                i(style=`width: ${Math.round(store.revenue * 100 / maxRevenue)}%`)
+            span.num #{formatPrice(store.revenue)}
+        if topStore.length == 0
+          p Chưa có đơn hàng hoàn thành.
     .box
       .inner-head
         h3 Việc cần xử lý
@@ -104,25 +84,19 @@ block main
             i.fa-solid.fa-file-signature
           .inner-text
             b Hồ sơ đăng ký người bán chờ duyệt
-          a.status.st-wait(href=`/${pathAdmin}/seller-applications`) 5
+          a.status.st-wait(href=`/${pathAdmin}/seller-applications`) #{stat.pendingApp}
         .rank-row
           span.avatar
             i.fa-solid.fa-box
           .inner-text
             b Sản phẩm chờ kiểm duyệt
-          a.status.st-wait(href=`/${pathAdmin}/products`) 14
+          a.status.st-wait(href=`/${pathAdmin}/products?status=pending`) #{stat.pendingProduct}
         .rank-row
           span.avatar
-            i.fa-solid.fa-money-bill-transfer
+            i.fa-solid.fa-user-shield
           .inner-text
-            b Yêu cầu rút tiền chờ xử lý
-          a.status.st-wait(href=`/${pathAdmin}/payouts`) 7
-        .rank-row
-          span.avatar
-            i.fa-solid.fa-flag
-          .inner-text
-            b Đánh giá bị báo cáo vi phạm
-          a.status.st-wait(href=`/${pathAdmin}/reviews`) 3
+            b Tài khoản admin chờ duyệt
+          a.status.st-wait(href=`/${pathAdmin}/users?role=admin&status=pending`) #{stat.pendingAdmin}
   //  End Top gian hàng & việc cần xử lý
   //  Đơn hàng mới nhất
   .box
@@ -139,36 +113,21 @@ block main
             th Tổng tiền
             th Trạng thái
         tbody
-          tr
-            td(data-l='Mã đơn')
-              b SP20260431
-            td(data-l='Người mua') Nguyễn Thu Hà
-            td(data-l='Gian hàng') Tiệm Gốm Nhỏ
-            td(data-l='Tổng tiền') 328.000đ
-            td(data-l='Trạng thái')
-              span.status.st-wait Chờ xác nhận
-          tr
-            td(data-l='Mã đơn')
-              b SP20260430
-            td(data-l='Người mua') Trần Quốc Việt
-            td(data-l='Gian hàng') Nhà Của Mộc
-            td(data-l='Tổng tiền') 1.190.000đ
-            td(data-l='Trạng thái')
-              span.status.st-ship Đang giao
-          tr
-            td(data-l='Mã đơn')
-              b SP20260429
-            td(data-l='Người mua') Lê Mai Anh
-            td(data-l='Gian hàng') Sách Cũ Hà Nội
-            td(data-l='Tổng tiền') 156.000đ
-            td(data-l='Trạng thái')
-              span.status.st-done Hoàn thành
-          tr
-            td(data-l='Mã đơn')
-              b SP20260428
-            td(data-l='Người mua') Phạm Đức Long
-            td(data-l='Gian hàng') Mỹ Phẩm Xanh
-            td(data-l='Tổng tiền') 489.000đ
-            td(data-l='Trạng thái')
-              span.status.st-cancel Đã hủy
+          each item in latestOrderList
+            - const st = subOrderStatus[item.status]
+            tr
+              td(data-l='Mã đơn')
+                b #{item.subOrderCode}
+              td(data-l='Người mua') #{item.userId ? item.userId.fullName : "—"}
+              td(data-l='Gian hàng') #{item.storeId ? item.storeId.name : "—"}
+              td(data-l='Tổng tiền') #{formatPrice(item.subtotal + item.shippingFee - item.discount)}
+              td(data-l='Trạng thái')
+                span.status(class=st.css) #{st.name}
+          if latestOrderList.length == 0
+            tr
+              td(colspan='5') Chưa có đơn hàng nào
   //  End Đơn hàng mới nhất
+
+block modal
+  script.
+    window.dashboardData = !{JSON.stringify(chartData).split("<").join(String.fromCharCode(92) + "u003c")};
