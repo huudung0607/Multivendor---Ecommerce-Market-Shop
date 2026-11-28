@@ -13,7 +13,7 @@ module.exports.verifyToken = async(req, res, next) => {
 
     const decode = jwt.verify(token, process.env.JWT_SECRET);
     const {id} = decode;
-    const existAccount = await User.findOne({_id: id, status: "active"}).select("-passwordHash");
+    const existAccount = await User.findOne({_id: id, status: "active", deleted: false}).select("-passwordHash");
 
     if(!existAccount){
       res.clearCookie("token");

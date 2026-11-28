@@ -26,7 +26,7 @@ const schema = new mongoose.Schema(
     voucherCode: String,
     paymentMethod: {
       type: String,
-      enum: ["cod", "bank_transfer", "e_wallet"],
+      enum: ["cod", "bank_transfer", "e_wallet", "vnpay"],
       default: "cod",
     },
     paymentStatus: {

@@ -4,7 +4,6 @@
       .inner-top
         a(class="inner-logo" href="/")
           img(src="/client/images/logo.svg")
-          p Sheepop
         form.inner-search(action="/products-list" method="get")
           input.inner-input(name="keyword" value=(typeof query != "undefined" && query ? query.keyword : "") placeholder="Tìm sản phẩm, thương hiệu, gian hàng,...")
           button.inner-button(type="submit") Tìm

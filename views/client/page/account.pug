@@ -142,6 +142,8 @@ block main
                         button.btn.btn-primary.btn-sm(type="button" data-api-url=`/account/orders/${sub.id}/confirm` data-method="PATCH") Đã nhận hàng
                       if order.paymentStatus == "unpaid" && order.paymentMethod == "e_wallet" && order.status != "cancelled" && sub.id == order.subOrderIds[0].id
                         button.btn.btn-primary.btn-sm(type="button" data-pay-zalopay=order.id) Thanh toán lại (ZaloPay)
+                      if order.paymentStatus == "unpaid" && order.paymentMethod == "vnpay" && order.status != "cancelled" && sub.id == order.subOrderIds[0].id
+                        button.btn.btn-primary.btn-sm(type="button" data-pay-vnpay=order.id) Thanh toán lại (VNPay)
             if orderList.length == 0
               p Bạn chưa có đơn hàng nào.
         .panel(hidden="" data-panel-id="vouchers")

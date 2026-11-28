@@ -25,7 +25,7 @@ app.locals.subOrderStatus = {
   cancelled: { name: "Đã hủy", css: "st-cancel" },
   returned: { name: "Hoàn trả", css: "st-cancel" },
 };
-app.locals.paymentName = { cod: "COD", bank_transfer: "Chuyển khoản", e_wallet: "Ví điện tử" };
+app.locals.paymentName = { cod: "COD", bank_transfer: "Chuyển khoản", e_wallet: "Ví điện tử", vnpay: "VNPay" };
 app.locals.formatPrice = (price) => (price || 0).toLocaleString("vi-VN") + "đ";
 app.set('views', './views');
 app.set('view engine', 'pug');

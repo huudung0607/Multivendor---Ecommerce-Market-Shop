@@ -9,6 +9,7 @@ const Address = require("../../models/address.model");
 const cartHelper = require("../../helpers/cart.helper");
 const voucherHelper = require("../../helpers/voucher.helper");
 const zalopayHelper = require("../../helpers/zalopay.helper");
+const vnpayHelper = require("../../helpers/vnpay.helper");
 
 // Lay cac muc gio hang duoc chon (chi lay cua user dang dang nhap)
 const getSelectedItems = async(userId, itemIds) => {
@@ -46,13 +47,37 @@ module.exports.checkout = async(req, res) => {
   })
 }
 
+const baseUrl = () => process.env.BASE_URL || "http://localhost:3636";
+
+// Tao link VNPay cho 1 don chua thanh toan, moi lan thanh toan can 1 ma giao dich moi
+const createVnPayPayment = async(order, userId, ip) => {
+  const txnRef = `${order.orderCode}${Date.now()}`;
+  await Payment.create({
+    orderId: order.id,
+    userId: userId,
+    method: "vnpay",
+    provider: "vnpay",
+    amount: order.totalAmount,
+    transactionId: txnRef,
+  });
+
+  return vnpayHelper.createUrl({
+    txnRef: txnRef,
+    amount: order.totalAmount,
+    orderInfo: `Thanh toan don hang ${order.orderCode}`,
+    // VNPay khong nhan dia chi IPv6
+    ip: ip && !ip.includes(":") ? ip : "127.0.0.1",
+    returnUrl: `${baseUrl()}/checkout/vnpay/return`,
+  });
+}
+
 // Tao don ZaloPay cho 1 don chua thanh toan, tra ve { ok, message, orderUrl }
 const createZaloPayPayment = async(order, userId) => {
   const result = await zalopayHelper.createOrder({
     userId: userId,
     amount: order.totalAmount,
     description: `Sheepop - Thanh toan don hang ${order.orderCode}`,
-    redirectUrl: `${process.env.BASE_URL || "http://localhost:3636"}/checkout/zalopay/return`,
+    redirectUrl: `${baseUrl()}/checkout/zalopay/return`,
   });
 
   if(result.return_code != 1){
@@ -78,7 +103,7 @@ module.exports.checkoutPost = async(req, res) => {
   let order = null;
   try{
     const { name, phone, city, ward, address, note } = req.body;
-    const payment = req.body.payment == "zalopay" ? "zalopay" : "cod";
+    const payment = ["zalopay", "vnpay"].includes(req.body.payment) ? req.body.payment : "cod";
 
     if(!name || name.trim().length < 2){
       res.json({ code: "error", message: "Vui lòng nhập họ tên người nhận" });
@@ -146,7 +171,7 @@ module.exports.checkoutPost = async(req, res) => {
       discountShipping: voucher.shipDiscount,
       discountVoucher: voucher.discount,
       voucherCode: voucher.voucher ? voucher.voucher.code : undefined,
-      paymentMethod: payment == "zalopay" ? "e_wallet" : "cod",
+      paymentMethod: { cod: "cod", zalopay: "e_wallet", vnpay: "vnpay" }[payment],
       note: note,
     });
 
@@ -207,6 +232,12 @@ module.exports.checkoutPost = async(req, res) => {
         amount: order.totalAmount,
       });
       res.json({ code: "success", message: "Đặt hàng thành công", orderCode: orderCode });
+      return;
+    }
+
+    if(payment == "vnpay"){
+      const orderUrl = await createVnPayPayment(order, req.account.id, req.ip);
+      res.json({ code: "success", message: "Đang chuyển sang VNPay...", orderCode: orderCode, orderUrl: orderUrl });
       return;
     }
 
@@ -273,6 +304,63 @@ module.exports.zalopayCreate = async(req, res) => {
   }
 }
 
+// Thanh toan lai bang VNPay cho don chua tra tien
+module.exports.vnpayCreate = async(req, res) => {
+  try{
+    const order = await Order.findOne({
+      _id: req.body.orderId,
+      userId: req.account.id,
+      paymentStatus: "unpaid",
+      status: { $ne: "cancelled" },
+    });
+
+    if(!order){
+      res.json({ code: "error", message: "Không tìm thấy đơn hàng cần thanh toán" });
+      return;
+    }
+
+    const orderUrl = await createVnPayPayment(order, req.account.id, req.ip);
+    res.json({ code: "success", message: "Đang chuyển sang VNPay...", orderUrl: orderUrl });
+  } catch(error){
+    console.log(error);
+    res.json({ code: "error", message: "Dữ liệu không hợp lệ" });
+  }
+}
+
+const backToOrders = (res) => {
+  // Chuyen bang trang HTML de trinh duyet tu dieu huong (cookie strict moi duoc gui lai)
+  res.send(`<!doctype html><meta charset="utf-8"><title>Đang chuyển...</title><p>Đang chuyển về đơn hàng...</p><script>location.replace("/account#orders");</script>`);
+}
+
+// VNPay chuyen khach ve day (route cong khai). Chi tin du lieu khi dung chu ky va dung so tien
+// shortcut: chua co IPN, khach dong trinh duyet truoc khi quay ve thi don van "chua thanh toan"; them IPN khi web co domain cong khai
+module.exports.vnpayReturn = async(req, res) => {
+  try{
+    if(vnpayHelper.verify(req.query)){
+      const payment = await Payment.findOne({ transactionId: req.query.vnp_TxnRef, provider: "vnpay" });
+
+      if(payment && payment.status == "pending" && Number(req.query.vnp_Amount) == payment.amount * 100){
+        const paid = req.query.vnp_ResponseCode == "00" && req.query.vnp_TransactionStatus == "00";
+        payment.status = paid ? "success" : "failed";
+        payment.paidAt = paid ? new Date() : undefined;
+        payment.rawResponse = { ...req.query };
+        await payment.save();
+
+        if(paid){
+          await Order.updateOne(
+            { _id: payment.orderId },
+            { paymentStatus: "paid", paymentMethod: "vnpay", paidAt: new Date() }
+          );
+        }
+      }
+    }
+  } catch(error){
+    console.log(error);
+  }
+
+  backToOrders(res);
+}
+
 // ZaloPay chuyen khach ve day (route cong khai vi cookie SameSite=strict khong duoc gui khi tu ZaloPay quay ve).
 // Khong tin tham so tren URL, luon hoi lai ZaloPay de xac nhan
 module.exports.zalopayReturn = async(req, res) => {
@@ -303,6 +391,5 @@ module.exports.zalopayReturn = async(req, res) => {
     console.log(error);
   }
 
-  // Chuyen bang trang HTML de trinh duyet tu dieu huong (cookie strict moi duoc gui lai)
-  res.send(`<!doctype html><meta charset="utf-8"><title>Đang chuyển...</title><p>Đang chuyển về đơn hàng...</p><script>location.replace("/account#orders");</script>`);
+  backToOrders(res);
 }

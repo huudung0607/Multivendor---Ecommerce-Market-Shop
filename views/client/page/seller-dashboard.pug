@@ -128,7 +128,7 @@ block main
             small.err
           .field
             label(for='n-cat') Danh mục
-            select(id="n-cat" name='category')
+            select(id="n-cat" name='categoryId')
               each cat in categoryList
                 option(value=cat.id) #{cat.name}
           .field

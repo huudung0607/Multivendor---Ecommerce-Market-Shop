@@ -1094,6 +1094,15 @@ getPayZaloButtonList.forEach((button) => {
   });
 });
 
+// Thanh toan lai don bang VNPay
+document.querySelectorAll("[data-pay-vnpay]").forEach((button) => {
+  button.addEventListener("click", () => {
+    callApi("/checkout/vnpay", "POST", { orderId: button.getAttribute("data-pay-vnpay") }, (data) => {
+      window.location.href = data.orderUrl;
+    });
+  });
+});
+
 // Mo dung tab theo #hash khi vao trang tai khoan (vd #orders)
 if (window.location.hash && document.querySelector(".section-19")) {
   const getHashItem = document.querySelector(`.section-19 [data-hash-nav] [data-p="${window.location.hash.slice(1)}"]`);

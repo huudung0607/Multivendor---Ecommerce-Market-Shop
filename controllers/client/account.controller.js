@@ -1,12 +1,12 @@
 const User = require("../../models/user.model");
 const Order = require("../../models/order.model");
 const SubOrder = require("../../models/sub-order.model");
-const Product = require("../../models/product.model");
 const Store = require("../../models/store.model");
 const Payment = require("../../models/payment.model");
 const Voucher = require("../../models/voucher.model");
 const Review = require("../../models/review.model");
 const ratingHelper = require("../../helpers/rating.helper");
+const orderHelper = require("../../helpers/order.helper");
 
 module.exports.account = async(req, res) => {
   const orderList = await Order.find({ userId: req.account.id })
@@ -141,22 +141,7 @@ module.exports.cancelSubOrder = async(req, res) => {
     subOrder.statusHistory.push({ status: "cancelled", by: "buyer", at: new Date() });
     await subOrder.save();
 
-    for (const item of subOrder.items) {
-      const update = { $inc: { stock: item.quantity, sold: -item.quantity } };
-      const filter = { _id: item.productId };
-      if(item.variantId){
-        filter["variants._id"] = item.variantId;
-        update.$inc["variants.$.stock"] = item.quantity;
-      }
-      await Product.updateOne(filter, update);
-    }
-
-    // Tat ca don con deu huy thi huy luon don tong
-    const remain = await SubOrder.countDocuments({ orderId: order.id, status: { $ne: "cancelled" } });
-    if(remain == 0){
-      order.status = "cancelled";
-      await order.save();
-    }
+    await orderHelper.afterCancel(subOrder);
 
     res.json({ code: "success", message: "Đã hủy đơn hàng" });
   } catch(error){

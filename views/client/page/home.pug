@@ -13,7 +13,7 @@ block main
           .swiper.swiperSection1
             .swiper-wrapper
               each banner in bannerList
-                .swiper-slide.inner-slide
+                .swiper-slide.inner-slide(style="padding:0")
                   a(href=(banner.link || "/products-list"))
                     img(src=banner.image, alt=banner.title, style="width:100%;height:100%;object-fit:cover")
               if bannerList.length == 0

@@ -18,6 +18,7 @@ router.use("/", homeRouter);
 router.use("/account", authMiddlewware.verifyToken, accountRouter);
 router.use("/cart",authMiddlewware.verifyToken, cartRouter);
 // ZaloPay quay ve la route cong khai (xem ghi chu trong controller)
+router.get("/checkout/vnpay/return", checkoutController.vnpayReturn);
 router.get("/checkout/zalopay/return", checkoutController.zalopayReturn);
 router.use("/checkout", authMiddlewware.verifyToken, checkoutRouter);
 router.use("/login", loginRouter);

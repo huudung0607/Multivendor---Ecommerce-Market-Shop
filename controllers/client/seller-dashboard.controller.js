@@ -2,6 +2,7 @@ const Store = require("../../models/store.model");
 const Product = require("../../models/product.model");
 const SubOrder = require("../../models/sub-order.model");
 const Category = require("../../models/category.model");
+const orderHelper = require("../../helpers/order.helper");
 
 module.exports.sellerDashboard = async(req, res) => {
   const storeId = req.account.storeId;
@@ -174,13 +175,10 @@ module.exports.orderChangeStatus = async(req, res) => {
       subOrder.cancelledAt = now;
       subOrder.cancelledBy = "seller";
       subOrder.cancelReason = req.body.reason || "Người bán hủy đơn";
-      // Tra lai hang ve kho
-      for (const item of subOrder.items) {
-        await Product.updateOne({ _id: item.productId }, { $inc: { stock: item.quantity, sold: -item.quantity } });
-      }
     }
     subOrder.statusHistory.push({ status: next, by: "seller", at: now });
     await subOrder.save();
+    if(next == "cancelled") await orderHelper.afterCancel(subOrder);
 
     res.json({ code: "success", message: "Cập nhật đơn hàng thành công" });
   } catch(error){

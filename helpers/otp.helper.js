@@ -27,12 +27,18 @@ module.exports.sendOtp = async(email, type) => {
   });
 
   const title = type == "register" ? "Xác nhận đăng ký tài khoản" : "Đặt lại mật khẩu";
-  await mailHelper.sendMail(
-    email,
-    `Sheepop - ${title}`,
-    `<p>Mã OTP của bạn là: <b style="font-size:20px">${otp}</b></p>
-     <p>Mã có hiệu lực trong 5 phút. Tuyệt đối không chia sẻ mã này cho người khác.</p>`
-  );
+  try{
+    await mailHelper.sendMail(
+      email,
+      `Sheepop - ${title}`,
+      `<p>Mã OTP của bạn là: <b style="font-size:20px">${otp}</b></p>
+       <p>Mã có hiệu lực trong 5 phút. Tuyệt đối không chia sẻ mã này cho người khác.</p>`
+    );
+  } catch(error){
+    // Gui mail loi thi xoa ma de khong bi chan 60 giay khi thu lai
+    await Otp.deleteMany({ email: email, type: type });
+    throw error;
+  }
 
   return { ok: true, message: "Đã gửi mã OTP về email của bạn" };
 }
