@@ -2,12 +2,18 @@ require("dotenv").config();
 const jwt = require('jsonwebtoken');
 const User = require("../../models/user.model");
 
+// Trang (GET) thi chuyen huong; request tu fetch thi tra JSON de giao dien hien thong bao
+const toLogin = (req, res) => {
+  if(req.method == "GET") return res.redirect("/login");
+  res.status(401).json({ code: "error", message: "Phiên đăng nhập đã hết, vui lòng đăng nhập lại" });
+}
+
 module.exports.verifyToken = async(req, res, next) => {
   try{
     const token = req.cookies.token;
 
     if(!token){
-      res.redirect("/login");
+      toLogin(req, res);
       return;
     }
 
@@ -17,7 +23,7 @@ module.exports.verifyToken = async(req, res, next) => {
 
     if(!existAccount){
       res.clearCookie("token");
-      res.redirect("/login");
+      toLogin(req, res);
       return;
     }
 
@@ -30,7 +36,7 @@ module.exports.verifyToken = async(req, res, next) => {
     console.log(error);
     if (error.name === "JsonWebTokenError" || error.name === "TokenExpiredError") {
       res.clearCookie("token");
-      return res.redirect("/login");
+      return toLogin(req, res);
     }
     res.json({
       code: "error",

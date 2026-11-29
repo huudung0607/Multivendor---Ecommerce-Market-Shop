@@ -55,6 +55,25 @@ const amountDue = async(order) => {
   return Math.max(0, cancelled.reduce((due, sub) => due - (sub.subtotal + sub.shippingFee - sub.discount), order.totalAmount));
 }
 
+// Cong thanh toan bao da nhan tien: chi danh dau don "da thanh toan" khi don con phai tra, phan du ghi vao needRefund
+// shortcut: hoan tien thu cong, 2 giao dich cua cung don ve cung luc co the khong thay nhau; dung transaction + API refund khi chay that
+const settlePayment = async(payment, paymentMethod) => {
+  const order = await Order.findById(payment.orderId);
+  const paidBefore = await Payment.exists({ orderId: payment.orderId, _id: { $ne: payment._id }, status: "success" });
+  const due = !order || order.status == "cancelled" || paidBefore ? 0 : await amountDue(order);
+
+  payment.status = "success";
+  payment.paidAt = new Date();
+  payment.needRefund = Math.max(0, payment.amount - due);
+  if(payment.needRefund > 0) console.log("Can hoan tien:", payment.transactionId, payment.needRefund);
+
+  // Cap nhat don truoc: neu loi thi giao dich van "pending" de xu ly lai
+  if(due > 0){
+    await Order.updateOne({ _id: order._id }, { paymentStatus: "paid", paymentMethod: paymentMethod, paidAt: payment.paidAt });
+  }
+  await payment.save();
+}
+
 // Tao link VNPay cho 1 don chua thanh toan, moi lan thanh toan can 1 ma giao dich moi
 const createVnPayPayment = async(order, userId, ip) => {
   const txnRef = `${order.orderCode}${Date.now()}`;
@@ -339,10 +358,7 @@ module.exports.vnpayCreate = async(req, res) => {
   }
 }
 
-const backToOrders = (res) => {
-  // Chuyen bang trang HTML de trinh duyet tu dieu huong (cookie strict moi duoc gui lai)
-  res.send(`<!doctype html><meta charset="utf-8"><title>Đang chuyển...</title><p>Đang chuyển về đơn hàng...</p><script>location.replace("/account#orders");</script>`);
-}
+const backToOrders = (res) => res.redirect("/account#orders");
 
 // VNPay chuyen khach ve day (route cong khai). Chi tin du lieu khi dung chu ky va dung so tien
 // shortcut: chua co IPN, khach dong trinh duyet truoc khi quay ve thi don van "chua thanh toan"; them IPN khi web co domain cong khai
@@ -353,18 +369,13 @@ module.exports.vnpayReturn = async(req, res) => {
 
       if(payment && payment.status == "pending" && Number(req.query.vnp_Amount) == payment.amount * 100){
         const paid = req.query.vnp_ResponseCode == "00" && req.query.vnp_TransactionStatus == "00";
-        payment.status = paid ? "success" : "failed";
-        payment.paidAt = paid ? new Date() : undefined;
         payment.rawResponse = { ...req.query };
-
-        // Cap nhat don truoc: neu loi thi giao dich van "pending" de xu ly lai
         if(paid){
-          await Order.updateOne(
-            { _id: payment.orderId },
-            { paymentStatus: "paid", paymentMethod: "vnpay", paidAt: new Date() }
-          );
+          await settlePayment(payment, "vnpay");
+        } else {
+          payment.status = "failed";
+          await payment.save();
         }
-        await payment.save();
       }
     }
   } catch(error){
@@ -374,7 +385,7 @@ module.exports.vnpayReturn = async(req, res) => {
   backToOrders(res);
 }
 
-// ZaloPay chuyen khach ve day (route cong khai vi cookie SameSite=strict khong duoc gui khi tu ZaloPay quay ve).
+// ZaloPay chuyen khach ve day (route cong khai, khong phu thuoc phien dang nhap).
 // Khong tin tham so tren URL, luon hoi lai ZaloPay de xac nhan
 module.exports.zalopayReturn = async(req, res) => {
   try{
@@ -384,15 +395,8 @@ module.exports.zalopayReturn = async(req, res) => {
       const result = await zalopayHelper.queryOrder(payment.transactionId);
 
       if(result.return_code == 1){
-        payment.status = "success";
-        payment.paidAt = new Date();
         payment.rawResponse = result;
-
-        await Order.updateOne(
-          { _id: payment.orderId },
-          { paymentStatus: "paid", paymentMethod: "e_wallet", paidAt: new Date() }
-        );
-        await payment.save();
+        await settlePayment(payment, "e_wallet");
       } else if(result.return_code == 2){
         // 2 = that bai, 3 = dang xu ly (de nguyen pending)
         payment.status = "failed";

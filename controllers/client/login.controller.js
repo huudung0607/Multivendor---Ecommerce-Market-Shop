@@ -16,11 +16,14 @@ const setLoginCookie = (res, id) => {
   res.cookie("token", token, {
     maxAge: 2 * 24 * 60 * 60 * 1000,
     httpOnly: true,
-    sameSite: "strict",
+    // lax: strict khong gui cookie khi vao web tu trang khac, header hien nhu chua dang nhap
+    sameSite: "lax",
   })
 }
 
 module.exports.login = async(req, res) => {
+  if(res.locals.account) return res.redirect("/");
+
   res.render("client/page/login.pug", {
     pageTitle: "Đăng nhập",
   })

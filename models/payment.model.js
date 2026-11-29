@@ -24,6 +24,8 @@ const schema = new mongoose.Schema(
     transactionId: String,
     rawResponse: mongoose.Schema.Types.Mixed,
     paidAt: Date,
+    // So tien khach tra du (don da huy, da tra roi...), can hoan thu cong
+    needRefund: { type: Number, default: 0 },
   },
   { timestamps: true },
 );

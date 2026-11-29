@@ -3,7 +3,8 @@ const accountController = require("../../controllers/client/account.controller")
 const uploadMiddleware = require("../../middlewares/upload.middleware");
 
 router.get('/', accountController.account);
-router.get('/logout', accountController.logOut);
+// POST: cookie lax van gui kem khi trang khac dan link GET toi day
+router.post('/logout', accountController.logOut);
 router.patch('/profile', accountController.profilePATCH);
 router.post('/avatar', uploadMiddleware.uploadSingle("avatar", "sheepop/avatars"), accountController.avatarPOST);
 router.post('/change-password', accountController.changePasswordPOST);

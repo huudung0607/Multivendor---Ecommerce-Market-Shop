@@ -553,7 +553,7 @@ const getLogOutButton = document.querySelector(".section-19 .side-menu button");
 if(getLogOutButton){
   getLogOutButton.addEventListener("click", () => {
     fetch("/account/logout", {
-      method: "GET",
+      method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
@@ -771,8 +771,8 @@ const addToCart = (data, onSuccess) => {
     body: JSON.stringify(data),
   })
     .then(res => {
-      // Chua dang nhap: server chuyen huong ve trang login
-      if (res.redirected && res.url.includes("/login")) {
+      // Chua dang nhap: server tra 401
+      if (res.status == 401) {
         window.location.href = "/login";
         return null;
       }

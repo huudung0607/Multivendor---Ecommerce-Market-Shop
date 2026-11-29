@@ -154,30 +154,26 @@ module.exports.orderChangeStatus = async(req, res) => {
       return;
     }
 
-    const subOrder = await SubOrder.findOne({
-      _id: req.params.id,
-      storeId: req.account.storeId,
-    });
-    if(!subOrder){
+    const filter = { _id: req.params.id, storeId: req.account.storeId };
+    if(!(await SubOrder.exists(filter))){
       res.json({ code: "error", message: "Không tìm thấy đơn hàng" });
       return;
     }
-    if(subOrder.status != flow[next]){
+
+    const now = new Date();
+    const data = {};
+    if(next == "shipping") data.shippedAt = now;
+    if(next == "delivered") data.deliveredAt = now;
+    if(next == "cancelled"){
+      data.cancelledAt = now;
+      data.cancelledBy = "seller";
+      data.cancelReason = req.body.reason || "Người bán hủy đơn";
+    }
+    const subOrder = await orderHelper.changeStatus(filter, flow[next], next, "seller", data);
+    if(!subOrder){
       res.json({ code: "error", message: "Đơn hàng không ở trạng thái phù hợp" });
       return;
     }
-
-    subOrder.status = next;
-    const now = new Date();
-    if(next == "shipping") subOrder.shippedAt = now;
-    if(next == "delivered") subOrder.deliveredAt = now;
-    if(next == "cancelled"){
-      subOrder.cancelledAt = now;
-      subOrder.cancelledBy = "seller";
-      subOrder.cancelReason = req.body.reason || "Người bán hủy đơn";
-    }
-    subOrder.statusHistory.push({ status: next, by: "seller", at: now });
-    await subOrder.save();
     if(next == "cancelled") await orderHelper.afterCancel(subOrder);
 
     res.json({ code: "success", message: "Cập nhật đơn hàng thành công" });

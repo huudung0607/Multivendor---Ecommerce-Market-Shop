@@ -134,12 +134,12 @@ module.exports.cancelSubOrder = async(req, res) => {
       return;
     }
 
-    subOrder.status = "cancelled";
-    subOrder.cancelledAt = new Date();
-    subOrder.cancelledBy = "buyer";
-    subOrder.cancelReason = "Người mua hủy đơn";
-    subOrder.statusHistory.push({ status: "cancelled", by: "buyer", at: new Date() });
-    await subOrder.save();
+    const cancelled = await orderHelper.changeStatus({ _id: subOrder._id }, "pending", "cancelled", "buyer",
+      { cancelledAt: new Date(), cancelledBy: "buyer", cancelReason: "Người mua hủy đơn" });
+    if(!cancelled){
+      res.json({ code: "error", message: "Không thể hủy đơn hàng này" });
+      return;
+    }
 
     await orderHelper.afterCancel(subOrder);
 
@@ -153,16 +153,12 @@ module.exports.cancelSubOrder = async(req, res) => {
 // Nguoi mua xac nhan da nhan hang: delivered -> completed, cong doanh thu cho shop
 module.exports.confirmSubOrder = async(req, res) => {
   try{
-    const subOrder = await SubOrder.findOne({ _id: req.params.id, userId: req.account.id });
-    if(!subOrder || subOrder.status != "delivered"){
+    const subOrder = await orderHelper.changeStatus({ _id: req.params.id, userId: req.account.id }, "delivered", "completed", "buyer",
+      { completedAt: new Date() });
+    if(!subOrder){
       res.json({ code: "error", message: "Không thể xác nhận đơn hàng này" });
       return;
     }
-
-    subOrder.status = "completed";
-    subOrder.completedAt = new Date();
-    subOrder.statusHistory.push({ status: "completed", by: "buyer", at: new Date() });
-    await subOrder.save();
 
     await Store.updateOne(
       { _id: subOrder.storeId },
