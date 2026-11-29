@@ -49,21 +49,28 @@ module.exports.checkout = async(req, res) => {
 
 const baseUrl = () => process.env.BASE_URL || "http://localhost:3636";
 
+// So tien con phai tra: tong don tru cac don con da huy
+const amountDue = async(order) => {
+  const cancelled = await SubOrder.find({ orderId: order.id, status: "cancelled" });
+  return Math.max(0, cancelled.reduce((due, sub) => due - (sub.subtotal + sub.shippingFee - sub.discount), order.totalAmount));
+}
+
 // Tao link VNPay cho 1 don chua thanh toan, moi lan thanh toan can 1 ma giao dich moi
 const createVnPayPayment = async(order, userId, ip) => {
   const txnRef = `${order.orderCode}${Date.now()}`;
+  const amount = await amountDue(order);
   await Payment.create({
     orderId: order.id,
     userId: userId,
     method: "vnpay",
     provider: "vnpay",
-    amount: order.totalAmount,
+    amount: amount,
     transactionId: txnRef,
   });
 
   return vnpayHelper.createUrl({
     txnRef: txnRef,
-    amount: order.totalAmount,
+    amount: amount,
     orderInfo: `Thanh toan don hang ${order.orderCode}`,
     // VNPay khong nhan dia chi IPv6
     ip: ip && !ip.includes(":") ? ip : "127.0.0.1",
@@ -73,9 +80,10 @@ const createVnPayPayment = async(order, userId, ip) => {
 
 // Tao don ZaloPay cho 1 don chua thanh toan, tra ve { ok, message, orderUrl }
 const createZaloPayPayment = async(order, userId) => {
+  const amount = await amountDue(order);
   const result = await zalopayHelper.createOrder({
     userId: userId,
-    amount: order.totalAmount,
+    amount: amount,
     description: `Sheepop - Thanh toan don hang ${order.orderCode}`,
     redirectUrl: `${baseUrl()}/checkout/zalopay/return`,
   });
@@ -90,7 +98,7 @@ const createZaloPayPayment = async(order, userId) => {
     userId: userId,
     method: "e_wallet",
     provider: "zalopay",
-    amount: order.totalAmount,
+    amount: amount,
     transactionId: result.appTransId,
   });
 
@@ -251,19 +259,23 @@ module.exports.checkoutPost = async(req, res) => {
   } catch(error){
     console.log(error);
 
-    // Hoan lai kho neu da tru nhung don chua tao xong
-    if(!order || !order.subOrderIds || order.subOrderIds.length == 0){
-      for (const row of reserved) {
-        const update = { $inc: { stock: row.item.quantity, sold: -row.item.quantity } };
-        const filter = { _id: row.item.product.id };
-        if(row.item.variant){
-          filter["variants._id"] = row.item.variant.id;
-          update.$inc["variants.$.stock"] = row.item.quantity;
-        }
-        await Product.updateOne(filter, update);
-      }
-      await SubOrder.deleteMany({ orderId: order ? order.id : null });
+    // Don da luu thi khong bao "that bai", khach thanh toan lai trong "Don hang"
+    if(order && !order.isNew){
+      res.json({ code: "success", message: "Đã tạo đơn " + order.orderCode + " nhưng có lỗi ở bước sau, vui lòng kiểm tra trong mục Đơn hàng", orderCode: order.orderCode });
+      return;
     }
+
+    // Hoan lai kho neu da tru nhung don chua tao xong
+    for (const row of reserved) {
+      const update = { $inc: { stock: row.item.quantity, sold: -row.item.quantity } };
+      const filter = { _id: row.item.product.id };
+      if(row.item.variant){
+        filter["variants._id"] = row.item.variant.id;
+        update.$inc["variants.$.stock"] = row.item.quantity;
+      }
+      await Product.updateOne(filter, update);
+    }
+    if(order) await SubOrder.deleteMany({ orderId: order.id });
 
     if(String(error.message).startsWith("OUT_OF_STOCK:")){
       res.json({ code: "error", message: "Sản phẩm \"" + error.message.split(":")[1] + "\" vừa hết hàng, vui lòng kiểm tra lại giỏ" });
@@ -344,14 +356,15 @@ module.exports.vnpayReturn = async(req, res) => {
         payment.status = paid ? "success" : "failed";
         payment.paidAt = paid ? new Date() : undefined;
         payment.rawResponse = { ...req.query };
-        await payment.save();
 
+        // Cap nhat don truoc: neu loi thi giao dich van "pending" de xu ly lai
         if(paid){
           await Order.updateOne(
             { _id: payment.orderId },
             { paymentStatus: "paid", paymentMethod: "vnpay", paidAt: new Date() }
           );
         }
+        await payment.save();
       }
     }
   } catch(error){
@@ -374,12 +387,12 @@ module.exports.zalopayReturn = async(req, res) => {
         payment.status = "success";
         payment.paidAt = new Date();
         payment.rawResponse = result;
-        await payment.save();
 
         await Order.updateOne(
           { _id: payment.orderId },
           { paymentStatus: "paid", paymentMethod: "e_wallet", paidAt: new Date() }
         );
+        await payment.save();
       } else if(result.return_code == 2){
         // 2 = that bai, 3 = dang xu ly (de nguyen pending)
         payment.status = "failed";

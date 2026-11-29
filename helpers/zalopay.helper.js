@@ -13,7 +13,8 @@ const hmac = (key, data) => {
 module.exports.createOrder = async({ userId, amount, description, redirectUrl }) => {
   const order = {
     app_id: process.env.ZALOPAY_APP_ID,
-    app_trans_id: `${moment().format("YYMMDD")}_${Date.now()}`,
+    // ZaloPay yeu cau ngay theo gio Viet Nam
+    app_trans_id: `${moment().utcOffset("+07:00").format("YYMMDD")}_${Date.now()}`,
     app_user: String(userId),
     app_time: Date.now(),
     amount: amount,
