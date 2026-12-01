@@ -1,4 +1,5 @@
 const SellerApplication = require("../../models/seller-application.model");
+const City = require("../../models/city.model");
 
 module.exports.sellerRegister = async(req, res) => {
   // Da la nguoi ban thi vao thang kenh nguoi ban
@@ -13,6 +14,7 @@ module.exports.sellerRegister = async(req, res) => {
   res.render("client/page/seller-register.pug", {
     pageTitle: "Đăng ký gian hàng",
     application: application,
+    cityList: await City.find().sort({ name: 1 }).collation({ locale: "vi" }),
   })
 }
 

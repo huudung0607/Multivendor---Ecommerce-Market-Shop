@@ -27,6 +27,8 @@ app.locals.subOrderStatus = {
 };
 app.locals.paymentName = { cod: "COD", bank_transfer: "Chuyển khoản", e_wallet: "Ví điện tử", vnpay: "VNPay" };
 app.locals.formatPrice = (price) => (price || 0).toLocaleString("vi-VN") + "đ";
+// Chay sau 1 proxy (dev tunnel, ngrok, nginx): lay IP that cua khach cho rate limit
+app.set('trust proxy', 1);
 // Tham so lap lai (?a=1&a=2) lay gia tri cuoi, de req.query luon la chuoi
 app.set('query parser', (str) => Object.fromEntries(new URLSearchParams(str)));
 app.set('views', './views');

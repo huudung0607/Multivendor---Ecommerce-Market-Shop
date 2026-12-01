@@ -44,12 +44,8 @@ block main
                   label(for='s-city') Nơi gửi hàng
                   select(id="s-city" name='shopCity', data-rule='required', data-msg='Chọn nơi gửi hàng')
                     option(value) Chọn tỉnh / thành phố
-                    option Hà Nội
-                    option TP. Hồ Chí Minh
-                    option Đà Nẵng
-                    option Hải Phòng
-                    option Cần Thơ
-                    option Khác
+                    each city in cityList
+                      option(value=city.name) #{city.name}
                   small.err
               .field
                 label(for='s-desc') Giới thiệu ngắn (không bắt buộc)

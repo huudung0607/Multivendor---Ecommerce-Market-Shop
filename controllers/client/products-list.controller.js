@@ -17,8 +17,12 @@ module.exports.productsList = async(req, res) => {
     }
   }
 
-  if(req.query.keyword){
-    find.name = new RegExp(req.query.keyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
+  const keyword = (req.query.keyword || "").trim();
+  if(keyword){
+    // Tim theo ten san pham, thuong hieu hoac ten gian hang
+    const regex = new RegExp(keyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
+    const matchedStores = await Store.find({ name: regex }).select("_id");
+    find.$or = [{ name: regex }, { brand: regex }, { storeId: { $in: matchedStores.map((item) => item._id) } }];
   }
   if(req.query.store){
     // Chi giu lai gian hang duoc chon neu no dang hoat dong

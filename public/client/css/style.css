@@ -3444,6 +3444,19 @@ p {
     animation: none !important;
     transition: none !important;
   }
+  /* Notyf ve nen va chu bang animation, tat animation thi phai dat san trang thai cuoi */
+  .notyf__ripple {
+    transform: scale(1) translateY(-45%) translateX(13%);
+  }
+  .notyf__icon,
+  .notyf__message,
+  .notyf__dismiss {
+    opacity: 1;
+  }
+  /* Notyf cho animationend moi go toast, nen phai giu mot animation cuc ngan */
+  .notyf__toast--disappear {
+    animation: notyf-fadeoutdown 1ms forwards !important;
+  }
 }
 .reg-nav #reg-next {
   margin-left: auto;

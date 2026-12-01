@@ -6,6 +6,7 @@ const Product = require("../../models/product.model");
 const VoucherUsage = require("../../models/voucher-usage.model");
 const Voucher = require("../../models/voucher.model");
 const Address = require("../../models/address.model");
+const City = require("../../models/city.model");
 const cartHelper = require("../../helpers/cart.helper");
 const voucherHelper = require("../../helpers/voucher.helper");
 const zalopayHelper = require("../../helpers/zalopay.helper");
@@ -44,6 +45,7 @@ module.exports.checkout = async(req, res) => {
     discount: voucher.ok ? voucher.discount : 0,
     shipDiscount: voucher.ok ? voucher.shipDiscount : 0,
     address: address,
+    cityList: await City.find().sort({ name: 1 }).collation({ locale: "vi" }),
   })
 }
 
